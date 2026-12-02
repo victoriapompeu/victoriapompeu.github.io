@@ -4,8 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a12">
 
-<title>Estudi del raïm ecològic i convencional | Victoria Mabel</title>
+<title>Anàlisi estadística | Victoria Mabel</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script>
 window.MathJax = {
@@ -20,291 +25,438 @@ window.MathJax = {
 
 <style>
 :root {
-  --green: #245c43;
-  --green-dark: #153c2d;
-  --green-light: #e9f4ed;
-  --purple: #7652a3;
-  --purple-light: #f0eafa;
-  --gold: #d5a83b;
-  --gold-light: #fff7df;
-  --text: #26332c;
-  --muted: #718078;
-  --background: #f6f8f4;
-  --white: #ffffff;
-  --border: #e1e9e2;
-  --red: #b94a48;
-  --blue: #426d9b;
+  --bg: #090a12;
+  --bg2: #10111e;
+  --surface: rgba(255,255,255,.045);
+  --surface2: rgba(167,139,250,.075);
+  --text: #f5f4fa;
+  --muted: #aaa9bb;
+  --silver: #d8d9e5;
+  --purple: #a78bfa;
+  --purple2: #7652bd;
+  --line: rgba(255,255,255,.13);
+  --gold: #d6bd8b;
+  --max: 1250px;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
-  margin: 0;
-  background: var(--background);
+  min-height: 100vh;
+  overflow-x: hidden;
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.7;
+  background:
+    radial-gradient(ellipse at 75% 5%, rgba(125,90,190,.19), transparent 35%),
+    radial-gradient(ellipse at 5% 55%, rgba(90,95,150,.12), transparent 35%),
+    radial-gradient(ellipse at 90% 90%, rgba(125,90,190,.10), transparent 35%),
+    var(--bg);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color .25s ease;
+}
+
+a:hover {
+  color: #d2c3ff;
 }
 
 .container {
-  width: min(1050px, 92%);
+  width: min(91%, var(--max));
   margin: auto;
 }
 
-header {
-  background: linear-gradient(135deg, #153c2d, #367454);
-  color: white;
-  padding: 55px 20px;
-  text-align: center;
+/* BARRA DE PROGRÉS */
+
+.progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7652bd, #c4b5fd, #e5e7eb);
+  box-shadow: 0 0 15px rgba(167,139,250,.65);
 }
 
-header .tag {
+/* CAPÇALERA */
+
+header {
+  position: relative;
+  padding: 100px 20px 85px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center, rgba(125,90,190,.22), transparent 65%),
+    linear-gradient(145deg, #10111d, #090a12);
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(167,139,250,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+header::before {
+  top: -240px;
+  left: -100px;
+}
+
+header::after {
+  right: -120px;
+  bottom: -270px;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  margin: auto;
+}
+
+.tag {
   display: inline-block;
-  background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.3);
-  border-radius: 30px;
-  padding: 6px 16px;
-  font-size: .82rem;
-  letter-spacing: 1px;
+  padding: 8px 19px;
+  border: 1px solid rgba(167,139,250,.4);
+  border-radius: 50px;
+  background: rgba(167,139,250,.09);
+  color: #d2c3ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
 header h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin: 18px 0 8px;
-  line-height: 1.2;
+  margin: 28px 0 20px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.5rem, 6vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.04em;
+  color: transparent;
+  background: linear-gradient(110deg, #fff, #b8b7c9 55%, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 header p {
-  max-width: 700px;
+  max-width: 720px;
   margin: auto;
-  color: #e5f1e8;
+  color: var(--muted);
+  font-size: clamp(15px, 1.5vw, 19px);
 }
 
-header .author {
-  margin-top: 20px;
+.author {
+  margin-top: 28px;
+  color: var(--silver);
   font-weight: 600;
-  color: #f3d991;
+  letter-spacing: 3px;
+  font-size: 13px;
 }
+
+/* NAVEGACIÓ */
 
 nav {
-  background: white;
-  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 10;
-  overflow-x: auto;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,10,18,.88);
+  backdrop-filter: blur(20px);
 }
 
 nav .container {
   display: flex;
-  gap: 25px;
-  padding: 13px 0;
+  gap: 27px;
+  padding: 17px 0;
+  overflow-x: auto;
   white-space: nowrap;
+  scrollbar-width: thin;
 }
 
 nav a {
-  text-decoration: none;
-  color: var(--green);
-  font-size: .9rem;
-  font-weight: 650;
+  color: #c3c0d3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
 }
 
 nav a:hover {
   color: var(--purple);
 }
 
+/* CONTINGUT */
+
 main {
-  padding: 35px 0 60px;
+  padding: 35px 0 100px;
+}
+
+section {
+  margin-bottom: 65px;
 }
 
 h2 {
-  color: var(--green-dark);
-  font-size: 1.45rem;
-  border-left: 5px solid var(--gold);
-  padding-left: 13px;
-  margin: 45px 0 20px;
+  position: relative;
+  margin: 65px 0 25px;
+  padding-left: 20px;
+  border-left: 3px solid var(--purple);
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 h3 {
-  color: var(--green);
-  margin-top: 25px;
+  margin: 30px 0 15px;
+  color: #c7b5fa;
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 p {
-  margin: 10px 0;
+  margin: 12px 0;
 }
 
+strong {
+  color: #eeeafc;
+}
+
+ul {
+  padding-left: 23px;
+}
+
+li {
+  margin: 9px 0;
+  color: #c7c5d3;
+}
+
+/* TARGETES */
+
 .card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 23px;
-  margin: 18px 0;
-  box-shadow: 0 5px 18px rgba(30,65,43,.045);
+  position: relative;
+  margin: 22px 0;
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter: blur(12px);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167,139,250,.38);
+  box-shadow: 0 20px 55px rgba(0,0,0,.25);
 }
 
 .note {
-  background: var(--gold-light);
-  border-left: 5px solid var(--gold);
+  border-left: 3px solid var(--gold);
 }
 
 .info {
-  background: var(--green-light);
-  border-left: 5px solid var(--green);
+  border-left: 3px solid #8e7acb;
 }
 
 .warning {
-  background: #fff1ed;
-  border-left: 5px solid var(--red);
+  border-left: 3px solid #d38b91;
 }
 
 .purple {
-  background: var(--purple-light);
-  border-left: 5px solid var(--purple);
+  border-left: 3px solid var(--purple);
+  background: rgba(128,91,190,.09);
 }
 
 .result {
-  background: #edf5ef;
-  border: 1px solid #c9dfce;
+  border: 1px solid rgba(167,139,250,.32);
+  background: linear-gradient(145deg, rgba(115,82,163,.16), rgba(255,255,255,.025));
 }
 
 .small {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: .88rem;
 }
+
+/* ESTADÍSTIQUES */
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 17px;
-  margin: 20px 0;
+  gap: 18px;
+  margin: 25px 0;
 }
 
 .stat {
-  background: white;
-  padding: 22px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  box-shadow: 0 12px 30px rgba(0,0,0,.13);
 }
 
 .stat span {
   display: block;
   color: var(--muted);
-  font-size: .85rem;
+  font-size: .9rem;
 }
 
 .stat strong {
   display: block;
-  font-size: 1.5rem;
-  color: var(--green);
-  margin-top: 5px;
+  margin-top: 8px;
+  color: #c7b5fa;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
 }
 
+/* TAULES */
+
 .table-wrap {
+  margin: 25px 0;
   overflow-x: auto;
-  margin: 20px 0;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.04);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
 }
 
 table {
-  border-collapse: collapse;
   width: 100%;
   min-width: 570px;
-  background: white;
+  border-collapse: collapse;
+  background: #11121e;
   font-size: .92rem;
 }
 
 th {
-  background: var(--green);
+  padding: 16px 13px;
+  background: linear-gradient(110deg, #4f3a79, #7652a3);
   color: white;
-  padding: 13px;
   text-align: center;
+  font-weight: 700;
 }
 
 td {
-  padding: 13px;
-  border: 1px solid var(--border);
+  padding: 15px 13px;
+  border: 1px solid rgba(255,255,255,.075);
+  color: #d8d6e2;
   text-align: center;
 }
 
 tbody tr:nth-child(even) {
-  background: #f5f8f4;
+  background: rgba(167,139,250,.055);
 }
 
+/* FÓRMULES */
+
 .formula {
-  background: #f8faf8;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin: 18px 0;
+  margin: 20px 0;
+  padding: 25px;
   overflow-x: auto;
+  border: 1px solid rgba(167,139,250,.23);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(111,78,160,.12), rgba(255,255,255,.025));
 }
 
 .formula-title {
-  color: var(--purple);
-  font-weight: 750;
-  font-size: .85rem;
+  margin-bottom: 15px;
+  color: #c7b5fa;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  letter-spacing: .7px;
-  margin-bottom: 12px;
 }
+
+mjx-container {
+  color: #eeeafc !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* GRÀFICA */
 
 .chart {
   margin: 25px 0;
 }
 
 .bar-row {
-  margin: 20px 0;
+  margin: 25px 0;
 }
 
 .bar-label {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 7px;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #e4e0ef;
   font-size: .9rem;
   font-weight: 650;
 }
 
 .bar-bg {
-  height: 18px;
-  border-radius: 20px;
-  background: #e8eee8;
+  height: 19px;
   overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: rgba(255,255,255,.07);
 }
 
 .bar {
   height: 100%;
-  border-radius: 20px;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(167,139,250,.2);
+  animation: grow 1.5s ease both;
 }
 
 .organic {
-  background: linear-gradient(90deg, #286c4b, #70aa79);
+  background: linear-gradient(90deg, #7660ad, #c1a8fa);
 }
 
 .conventional {
-  background: linear-gradient(90deg, #8060a9, #b69bd1);
+  background: linear-gradient(90deg, #555c83, #9da5d0);
 }
+
+@keyframes grow {
+  from { width: 0; }
+}
+
+/* COMPARACIÓ */
 
 .columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .columns > div {
-  padding: 20px;
-  border-radius: 13px;
-  background: white;
-  border: 1px solid var(--border);
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
 }
 
 .columns h3 {
@@ -312,45 +464,73 @@ tbody tr:nth-child(even) {
 }
 
 .conclusion {
-  border-top: 4px solid var(--green);
+  border-top: 3px solid var(--purple) !important;
 }
 
-ul {
-  padding-left: 22px;
-}
-
-li {
-  margin: 8px 0;
-}
-
-a {
-  color: var(--purple);
-  overflow-wrap: anywhere;
-}
+/* PEU DE PÀGINA */
 
 footer {
+  padding: 45px 20px;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center top, rgba(125,90,190,.15), transparent 65%),
+    #080910;
+  color: var(--muted);
   text-align: center;
-  background: var(--green-dark);
-  color: #e5eee7;
-  padding: 30px 15px;
   font-size: .9rem;
 }
 
-@media(max-width: 650px) {
-  .grid, .columns {
+footer strong {
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+}
+
+/* ANIMACIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  header {
+    padding: 70px 18px;
+  }
+
+  .grid,
+  .columns {
     grid-template-columns: 1fr;
   }
 
-  header {
-    padding: 40px 15px;
-  }
-
   .card {
-    padding: 17px;
+    padding: 19px;
   }
 
   h2 {
-    font-size: 1.25rem;
+    margin-top: 45px;
+  }
+
+  nav .container {
+    gap: 20px;
+  }
+
+  .bar-label {
+    font-size: .8rem;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
@@ -358,17 +538,21 @@ footer {
 
 <body>
 
+<div class="progress" id="progress"></div>
+
 <header>
-  <div class="tag">Investigació científica · DIGI</div>
+  <div class="header-content">
+    <div class="tag">Investigació científica · DIGI</div>
 
-  <h1>🍇 Estudi del raïm ecològic i convencional</h1>
+    <h1>🍇 Estudi del raïm ecològic i convencional</h1>
 
-  <p>
-    Anàlisi estadística del contingut de polifenols totals
-    en el raïm de l'espècie Vitis vinifera.
-  </p>
+    <p>
+      Anàlisi estadística del contingut de polifenols totals
+      en el raïm de l'espècie Vitis vinifera.
+    </p>
 
-  <div class="author">Victoria Mabel</div>
+    <div class="author">VICTORIA MABEL · RECERCA DIGITAL</div>
+  </div>
 </header>
 
 <nav>
@@ -385,14 +569,11 @@ footer {
 
 <main class="container">
 
-<!-- 1. CONTEXT -->
-
 <section id="context">
 
-<h2>1. Context de la investigació</h2>
+<h2>01. Context de la investigació</h2>
 
 <div class="card note">
-
 <strong>Objectiu de l'estudi</strong>
 
 <p>
@@ -407,11 +588,9 @@ Per fer aquesta comparació s'ha utilitzat un article científic
 localitzat a Google Acadèmic, publicat per Bunea i els seus
 col·laboradors l'any 2012.
 </p>
-
 </div>
 
 <div class="card info">
-
 <strong>Article científic seleccionat</strong>
 
 <p>
@@ -441,14 +620,12 @@ cultivated in organic and conventional systems.
 <em>Chemistry Central Journal, 6</em>, 66.
 </p>
 
-<a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank">
-Consultar l'article científic (DOI)
+<a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank" rel="noopener">
+Consultar l'article científic (DOI) ↗
 </a>
-
 </div>
 
 <div class="card warning">
-
 <strong>Important sobre les dades</strong>
 
 <p>
@@ -457,16 +634,13 @@ Napoca, no a una anàlisi de totes les varietats de raïm.
 L'article presenta els resultats com a mitjana ± desviació
 estàndard de tres anàlisis.
 </p>
-
 </div>
 
 </section>
 
-<!-- 2. DADES -->
-
 <section id="dades">
 
-<h2>2. Dades extretes de l'article</h2>
+<h2>02. Dades extretes de l'article</h2>
 
 <p>
 A partir de la taula 2 de l'article científic s'han seleccionat
@@ -484,7 +658,6 @@ els resultats de polifenols totals de la varietat Napoca.
 <th>Variància</th>
 </tr>
 </thead>
-
 <tbody>
 <tr>
 <td>Raïm ecològic</td>
@@ -493,7 +666,6 @@ els resultats de polifenols totals de la varietat Napoca.
 <td>21,1</td>
 <td>445,21</td>
 </tr>
-
 <tr>
 <td>Raïm convencional</td>
 <td>3</td>
@@ -512,7 +684,6 @@ La variància s'expressa en (mg GAE/kg)².
 </p>
 
 <div class="grid">
-
 <div class="stat">
 <span>Mitjana ecològica</span>
 <strong>1341,37</strong>
@@ -532,29 +703,23 @@ La variància s'expressa en (mg GAE/kg)².
 <span>Nombre d'anàlisis per grup</span>
 <strong>n = 3</strong>
 </div>
-
 </div>
 
 <div class="card info">
-
 <strong>Què signifiquen aquestes dades?</strong>
-
 <ul>
 <li><strong>Mitjana:</strong> el valor mitjà dels resultats.</li>
 <li><strong>SD:</strong> desviació estàndard, indica la dispersió de les dades.</li>
 <li><strong>n:</strong> nombre d'anàlisis realitzades.</li>
 <li><strong>Variància:</strong> és el quadrat de la desviació estàndard.</li>
 </ul>
-
 </div>
 
 </section>
 
-<!-- 3. GRAFICA -->
-
 <section id="grafica">
 
-<h2>3. Representació gràfica</h2>
+<h2>03. Representació gràfica</h2>
 
 <p>
 La gràfica permet observar visualment la diferència entre
@@ -586,28 +751,22 @@ els dos sistemes de cultiu.
 <p class="small">
 Comparació de les mitjanes de polifenols totals de la varietat Napoca.
 </p>
-
 </div>
 
 <div class="card result">
-
-<strong>Observació:</strong>
-
+<strong>Observació</strong>
 <p>
 El raïm ecològic presenta una mitjana de polifenols totals
 superior a la del raïm convencional. La diferència observada
 és de 109,99 mg GAE/kg.
 </p>
-
 </div>
 
 </section>
 
-<!-- 4. TEST DE WELCH -->
-
 <section id="welch">
 
-<h2>4. Càlcul del test t de Welch</h2>
+<h2>04. Càlcul del test t de Welch</h2>
 
 <p>
 La prova t de Welch permet comparar dues mitjanes de grups
@@ -620,30 +779,21 @@ publicades.
 <h3>4.1. Hipòtesis</h3>
 
 <div class="card purple">
-
 <p><strong>Hipòtesi nul·la (H₀):</strong></p>
-
-\[
-H_0:\mu_{eco}=\mu_{conv}
-\]
+\[ H_0:\mu_{eco}=\mu_{conv} \]
 
 <p><strong>Hipòtesi alternativa (H₁):</strong></p>
-
-\[
-H_1:\mu_{eco}\neq\mu_{conv}
-\]
+\[ H_1:\mu_{eco}\neq\mu_{conv} \]
 
 <p>
 Volem comprovar si existeix una diferència entre les mitjanes
 dels dos sistemes de cultiu.
 </p>
-
 </div>
 
 <h3>4.2. Fórmula de l'estadístic t</h3>
 
 <div class="formula">
-
 <div class="formula-title">Fórmula de Welch</div>
 
 \[
@@ -652,32 +802,25 @@ t=\frac{\bar{x}_1-\bar{x}_2}
 \]
 
 On:
-
 <ul>
 <li>\(\bar{x}_1\): mitjana ecològica.</li>
 <li>\(\bar{x}_2\): mitjana convencional.</li>
 <li>\(s_1,s_2\): desviacions estàndard.</li>
 <li>\(n_1,n_2\): nombre d'anàlisis.</li>
 </ul>
-
 </div>
 
 <h3>4.3. Substitució de les dades</h3>
 
 <div class="formula">
-
 <div class="formula-title">Primer pas: diferència de mitjanes</div>
-
 \[
 1341,37-1231,38=109,99
 \]
-
 </div>
 
 <div class="formula">
-
 <div class="formula-title">Segon pas: error estàndard</div>
-
 \[
 SE=\sqrt{\frac{21,1^2}{3}+\frac{21,0^2}{3}}
 \]
@@ -693,13 +836,10 @@ SE=\sqrt{295,2033}
 \[
 SE\approx17,1873
 \]
-
 </div>
 
 <div class="formula">
-
 <div class="formula-title">Tercer pas: valor de t</div>
-
 \[
 t=\frac{109,99}{17,1873}
 \]
@@ -707,13 +847,11 @@ t=\frac{109,99}{17,1873}
 \[
 \boxed{t\approx6,3995}
 \]
-
 </div>
 
 <h3>4.4. Graus de llibertat de Welch</h3>
 
 <div class="formula">
-
 \[
 df=
 \frac{
@@ -728,42 +866,38 @@ df=
 \[
 df\approx4
 \]
-
 </div>
 
 <div class="card result">
-
 <strong>Resultat del càlcul</strong>
 
 <div class="grid">
-<div>
-<span class="small">Estadístic t</span>
+<div class="stat">
+<span>Estadístic t</span>
 <strong>6,3995</strong>
 </div>
-
-<div>
-<span class="small">Graus de llibertat</span>
+<div class="stat">
+<span>Graus de llibertat</span>
 <strong>4</strong>
 </div>
 </div>
-
 </div>
 
 </section>
 
-<!-- 5. COMPARACIO -->
-
 <section id="comparacio">
 
-<h2>5. Comparació amb la taula t</h2>
+<h2>05. Comparació amb la taula t</h2>
 
 <p>
 Utilitzem un nivell de significació de:
 </p>
 
+<div class="formula">
 \[
 \alpha=0,05
 \]
+</div>
 
 <p>
 Com que la hipòtesi alternativa és bilateral, repartim
@@ -771,7 +905,6 @@ el nivell de significació entre les dues cues.
 </p>
 
 <div class="table-wrap">
-
 <table>
 <thead>
 <tr>
@@ -779,7 +912,6 @@ el nivell de significació entre les dues cues.
 <th>Valor</th>
 </tr>
 </thead>
-
 <tbody>
 <tr>
 <td>Estadístic t</td>
@@ -803,13 +935,10 @@ el nivell de significació entre les dues cues.
 </tr>
 </tbody>
 </table>
-
 </div>
 
 <div class="formula">
-
 <div class="formula-title">Regla de decisió</div>
-
 \[
 |t|>t_{crit}
 \]
@@ -817,11 +946,9 @@ el nivell de significació entre les dues cues.
 \[
 6,3995>2,776
 \]
-
 </div>
 
 <div class="card result">
-
 <strong>Decisió estadística</strong>
 
 <p>
@@ -834,55 +961,43 @@ Per tant, en aquesta comparació exploratòria,
 <strong>rebutgem H₀</strong> segons el model de Welch
 aplicat a les dades resumides.
 </p>
-
 </div>
 
 </section>
 
-<!-- 6. CONCLUSIONS -->
-
 <section id="conclusions">
 
-<h2>6. Conclusions</h2>
+<h2>06. Conclusions</h2>
 
 <div class="columns">
 
 <div class="conclusion">
-
 <h3>🍇 Raïm ecològic</h3>
-
 <p>
 El raïm ecològic de la varietat Napoca presenta una mitjana
 de 1341,37 mg GAE/kg de polifenols totals.
 </p>
-
 <p>
 Aquest resultat és superior al del raïm convencional
 en les dades estudiades.
 </p>
-
 </div>
 
 <div class="conclusion">
-
 <h3>Raïm convencional</h3>
-
 <p>
 El raïm convencional de la varietat Napoca presenta
 una mitjana de 1231,38 mg GAE/kg de polifenols totals.
 </p>
-
 <p>
 El valor és inferior al de la mostra ecològica
 en aquesta comparació.
 </p>
-
 </div>
 
 </div>
 
 <div class="card info">
-
 <strong>Conclusió general</strong>
 
 <p>
@@ -903,11 +1018,9 @@ en aquest càlcul, però no permet afirmar que tots els
 raïms ecològics tinguin necessàriament més polifenols que
 els convencionals.
 </p>
-
 </div>
 
 <div class="card warning">
-
 <strong>Limitació de l'anàlisi estadística</strong>
 
 <p>
@@ -929,19 +1042,15 @@ entre varietats; el càlcul de Welch d'aquest apartat és
 una anàlisi addicional realitzada a partir dels valors
 resumits de la taula 2.
 </p>
-
 </div>
 
 </section>
 
-<!-- 7. LLICO -->
-
 <section>
 
-<h2>7. Què hem après?</h2>
+<h2>07. Què hem après?</h2>
 
 <div class="card">
-
 <ul>
 <li>La mitjana serveix per resumir un conjunt de dades.</li>
 <li>La desviació estàndard indica com es dispersen els resultats.</li>
@@ -950,19 +1059,15 @@ resumits de la taula 2.
 <li>El valor p ajuda a valorar si la diferència observada és estadísticament significativa sota les hipòtesis del test.</li>
 <li>Una diferència estadística no implica necessàriament que es pugui generalitzar a tots els casos.</li>
 </ul>
-
 </div>
 
 </section>
 
-<!-- 8. BIBLIOGRAFIA -->
-
 <section id="bibliografia">
 
-<h2>8. Bibliografia</h2>
+<h2>08. Bibliografia</h2>
 
 <div class="card">
-
 <p>
 Bunea, C. I., Pop, N., Babeş, A. C., Matea, C., Dulf, F. V.,
 & Bunea, A. (2012). Carotenoids, total polyphenols and
@@ -971,15 +1076,14 @@ cultivated in organic and conventional systems.
 <em>Chemistry Central Journal, 6</em>, 66.
 </p>
 
-<a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank">
-https://doi.org/10.1186/1752-153X-6-66
+<a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank" rel="noopener">
+https://doi.org/10.1186/1752-153X-6-66 ↗
 </a>
 
 <p class="small">
 Article científic consultat per a l'obtenció de les dades
 de polifenols totals de la varietat Napoca.
 </p>
-
 </div>
 
 </section>
@@ -987,10 +1091,43 @@ de polifenols totals de la varietat Napoca.
 </main>
 
 <footer>
-  <strong>Victoria Mabel · DIGI</strong>
-  <p>Investigació del raïm ecològic i convencional</p>
-  <p>Vitis vinifera · Anàlisi científica i estadística</p>
+<strong>Victoria Mabel · DIGI</strong>
+<p>Investigació del raïm ecològic i convencional</p>
+<p>Vitis vinifera · Anàlisi científica i estadística</p>
+<p>© 2026 · Projecte de recerca digital</p>
 </footer>
+
+<script>
+// Barra de progrés
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const percentage = total > 0 ? (window.scrollY / total) * 100 : 0;
+  progress.style.width = percentage + "%";
+});
+
+// Animacions d'aparició
+const revealElements = document.querySelectorAll(
+  "section, .card, .stat, .formula"
+);
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+}
+</script>
 
 </body>
 </html>
