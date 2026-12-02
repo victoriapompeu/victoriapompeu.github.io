@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -232,6 +233,30 @@
       font-size: 20px;
     }
 
+    /* SEGON BOTÓ: ANÀLISI ESTADÍSTICA */
+
+    .third-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 58px;
+      padding: 0 25px;
+      border: 1px solid rgba(167,139,250,.5);
+      border-radius: 8px;
+      background: rgba(167,139,250,.10);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .25s, background .25s, box-shadow .25s;
+    }
+
+    .third-button:hover {
+      transform: translateY(-4px);
+      background: rgba(167,139,250,.20);
+      box-shadow: 0 15px 35px rgba(167,139,250,.15);
+    }
+
     .secondary-button {
       padding: 15px 8px;
       color: var(--muted);
@@ -459,7 +484,8 @@
         flex-direction: column;
       }
 
-      .primary-button {
+      .primary-button,
+      .third-button {
         width: 100%;
       }
     }
@@ -509,14 +535,21 @@
         </p>
 
         <div class="actions">
+
           <a class="primary-button" href="ia/">
             Accedir a la investigació
+            <span class="arrow">↗</span>
+          </a>
+
+          <a class="third-button" href="t/">
+            Anàlisi estadística
             <span class="arrow">↗</span>
           </a>
 
           <a class="secondary-button" href="#projecte">
             Descobrir el projecte ↓
           </a>
+
         </div>
       </div>
 
@@ -611,4 +644,3 @@
   </script>
 </body>
 </html>
-```
