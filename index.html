@@ -1,11 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a12">
-  <meta name="description" content="Projecte de DIGI de Victoria Mabel: comparació del raïm ecològic i convencional.">
-  <title>Victoria Mabel | DIGI</title>
+  <meta name="description" content="Comparació científica del raïm ecològic i convencional, Vitis vinifera.">
+  <title>Victoria Mabel | Estudi del raïm</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +62,11 @@
       text-decoration: none;
     }
 
+    .container {
+      width: min(90%, var(--max));
+      margin: auto;
+    }
+
     .progress {
       position: fixed;
       z-index: 20;
@@ -69,11 +75,6 @@
       width: 0;
       height: 3px;
       background: linear-gradient(90deg, #a78bfa, #e3e4f0);
-    }
-
-    .container {
-      width: min(90%, var(--max));
-      margin: auto;
     }
 
     header {
@@ -207,20 +208,24 @@
       margin-top: 38px;
     }
 
-    .primary-button {
+    .primary-button,
+    .third-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
+      gap: 13px;
       min-height: 58px;
-      padding: 0 26px;
-      border: 1px solid rgba(255,255,255,.28);
+      padding: 0 25px;
       border-radius: 8px;
-      background: linear-gradient(110deg, #dedee9, #a9a8bd);
-      color: #14131d;
       font-size: 14px;
       font-weight: 700;
       transition: transform .25s, box-shadow .25s;
+    }
+
+    .primary-button {
+      border: 1px solid rgba(255,255,255,.28);
+      background: linear-gradient(110deg, #dedee9, #a9a8bd);
+      color: #14131d;
     }
 
     .primary-button:hover {
@@ -228,26 +233,10 @@
       box-shadow: 0 15px 40px rgba(167,139,250,.2);
     }
 
-    .arrow {
-      font-size: 20px;
-    }
-
-    /* SEGON BOTÓ: ANÀLISI ESTADÍSTICA */
-
     .third-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-height: 58px;
-      padding: 0 25px;
       border: 1px solid rgba(167,139,250,.5);
-      border-radius: 8px;
       background: rgba(167,139,250,.10);
       color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform .25s, background .25s, box-shadow .25s;
     }
 
     .third-button:hover {
@@ -260,11 +249,14 @@
       padding: 15px 8px;
       color: var(--muted);
       font-size: 14px;
-      transition: color .2s;
     }
 
     .secondary-button:hover {
       color: var(--text);
+    }
+
+    .arrow {
+      font-size: 20px;
     }
 
     .visual {
@@ -311,19 +303,26 @@
       text-align: center;
     }
 
+    .grape {
+      display: block;
+      margin-bottom: 12px;
+      font-size: clamp(5rem, 10vw, 8rem);
+      filter: drop-shadow(0 10px 25px rgba(167,139,250,.25));
+    }
+
     .orb-text strong {
       display: block;
       color: var(--silver);
       font-family: "Playfair Display", serif;
-      font-size: clamp(5rem, 10vw, 9rem);
+      font-size: clamp(2.5rem, 5vw, 4rem);
       font-weight: 500;
-      letter-spacing: -.08em;
+      letter-spacing: -.05em;
     }
 
     .orb-text span {
       color: var(--muted);
       font-size: 11px;
-      letter-spacing: .35em;
+      letter-spacing: .25em;
       text-transform: uppercase;
     }
 
@@ -375,7 +374,7 @@
     }
 
     .section-copy {
-      max-width: 680px;
+      max-width: 750px;
       color: var(--muted);
       font-size: 15px;
       line-height: 1.9;
@@ -395,6 +394,59 @@
       color: var(--muted);
       font-size: 11px;
       letter-spacing: .04em;
+    }
+
+    .objectives {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .objective-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      transition: transform .3s, border-color .3s;
+    }
+
+    .objective-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(167,139,250,.5);
+    }
+
+    .objective-number {
+      color: var(--violet);
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+    }
+
+    .objective-card h3 {
+      margin: 12px 0;
+      color: var(--silver);
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .objective-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .source-note {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .source-note a {
+      color: var(--violet);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     footer {
@@ -431,10 +483,6 @@
       .container {
         width: min(84%, 1900px);
       }
-
-      .intro, .section-copy {
-        font-size: 21px;
-      }
     }
 
     @media (max-width: 850px) {
@@ -453,6 +501,10 @@
       .preview {
         grid-template-columns: 1fr;
         gap: 20px;
+      }
+
+      .objectives {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -511,36 +563,38 @@
 
       <div class="nav-right">
         <span class="nav-label">Projecte acadèmic · DIGI</span>
-        <button class="theme-button" id="themeToggle" aria-label="Canviar el tema" title="Canviar el tema">☼</button>
+        <button class="theme-button" id="themeToggle"
+          aria-label="Canviar el tema" title="Canviar el tema">☼</button>
       </div>
     </div>
   </header>
 
   <main class="container">
+
     <section class="hero">
       <div class="hero-content reveal">
-        <div class="eyebrow">Benvinguts al meu projecte de DIGI</div>
+        <div class="eyebrow">Projecte de recerca · DIGI</div>
 
         <h1>
-          Victoria
-          <span>Mabel.</span>
+          Estudi del
+          <span>raïm.</span>
         </h1>
 
         <p class="intro">
-          Un espai digital dedicat a la investigació, la tecnologia i
-          l'aprenentatge. En aquest projecte exploro i comparo el raïm
-          d'origen ecològic i convencional, utilitzant eines digitals
-          i fonts d'informació científica.
+          Una investigació científica sobre el raïm
+          (<em>Vitis vinifera</em>) que compara els sistemes de
+          cultiu ecològic i convencional. L'objectiu és estudiar
+          les diferències en els nutrients i els compostos
+          bioactius presents en aquest fruit.
         </p>
 
         <div class="actions">
-
-          <a class="primary-button" href="ia/">
-            Accedir a la investigació
+          <a class="primary-button" href="ia/index.html">
+            Investigació amb IA
             <span class="arrow">↗</span>
           </a>
 
-          <a class="third-button" href="t/">
+          <a class="third-button" href="t/index.html">
             Anàlisi estadística
             <span class="arrow">↗</span>
           </a>
@@ -548,7 +602,6 @@
           <a class="secondary-button" href="#projecte">
             Descobrir el projecte ↓
           </a>
-
         </div>
       </div>
 
@@ -556,13 +609,14 @@
         <div class="orb"></div>
 
         <div class="orb-text">
-          <strong>VM</strong>
-          <span>Digital research</span>
+          <span class="grape">🍇</span>
+          <strong>Vitis vinifera</strong>
+          <span>Scientific research</span>
         </div>
 
         <div class="floating-card">
-          <small>Assignatura</small>
-          <strong>DIGI · Projecte digital</strong>
+          <small>Tema d'investigació</small>
+          <strong>Raïm ecològic i convencional</strong>
         </div>
       </div>
     </section>
@@ -571,36 +625,121 @@
 
     <section class="preview reveal" id="projecte">
       <div>
-        <div class="eyebrow">El meu projecte</div>
-        <h2 class="section-heading">Ciència, tecnologia i investigació.</h2>
+        <div class="eyebrow">01 · El projecte</div>
+        <h2 class="section-heading">
+          Ciència, nutrició i investigació.
+        </h2>
       </div>
 
       <div>
         <p class="section-copy">
-          La investigació se centra en la comparació del raïm ecològic
-          i convencional (<em>Vitis vinifera</em>). L'objectiu és estudiar
-          la informació nutricional, els compostos presents en el raïm
-          i les diferències que es poden trobar entre els dos tipus de cultiu.
+          El projecte estudia la composició del raïm i analitza
+          si el sistema de cultiu pot estar relacionat amb
+          diferències en el seu contingut nutricional.
 
-          També es treballa amb eines com ChatGPT i Google Acadèmic
-          per buscar, organitzar i comparar informació.
+          La comparació se centra en el raïm ecològic i
+          convencional de l'espècie <em>Vitis vinifera</em>.
+          Per fer-ho, es treballa amb informació científica,
+          eines digitals i anàlisis de dades.
         </p>
 
         <div class="tags">
+          <span class="tag">Vitis vinifera</span>
           <span class="tag">Raïm ecològic</span>
           <span class="tag">Raïm convencional</span>
+          <span class="tag">Nutrients</span>
+          <span class="tag">Compostos bioactius</span>
           <span class="tag">Google Acadèmic</span>
           <span class="tag">Intel·ligència artificial</span>
-          <span class="tag">DIGI</span>
         </div>
       </div>
     </section>
+
+    <div class="divider"></div>
+
+    <section class="reveal" id="objectius">
+      <div class="eyebrow">02 · Objectius</div>
+      <h2 class="section-heading">Què volem investigar?</h2>
+
+      <div class="objectives">
+
+        <article class="objective-card">
+          <div class="objective-number">01</div>
+          <h3>Estudiar els nutrients</h3>
+          <p>
+            Analitzar les vitamines i els minerals presents
+            en el raïm i comparar la informació disponible
+            per als dos sistemes de cultiu.
+          </p>
+        </article>
+
+        <article class="objective-card">
+          <div class="objective-number">02</div>
+          <h3>Analitzar els compostos bioactius</h3>
+          <p>
+            Investigar els polifenols, els carotenoides
+            i altres compostos relacionats amb l'activitat
+            antioxidant del raïm.
+          </p>
+        </article>
+
+        <article class="objective-card">
+          <div class="objective-number">03</div>
+          <h3>Comparar els resultats</h3>
+          <p>
+            Utilitzar dades científiques, representacions
+            gràfiques i eines estadístiques per interpretar
+            les possibles diferències.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="preview reveal" id="metodologia">
+      <div>
+        <div class="eyebrow">03 · Metodologia</div>
+        <h2 class="section-heading">
+          De les fonts científiques als resultats.
+        </h2>
+      </div>
+
+      <div>
+        <p class="section-copy">
+          La investigació combina la consulta d'articles
+          científics localitzats a Google Acadèmic amb
+          l'ús d'eines d'intel·ligència artificial.
+
+          Les dades obtingudes s'organitzen en taules,
+          es representen mitjançant gràfiques i, quan
+          les dades ho permeten, s'analitzen amb
+          procediments estadístics.
+
+          Finalment, s'elaboren conclusions basades
+          en les fonts i els resultats disponibles.
+        </p>
+
+        <p class="source-note">
+          Nom científic de l'aliment:
+          <em>Vitis vinifera L.</em>.
+          Pots consultar la fitxa botànica de
+          <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30478388-2/general-information"
+             target="_blank" rel="noopener">
+            Plants of the World Online · Kew
+          </a>.
+        </p>
+      </div>
+    </section>
+
   </main>
 
   <footer>
     <div class="container footer-content">
       <span>© 2026 · Victoria Mabel</span>
-      <span>Projecte de DIGI · Recerca digital</span>
+      <span>Projecte de DIGI · Estudi del raïm</span>
+      <span><em>Vitis vinifera</em></span>
     </div>
   </footer>
 
@@ -609,8 +748,13 @@
     const progress = document.getElementById("progress");
 
     window.addEventListener("scroll", () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      const percentage = total > 0 ? (window.scrollY / total) * 100 : 0;
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const percentage = total > 0
+        ? (window.scrollY / total) * 100
+        : 0;
+
       progress.style.width = percentage + "%";
     });
 
@@ -619,6 +763,7 @@
 
     themeToggle.addEventListener("click", () => {
       document.body.classList.toggle("light");
+
       themeToggle.textContent =
         document.body.classList.contains("light") ? "☾" : "☼";
     });
@@ -636,10 +781,15 @@
         });
       }, { threshold: 0.12 });
 
-      revealElements.forEach((element) => observer.observe(element));
+      revealElements.forEach((element) => {
+        observer.observe(element);
+      });
     } else {
-      revealElements.forEach((element) => element.classList.add("visible"));
+      revealElements.forEach((element) => {
+        element.classList.add("visible");
+      });
     }
   </script>
+
 </body>
 </html>
