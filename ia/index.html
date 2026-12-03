@@ -1,40 +1,1498 @@
 
-<section class="section" id="resultats">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">06 · Resultats</div>
-      <h2>Anàlisi de dades</h2>
-      <p>
-        En aquesta secció es presenten els resultats de la investigació
-        sobre el raïm ecològic i convencional.
-      </p>
-    </div>
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a12">
+<meta name="description" content="Investigació sobre els nutrients i compostos bioactius del raïm ecològic i convencional, Vitis vinifera.">
 
-    <div class="chart-card" style="margin-bottom:25px;">
-      <h3>Gràfic de la investigació</h3>
-      <p>Comparació dels resultats del raïm.</p>
+<title>Investigació amb IA | Victoria Mabel</title>
 
-      <div style="margin-top:20px; padding:15px; border:1px solid var(--border); border-radius:12px; background:var(--panel2); text-align:center;">
-        <img
-          src="grafic-raim.png"
-          alt="Gràfic de la comparació del raïm ecològic i convencional"
-          style="display:block; width:100%; max-height:550px; object-fit:contain; border-radius:10px;"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-        >
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-        <p style="display:none; padding:35px 10px; color:var(--muted);">
-          No s'ha trobat la imatge. Comprova que el nom del fitxer sigui
-          grafic-raim.png i que estigui dins de la carpeta ia.
-        </p>
-      </div>
-    </div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <div class="callout">
-      <h3>Resultats pendents d'introduir</h3>
-      <p>
-        Aquest apartat està preparat per incorporar les dades reals
-        dels articles científics. No s'hi han afegit valors inventats.
-      </p>
-    </div>
+<style>
+:root {
+  --bg: #090a12;
+  --surface: rgba(255,255,255,.045);
+  --surface2: rgba(167,139,250,.075);
+  --text: #f5f4fa;
+  --muted: #aaa9bb;
+  --silver: #d8d9e5;
+  --purple: #a78bfa;
+  --purple2: #7652bd;
+  --line: rgba(255,255,255,.13);
+  --gold: #d6bd8b;
+  --max: 1250px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 75% 5%, rgba(125,90,190,.19), transparent 35%),
+    radial-gradient(ellipse at 5% 55%, rgba(90,95,150,.12), transparent 35%),
+    var(--bg);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.8;
+}
+
+body.light {
+  --bg: #f3f2f8;
+  --surface: rgba(255,255,255,.78);
+  --surface2: rgba(167,139,250,.10);
+  --text: #171622;
+  --muted: #656475;
+  --silver: #49485a;
+  --line: rgba(20,20,40,.14);
+  background: #f3f2f8;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: #d2c3ff;
+}
+
+.container {
+  width: min(91%, var(--max));
+  margin: auto;
+}
+
+.progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7652bd, #c4b5fd, #e5e7eb);
+  box-shadow: 0 0 15px rgba(167,139,250,.65);
+}
+
+/* CAPÇALERA */
+
+header {
+  position: relative;
+  padding: 85px 20px 75px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at center, rgba(125,90,190,.22), transparent 65%),
+    linear-gradient(145deg, #10111d, #090a12);
+}
+
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(167,139,250,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+header::before {
+  top: -240px;
+  left: -100px;
+}
+
+header::after {
+  right: -120px;
+  bottom: -270px;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  margin: auto;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 19px;
+  border: 1px solid rgba(167,139,250,.4);
+  border-radius: 50px;
+  background: rgba(167,139,250,.09);
+  color: #d2c3ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin: 25px 0 18px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: transparent;
+  background: linear-gradient(110deg, #fff, #b8b7c9 55%, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+header p {
+  max-width: 760px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.author {
+  margin-top: 25px;
+  color: var(--silver);
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+/* NAVEGACIÓ */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9,10,18,.91);
+  backdrop-filter: blur(20px);
+}
+
+nav .container {
+  display: flex;
+  gap: 25px;
+  padding: 16px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+nav a {
+  color: #c3c0d3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+nav a:hover {
+  color: var(--purple);
+}
+
+/* CONTINGUT */
+
+main {
+  padding: 30px 0 90px;
+}
+
+section {
+  margin-bottom: 65px;
+}
+
+h2 {
+  margin: 60px 0 25px;
+  padding-left: 18px;
+  border-left: 3px solid var(--purple);
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 28px 0 15px;
+  color: #c7b5fa;
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 12px 0;
+}
+
+strong {
+  color: var(--silver);
+}
+
+ul {
+  padding-left: 23px;
+}
+
+li {
+  margin: 9px 0;
+  color: var(--muted);
+}
+
+.section-intro {
+  max-width: 850px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* TARGETES */
+
+.card {
+  position: relative;
+  margin: 22px 0;
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: 0 15px 45px rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167,139,250,.38);
+}
+
+.note {
+  border-left: 3px solid var(--gold);
+}
+
+.info {
+  border-left: 3px solid #8e7acb;
+}
+
+.warning {
+  border-left: 3px solid #d38b91;
+}
+
+.purple {
+  border-left: 3px solid var(--purple);
+  background: rgba(128,91,190,.09);
+}
+
+.result {
+  border: 1px solid rgba(167,139,250,.32);
+  background: linear-gradient(145deg, rgba(115,82,163,.16), rgba(255,255,255,.025));
+}
+
+.small {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+/* TARGETES DE NUTRIENTS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.nutrient-card {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  transition: transform .3s;
+}
+
+.nutrient-card:hover {
+  transform: translateY(-4px);
+}
+
+.nutrient-card .symbol {
+  font-size: 28px;
+}
+
+.nutrient-card h3 {
+  margin: 8px 0;
+}
+
+.nutrient-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* TAULES */
+
+.table-wrap {
+  margin: 25px 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  background: #11121e;
+  font-size: .88rem;
+}
+
+th {
+  padding: 15px 12px;
+  background: linear-gradient(110deg, #4f3a79, #7652a3);
+  color: white;
+  text-align: center;
+}
+
+td {
+  padding: 13px 12px;
+  border: 1px solid rgba(255,255,255,.075);
+  color: #d8d6e2;
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(167,139,250,.055);
+}
+
+/* GRÀFIQUES */
+
+.chart-card {
+  margin: 25px 0;
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.02));
+}
+
+.chart-card h3 {
+  margin-top: 0;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  margin: 20px 0;
+}
+
+.chart-container.small-chart {
+  height: 320px;
+}
+
+.chart-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* IMATGE LOCAL */
+
+.image-frame {
+  margin: 25px 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.image-frame img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.image-caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ENLLAÇOS */
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border: 1px solid rgba(167,139,250,.4);
+  border-radius: 8px;
+  background: rgba(167,139,250,.08);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.source-link:hover {
+  background: rgba(167,139,250,.18);
+}
+
+/* ARTICLES */
+
+.article-card {
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.article-card h3 {
+  margin-top: 0;
+}
+
+.article-status {
+  display: inline-block;
+  margin: 10px 0;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: rgba(214,189,139,.12);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* CONCLUSIONS */
+
+.conclusion {
+  border-top: 3px solid var(--purple);
+}
+
+footer {
+  padding: 40px 20px;
+  border-top: 1px solid var(--line);
+  background: #080910;
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+}
+
+footer strong {
+  color: var(--silver);
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+/* ANIMACIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  header {
+    padding: 65px 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  h2 {
+    margin-top: 45px;
+  }
+
+  nav .container {
+    gap: 20px;
+  }
+
+  .chart-container {
+    height: 330px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+  <div class="header-content">
+    <div class="tag">Investigació científica · Intel·ligència artificial</div>
+
+    <h1>🍇 El raïm ecològic i convencional</h1>
+
+    <p>
+      Estudi dels nutrients i compostos bioactius de
+      <em>Vitis vinifera</em> i comparació de dos sistemes de cultiu.
+    </p>
+
+    <div class="author">VICTORIA MABEL · RECERCA DIGITAL</div>
   </div>
+</header>
+
+<nav>
+  <div class="container">
+    <a href="../">Inici</a>
+    <a href="#objectiu">Objectiu</a>
+    <a href="#nutrients">Nutrients</a>
+    <a href="#compostos">Compostos bioactius</a>
+    <a href="#comparacio">Comparació</a>
+    <a href="#resultats">Resultats</a>
+    <a href="#articles">Articles</a>
+    <a href="#conclusions">Conclusions</a>
+    <a href="#bibliografia">Bibliografia</a>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- 01 OBJECTIU -->
+
+<section id="objectiu">
+
+<h2>01. Objectiu de la investigació</h2>
+
+<div class="card note">
+  <strong>Què volem investigar?</strong>
+
+  <p>
+    L'objectiu d'aquest projecte és comparar la composició
+    nutricional i els compostos bioactius del raïm
+    (<em>Vitis vinifera</em>) segons si prové d'un cultiu
+    ecològic o d'un cultiu convencional.
+  </p>
+
+  <p>
+    Ens interessa estudiar especialment les vitamines,
+    els minerals, els polifenols, els carotenoides i
+    l'activitat antioxidant.
+  </p>
+
+  <p>
+    La investigació utilitza informació científica publicada
+    i dades extretes d'articles per comprendre les possibles
+    diferències entre els dos sistemes de producció.
+  </p>
+</div>
+
+<div class="grid">
+
+  <div class="nutrient-card">
+    <div class="symbol">🌱</div>
+    <h3>Cultiu ecològic</h3>
+    <p>
+      Sistema de producció regulat que segueix normes
+      específiques de producció ecològica i limita
+      l'ús de determinats productes sintètics.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">🍇</div>
+    <h3>Cultiu convencional</h3>
+    <p>
+      Sistema de producció agrícola que pot utilitzar
+      fertilitzants i productes fitosanitaris autoritzats,
+      d'acord amb la normativa corresponent.
+    </p>
+  </div>
+
+</div>
+
+<div class="card info">
+  <strong>Una qüestió important</strong>
+  <p>
+    No es pot afirmar que un sistema de cultiu sigui sempre
+    millor que l'altre. La composició del raïm també pot
+    dependre de la varietat, el clima, el sòl, la maduració
+    i les condicions de conservació.
+  </p>
+</div>
+
 </section>
+
+<!-- 02 NUTRIENTS -->
+
+<section id="nutrients">
+
+<h2>02. Nutrients del raïm</h2>
+
+<p class="section-intro">
+  El raïm és un fruit que conté aigua, sucres, fibra,
+  vitamines i minerals. La quantitat de cada nutrient
+  pot variar segons la varietat i les condicions de cultiu.
+</p>
+
+<div class="grid">
+
+  <div class="nutrient-card">
+    <div class="symbol">🍊</div>
+    <h3>Vitamina C</h3>
+    <p>
+      També anomenada àcid ascòrbic. Participa en la protecció
+      de les cèl·lules davant l'estrès oxidatiu i contribueix
+      al funcionament normal del sistema immunitari.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">🌿</div>
+    <h3>Vitamina K</h3>
+    <p>
+      És una vitamina relacionada amb la coagulació normal
+      de la sang i el manteniment dels ossos.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">⚡</div>
+    <h3>Vitamines del grup B</h3>
+    <p>
+      El raïm conté petites quantitats de vitamines del grup B,
+      que participen en diferents processos del metabolisme.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">🧪</div>
+    <h3>Minerals</h3>
+    <p>
+      Entre els minerals que es poden trobar en el raïm
+      hi ha el potassi, el coure i el manganès, entre altres.
+    </p>
+  </div>
+
+</div>
+
+<div class="card warning">
+  <strong>Nota sobre les dades nutricionals</strong>
+  <p>
+    Aquestes descripcions expliquen quins nutrients es poden
+    estudiar en el raïm. No són resultats d'una comparació
+    directa entre cultiu ecològic i convencional.
+  </p>
+  <p>
+    Per afirmar que un sistema presenta més quantitat d'una
+    vitamina o mineral cal incorporar una font científica
+    que hagi mesurat específicament aquest nutrient en els
+    dos sistemes de cultiu.
+  </p>
+</div>
+
+</section>
+
+<!-- 03 COMPOSTOS BIOACTIUS -->
+
+<section id="compostos">
+
+<h2>03. Compostos bioactius</h2>
+
+<p class="section-intro">
+  Els compostos bioactius són substàncies presents en els
+  aliments que poden tenir activitat biològica. En el raïm,
+  destaquen especialment els polifenols i els carotenoides.
+</p>
+
+<div class="grid">
+
+  <div class="nutrient-card">
+    <div class="symbol">🟣</div>
+    <h3>Polifenols</h3>
+    <p>
+      Són compostos vegetals amb activitat antioxidant.
+      En el raïm es troben especialment a la pell i les llavors.
+      Alguns exemples són els flavonoides i els antocians.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">🥕</div>
+    <h3>Carotenoides</h3>
+    <p>
+      Són pigments naturals presents en els vegetals.
+      En les pells de raïm s'han identificat compostos
+      com la luteïna i el betacarotè.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">✨</div>
+    <h3>Activitat antioxidant</h3>
+    <p>
+      És la capacitat d'una mostra de reaccionar davant
+      determinats radicals o oxidants en condicions
+      experimentals. Es pot estudiar amb mètodes com DPPH
+      i ORAC.
+    </p>
+  </div>
+
+  <div class="nutrient-card">
+    <div class="symbol">🍇</div>
+    <h3>Antocians</h3>
+    <p>
+      Són pigments del grup dels flavonoides que contribueixen
+      als colors vermells, blaus i violacis de moltes
+      varietats de raïm.
+    </p>
+  </div>
+
+</div>
+
+<div class="card info">
+  <strong>Què estudia l'article científic de Bunea et al. (2012)?</strong>
+  <p>
+    L'estudi compara nou varietats de raïm ecològic i
+    convencional i analitza els carotenoides, els polifenols
+    totals i l'activitat antioxidant de les pells.
+  </p>
+  <p>
+    És una font especialment útil per estudiar la part
+    dels compostos bioactius del nostre projecte.
+  </p>
+</div>
+
+</section>
+
+<!-- 04 COMPARACIO -->
+
+<section id="comparacio">
+
+<h2>04. Comparació dels dos sistemes de cultiu</h2>
+
+<p class="section-intro">
+  La comparació científica ha de tenir en compte els
+  mateixos compostos, les mateixes unitats i les mateixes
+  condicions d'anàlisi.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Aspecte</th>
+  <th>Cultiu ecològic</th>
+  <th>Cultiu convencional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Polifenols</td>
+  <td>Mesurats en l'article</td>
+  <td>Mesurats en l'article</td>
+</tr>
+<tr>
+  <td>Carotenoides</td>
+  <td>Mesurats en l'article</td>
+  <td>Mesurats en l'article</td>
+</tr>
+<tr>
+  <td>Activitat antioxidant</td>
+  <td>Mesurada en l'article</td>
+  <td>Mesurada en l'article</td>
+</tr>
+<tr>
+  <td>Vitamines</td>
+  <td>Calen fonts específiques</td>
+  <td>Calen fonts específiques</td>
+</tr>
+<tr>
+  <td>Minerals</td>
+  <td>Calen fonts específiques</td>
+  <td>Calen fonts específiques</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card warning">
+  <strong>Per què no hem omplert totes les caselles amb números?</strong>
+  <p>
+    Perquè no totes les substàncies apareixen mesurades
+    en el mateix article. És millor indicar quines dades
+    tenim i quines fonts falten que inventar valors.
+  </p>
+</div>
+
+</section>
+
+<!-- 05 RESULTATS -->
+
+<section id="resultats">
+
+<h2>05. Resultats de l'article científic</h2>
+
+<div class="card info">
+  <strong>Font de les dades</strong>
+  <p>
+    Bunea, C. I., Pop, N., Babeş, A. C., Matea, C.,
+    Dulf, F. V., i Bunea, A. (2012).
+  </p>
+  <p>
+    L'estudi analitza nou varietats de raïm
+    (<em>Vitis vinifera</em>) de cultiu ecològic i convencional.
+    Els resultats de polifenols totals s'expressen en
+    mg GAE/kg de pes fresc.
+  </p>
+  <a class="source-link"
+     href="https://doi.org/10.1186/1752-153X-6-66"
+     target="_blank" rel="noopener">
+     Consultar l'article original ↗
+  </a>
+</div>
+
+<h3>5.1. Polifenols totals de nou varietats</h3>
+
+<p>
+  La taula mostra les mitjanes de polifenols totals
+  publicades a l'article per a cada varietat.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Varietat</th>
+  <th>Ecològic</th>
+  <th>Convencional</th>
+  <th>Unitat</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Aromat de Iași</td><td>220,38</td><td>228,84</td><td>mg GAE/kg</td></tr>
+<tr><td>Traminer roz</td><td>219,33</td><td>330,37</td><td>mg GAE/kg</td></tr>
+<tr><td>Riesling italian</td><td>423,43</td><td>436,12</td><td>mg GAE/kg</td></tr>
+<tr><td>Fetească regală</td><td>579,94</td><td>575,71</td><td>mg GAE/kg</td></tr>
+<tr><td>Muscat Ottonel</td><td>631,38</td><td>541,27</td><td>mg GAE/kg</td></tr>
+<tr><td>Timpuriu de Cluj</td><td>331,34</td><td>380,62</td><td>mg GAE/kg</td></tr>
+<tr><td>Napoca</td><td>1341,37</td><td>1231,38</td><td>mg GAE/kg</td></tr>
+<tr><td>Chasselas doré</td><td>163,26</td><td>148,47</td><td>mg GAE/kg</td></tr>
+<tr><td>Muscat Hamburg</td><td>978,08</td><td>953,04</td><td>mg GAE/kg</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="small">
+  Font: Bunea et al. (2012), taula 2. Valors de mitjana
+  de tres anàlisis. GAE significa equivalents d'àcid gàl·lic.
+</p>
+
+<div class="chart-card">
+  <h3>Gràfica 1. Polifenols totals per varietat</h3>
+  <p class="small">
+    Comparació de les mitjanes de cultiu ecològic i convencional.
+  </p>
+
+  <div class="chart-container">
+    <canvas id="polyphenolChart"></canvas>
+  </div>
+
+  <p class="chart-note">
+    Unitat: mg GAE/kg de pes fresc. Font: Bunea et al. (2012).
+  </p>
+</div>
+
+<h3>5.2. Exemple: varietat Napoca</h3>
+
+<div class="grid">
+  <div class="nutrient-card">
+    <span class="small">Raïm ecològic</span>
+    <h3>1341,37 mg/kg</h3>
+    <p>Polifenols totals</p>
+  </div>
+
+  <div class="nutrient-card">
+    <span class="small">Raïm convencional</span>
+    <h3>1231,38 mg/kg</h3>
+    <p>Polifenols totals</p>
+  </div>
+</div>
+
+<div class="card result">
+  <strong>Diferència observada</strong>
+  <p>
+    En la varietat Napoca, la mitjana ecològica és
+    109,99 mg GAE/kg superior a la convencional.
+  </p>
+  <p>
+    Això representa aproximadament un 8,93% més respecte
+    del valor convencional.
+  </p>
+  <p>
+    Aquest resultat correspon a aquesta varietat i a les
+    condicions de l'estudi. No es pot aplicar automàticament
+    a totes les varietats de raïm.
+  </p>
+</div>
+
+<h3>5.3. Carotenoides</h3>
+
+<p>
+  L'article també analitza dos carotenoides de la pell
+  del raïm: el betacarotè i la luteïna.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Varietat</th>
+  <th>Carotenoide</th>
+  <th>Ecològic</th>
+  <th>Convencional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Muscat Ottonel</td>
+  <td>Betacarotè</td>
+  <td>504,9</td>
+  <td>593,2</td>
+</tr>
+<tr>
+  <td>Napoca</td>
+  <td>Betacarotè</td>
+  <td>369,0</td>
+  <td>229,6</td>
+</tr>
+<tr>
+  <td>Fetească regală</td>
+  <td>Luteïna</td>
+  <td>855,0</td>
+  <td>825,0</td>
+</tr>
+<tr>
+  <td>Napoca</td>
+  <td>Luteïna</td>
+  <td>701,0</td>
+  <td>689,0</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="small">
+  Unitats: μg/kg de mostra. Dades seleccionades de la taula 1
+  de Bunea et al. (2012).
+</p>
+
+<div class="card warning">
+  <strong>Interpretació dels carotenoides</strong>
+  <p>
+    Els resultats no segueixen sempre la mateixa tendència.
+    Per exemple, el betacarotè de Muscat Ottonel és superior
+    en la mostra convencional, mentre que en Napoca és
+    superior en la mostra ecològica.
+  </p>
+  <p>
+    Això mostra que les diferències poden dependre de la
+    varietat i del compost que s'analitza.
+  </p>
+</div>
+
+<h3>5.4. Activitat antioxidant</h3>
+
+<p>
+  Els investigadors també van estudiar l'activitat
+  antioxidant mitjançant els mètodes DPPH i ORAC.
+  En la varietat Napoca van obtenir aquests resultats:
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+  <th>Mètode</th>
+  <th>Ecològic</th>
+  <th>Convencional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DPPH</td>
+  <td>32,12 ± 1,4</td>
+  <td>25,07 ± 1,3</td>
+</tr>
+<tr>
+  <td>ORAC</td>
+  <td>43,5 ± 0,95</td>
+  <td>40,4 ± 0,5</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="small">
+  DPPH: μg Trolox/g. ORAC: μmol TE/g.
+  Els dos mètodes tenen unitats diferents i no s'han de
+  comparar directament entre si.
+</p>
+
+<div class="chart-card">
+  <h3>Gràfica 2. Activitat antioxidant de Napoca</h3>
+  <div class="chart-container small-chart">
+    <canvas id="dpphChart"></canvas>
+  </div>
+  <p class="chart-note">
+    Comparació DPPH. Unitats: μg Trolox/g.
+  </p>
+</div>
+
+<div class="chart-card">
+  <h3>Gràfica 3. Activitat antioxidant ORAC de Napoca</h3>
+  <div class="chart-container small-chart">
+    <canvas id="oracChart"></canvas>
+  </div>
+  <p class="chart-note">
+    Comparació ORAC. Unitats: μmol TE/g.
+  </p>
+</div>
+
+</section>
+
+<!-- 06 GRAFIC ORIGINAL -->
+
+<section id="grafica-original">
+
+<h2>06. Gràfic original del projecte</h2>
+
+<div class="image-frame">
+  <img
+    src="grafic-raim.png"
+    alt="Gràfic original del projecte sobre el raïm ecològic i convencional"
+    onerror="this.style.display='none'; document.getElementById('imageFallback').style.display='block';"
+  >
+
+  <p id="imageFallback" style="display:none; padding:35px 10px; color:var(--muted);">
+    No s'ha pogut carregar grafic-raim.png.
+    Comprova que el fitxer estigui dins de la carpeta ia
+    i que el nom sigui exactament igual.
+  </p>
+
+  <p class="image-caption">
+    Gràfic original del projecte. Es conserva el fitxer
+    grafic-raim.png de la carpeta ia.
+  </p>
+</div>
+
+</section>
+
+<!-- 07 ARTICLES -->
+
+<section id="articles">
+
+<h2>07. Articles científics de Google Acadèmic</h2>
+
+<div class="card info">
+  <strong>Selecció de fonts científiques</strong>
+  <p>
+    El professor demana seleccionar tres articles científics
+    que tractin específicament el raïm, els nutrients o els
+    compostos bioactius i dels quals només es pugui consultar
+    el resum, sense accés al PDF complet.
+  </p>
+  <p>
+    Cal comprovar individualment aquestes condicions a
+    Google Acadèmic abans d'incorporar cada article.
+  </p>
+  <a class="source-link"
+     href="https://scholar.google.com/scholar?q=%22Vitis+vinifera%22+organic+conventional+polyphenols+carotenoids"
+     target="_blank" rel="noopener">
+     Obrir cerca de Google Acadèmic ↗
+  </a>
+</div>
+
+<div class="article-card">
+  <span class="article-status">Font complementària verificada · Text complet disponible</span>
+  <h3>Bunea et al. (2012)</h3>
+  <p>
+    <strong>Títol:</strong> Carotenoids, total polyphenols and
+    antioxidant activity of grapes (Vitis vinifera) cultivated
+    in organic and conventional systems.
+  </p>
+  <p>
+    <strong>Revista:</strong> Chemistry Central Journal, 6, 66.
+  </p>
+  <p>
+    Aquest article s'utilitza com a font de les dades
+    comparatives d'aquesta pàgina. No compta com un dels
+    tres articles exigits pel professor perquè disposa
+    de text complet i PDF.
+  </p>
+  <a class="source-link"
+     href="https://doi.org/10.1186/1752-153X-6-66"
+     target="_blank" rel="noopener">
+     Consultar article ↗
+  </a>
+</div>
+
+<div class="article-card">
+  <h3>Article científic seleccionat 1</h3>
+  <p>
+    Pendent d'incorporar després de verificar el títol,
+    els autors, l'any, la revista i les condicions d'accés.
+  </p>
+</div>
+
+<div class="article-card">
+  <h3>Article científic seleccionat 2</h3>
+  <p>
+    Pendent de verificació a Google Acadèmic.
+  </p>
+</div>
+
+<div class="article-card">
+  <h3>Article científic seleccionat 3</h3>
+  <p>
+    Pendent de verificació a Google Acadèmic.
+  </p>
+</div>
+
+</section>
+
+<!-- 08 CONCLUSIONS -->
+
+<section id="conclusions">
+
+<h2>08. Conclusions de la investigació</h2>
+
+<div class="card conclusion">
+  <strong>Què podem concloure a partir de les dades?</strong>
+
+  <p>
+    L'article de Bunea et al. (2012) mostra que les diferències
+    entre el raïm ecològic i convencional no són iguals
+    per a totes les varietats ni per a tots els compostos.
+  </p>
+
+  <p>
+    En el cas dels polifenols totals, la varietat Napoca
+    presenta valors més elevats en la mostra ecològica.
+    En canvi, altres varietats presenten valors més elevats
+    en la mostra convencional.
+  </p>
+
+  <p>
+    Pel que fa als carotenoides, també s'observen diferències
+    segons la varietat i el compost analitzat.
+  </p>
+
+  <p>
+    En la varietat Napoca, els resultats dels mètodes DPPH
+    i ORAC són superiors en la mostra ecològica.
+  </p>
+</div>
+
+<div class="card warning">
+  <strong>Limitacions de la investigació</strong>
+  <ul>
+    <li>
+      Les dades corresponen a nou varietats concretes
+      i no representen tots els tipus de raïm.
+    </li>
+    <li>
+      L'article analitza especialment les pells del raïm
+      i no tots els nutrients del fruit.
+    </li>
+    <li>
+      Les dades d'aquest article no permeten establir
+      conclusions sobre totes les vitamines i minerals.
+    </li>
+    <li>
+      Les condicions de cultiu, la varietat i la maduració
+      poden influir en els resultats.
+    </li>
+  </ul>
+</div>
+
+</section>
+
+<!-- 09 BIBLIOGRAFIA -->
+
+<section id="bibliografia">
+
+<h2>09. Bibliografia</h2>
+
+<div class="card">
+  <p>
+    Bunea, C. I., Pop, N., Babeş, A. C., Matea, C.,
+    Dulf, F. V., & Bunea, A. (2012).
+    Carotenoids, total polyphenols and antioxidant activity
+    of grapes (<em>Vitis vinifera</em>) cultivated in organic
+    and conventional systems.
+    <em>Chemistry Central Journal, 6</em>, 66.
+  </p>
+
+  <a href="https://doi.org/10.1186/1752-153X-6-66"
+     target="_blank" rel="noopener">
+    https://doi.org/10.1186/1752-153X-6-66
+  </a>
+
+  <p class="small">
+    Font principal de les dades de polifenols, carotenoides
+    i activitat antioxidant d'aquesta pàgina.
+  </p>
+</div>
+
+<div class="card info">
+  <strong>Nota bibliogràfica</strong>
+  <p>
+    La bibliografia final s'ampliarà amb els tres articles
+    científics seleccionats i verificats per a l'activitat
+    de Google Acadèmic.
+  </p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>Victoria Mabel · DIGI</strong>
+  <p>Investigació del raïm ecològic i convencional</p>
+  <p><em>Vitis vinifera</em> · Nutrients i compostos bioactius</p>
+
+  <div class="footer-links">
+    <a href="../">Pàgina principal</a>
+    <a href="../t/index.html">Anàlisi estadística</a>
+  </div>
+
+  <p>© 2026 · Projecte de recerca digital</p>
+</footer>
+
+<script>
+// BARRA DE PROGRÉS
+
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+  const total =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percentage = total > 0
+    ? (window.scrollY / total) * 100
+    : 0;
+
+  progress.style.width = percentage + "%";
+});
+
+// GRÀFIQUES
+
+Chart.defaults.color = "#c7c5d3";
+Chart.defaults.font.family = "DM Sans";
+
+const labels = [
+  "Aromat de Iași",
+  "Traminer roz",
+  "Riesling italian",
+  "Fetească regală",
+  "Muscat Ottonel",
+  "Timpuriu de Cluj",
+  "Napoca",
+  "Chasselas doré",
+  "Muscat Hamburg"
+];
+
+const organicData = [
+  220.38, 219.33, 423.43, 579.94, 631.38,
+  331.34, 1341.37, 163.26, 978.08
+];
+
+const conventionalData = [
+  228.84, 330.37, 436.12, 575.71, 541.27,
+  380.62, 1231.38, 148.47, 953.04
+];
+
+const commonOptions = {
+  responsive: true,
+  maintainAspectRatio: false,
+  interaction: {
+    mode: "index",
+    intersect: false
+  },
+  plugins: {
+    legend: {
+      position: "bottom",
+      labels: {
+        usePointStyle: true,
+        padding: 20
+      }
+    }
+  },
+  scales: {
+    x: {
+      ticks: {
+        maxRotation: 55,
+        minRotation: 25
+      },
+      grid: {
+        color: "rgba(255,255,255,.05)"
+      }
+    },
+    y: {
+      beginAtZero: true,
+      grid: {
+        color: "rgba(255,255,255,.08)"
+      }
+    }
+  }
+};
+
+new Chart(document.getElementById("polyphenolChart"), {
+  type: "bar",
+  data: {
+    labels,
+    datasets: [
+      {
+        label: "Ecològic",
+        data: organicData,
+        backgroundColor: "rgba(167,139,250,.82)",
+        borderColor: "#bda7fa",
+        borderWidth: 1,
+        borderRadius: 5
+      },
+      {
+        label: "Convencional",
+        data: conventionalData,
+        backgroundColor: "rgba(126,139,190,.78)",
+        borderColor: "#9da5d0",
+        borderWidth: 1,
+        borderRadius: 5
+      }
+    ]
+  },
+  options: commonOptions
+});
+
+// DPPH
+
+new Chart(document.getElementById("dpphChart"), {
+  type: "bar",
+  data: {
+    labels: ["Ecològic", "Convencional"],
+    datasets: [{
+      label: "DPPH (μg Trolox/g)",
+      data: [32.12, 25.07],
+      backgroundColor: [
+        "rgba(167,139,250,.85)",
+        "rgba(126,139,190,.85)"
+      ],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: { color: "rgba(255,255,255,.08)" }
+      },
+      x: {
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// ORAC
+
+new Chart(document.getElementById("oracChart"), {
+  type: "bar",
+  data: {
+    labels: ["Ecològic", "Convencional"],
+    datasets: [{
+      label: "ORAC (μmol TE/g)",
+      data: [43.5, 40.4],
+      backgroundColor: [
+        "rgba(167,139,250,.85)",
+        "rgba(126,139,190,.85)"
+      ],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        grid: { color: "rgba(255,255,255,.08)" }
+      },
+      x: {
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// ANIMACIONS
+
+const revealElements = document.querySelectorAll(
+  "section, .card, .nutrient-card, .chart-card, .article-card"
+);
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+} else {
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
+  });
+}
+</script>
+
+</body>
+</html>
