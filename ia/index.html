@@ -1,58 +1,510 @@
 
-<section>
-  <h2>7. Articles que hem trobat</h2>
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recerca del raïm | Victoria Mabel</title>
 
-  <p>
-    Per buscar informació més concreta sobre el raïm, hem mirat
-    diferents articles científics a Google Acadèmic. Ens hem
-    fixat sobretot en els que parlen dels nutrients i de les
-    substàncies que hi ha al raïm.
-  </p>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <div class="article">
-    <h3>Article 1</h3>
-    <p><strong>Títol:</strong> Carotenoids, total polyphenols and antioxidant activity of grapes (Vitis vinifera) cultivated in organic and conventional systems.</p>
-    <p><strong>Autors:</strong> Claudiu-Ioan Bunea, Nastasia Pop, Anca Cristina Babeş, Cristian Matea, Francisc V. Dulf i Andrea Bunea.</p>
-    <p><strong>Any:</strong> 2012.</p>
-    <p><strong>Revista:</strong> Chemistry Central Journal.</p>
-    <p>
-      <a href="https://pubmed.ncbi.nlm.nih.gov/22762349/"
-         target="_blank" rel="noopener">
-        Veure l'article i el resum →
-      </a>
-    </p>
-  </div>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: white;
+      color: #333;
+      line-height: 1.6;
+    }
 
-  <div class="article">
-    <h3>Article 2</h3>
-    <p><strong>Títol:</strong> Pendent de completar.</p>
-    <p><strong>Autors:</strong> Pendent de completar.</p>
-    <p><strong>Any:</strong> Pendent de completar.</p>
-    <p><strong>Revista:</strong> Pendent de completar.</p>
-    <p>
-      <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+grape+organic+conventional+nutrients"
-         target="_blank" rel="noopener">
-        Buscar articles →
-      </a>
-    </p>
-  </div>
+    header {
+      padding: 20px 8%;
+      border-bottom: 1px solid #eee;
+    }
 
-  <div class="article">
-    <h3>Article 3</h3>
-    <p><strong>Títol:</strong> Pendent de completar.</p>
-    <p><strong>Autors:</strong> Pendent de completar.</p>
-    <p><strong>Any:</strong> Pendent de completar.</p>
-    <p><strong>Revista:</strong> Pendent de completar.</p>
-    <p>
-      <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+grape+polyphenols+vitamins+minerals"
-         target="_blank" rel="noopener">
-        Buscar articles →
-      </a>
-    </p>
-  </div>
+    header h1 {
+      margin: 0;
+      color: #65458a;
+      font-size: 23px;
+      font-weight: normal;
+    }
 
-  <p>
-    Amb aquests articles volem tenir informació de diferents
-    investigacions i comparar-la amb el que hem trobat amb la IA.
-  </p>
-</section>
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    nav a {
+      color: #65458a;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 25px;
+    }
+
+    .introduccio h2 {
+      color: #49345f;
+      font-size: 32px;
+      font-weight: normal;
+    }
+
+    .introduccio p {
+      color: #666;
+      max-width: 750px;
+    }
+
+    section {
+      margin: 42px 0;
+    }
+
+    section h2 {
+      color: #65458a;
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    section p {
+      color: #555;
+    }
+
+    .taula-contenidor {
+      overflow-x: auto;
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #e8e1ef;
+      padding: 11px;
+      text-align: left;
+    }
+
+    th {
+      background: #f3eef8;
+      color: #49345f;
+    }
+
+    .article {
+      border: 1px solid #e8e1ef;
+      border-radius: 6px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .article h3 {
+      color: #65458a;
+      font-size: 19px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .article p {
+      font-size: 14px;
+      margin: 7px 0;
+    }
+
+    .article a, section a {
+      color: #65458a;
+    }
+
+    .nota {
+      background: #f7f4fa;
+      border-left: 3px solid #8062a3;
+      padding: 14px 18px;
+      margin: 20px 0;
+    }
+
+    .grafica {
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .grafica img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .grafica p {
+      font-size: 13px;
+      color: #888;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #eee;
+      padding: 20px;
+      margin-top: 55px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin-top: 25px;
+      }
+
+      .introduccio h2 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>El raïm</h1>
+
+    <nav>
+      <a href="../index.html">Inici</a>
+      <a href="./index.html">Recerca</a>
+      <a href="../t/index.html">Anàlisi estadística</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="introduccio">
+      <h2>Recerca sobre el raïm</h2>
+
+      <p>
+        En aquesta part expliquem la informació que hem
+        buscat sobre el raïm ecològic i convencional.
+        També comparem el que ens ha aportat la IA amb
+        la informació que podem trobar en articles científics.
+      </p>
+    </div>
+
+    <section>
+      <h2>1. Per què hem escollit el raïm?</h2>
+
+      <p>
+        Hem escollit el raïm perquè és una fruita que
+        consumim habitualment i que conté diferents nutrients.
+        Ens ha semblat interessant investigar si el tipus
+        de cultiu pot influir en la quantitat d'aquestes
+        substàncies.
+      </p>
+
+      <p>
+        El seu nom científic és <i>Vitis vinifera</i>.
+        En el treball comparem el raïm ecològic amb
+        el convencional.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Què hem buscat?</h2>
+
+      <p>
+        Ens hem centrat en diferents vitamines, minerals
+        i compostos que es poden trobar en el raïm.
+      </p>
+
+      <div class="taula-contenidor">
+        <table>
+          <thead>
+            <tr>
+              <th>Substància</th>
+              <th>Què és?</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Vitamina C</td>
+              <td>Una vitamina que també actua com a antioxidant.</td>
+            </tr>
+
+            <tr>
+              <td>Vitamina E</td>
+              <td>Una vitamina amb funció antioxidant.</td>
+            </tr>
+
+            <tr>
+              <td>Vitamines del grup B</td>
+              <td>Participen en diferents funcions del cos.</td>
+            </tr>
+
+            <tr>
+              <td>Polifenols</td>
+              <td>Compostos naturals presents en les plantes.</td>
+            </tr>
+
+            <tr>
+              <td>Carotenoides</td>
+              <td>Pigments naturals que es troben en alguns aliments.</td>
+            </tr>
+
+            <tr>
+              <td>Minerals</td>
+              <td>Com el ferro, el coure i el magnesi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Informació de la IA</h2>
+
+      <p>
+        Primer hem utilitzat la intel·ligència artificial
+        per entendre millor el tema i saber quins nutrients
+        i compostos podíem investigar.
+      </p>
+
+      <p>
+        Ens ha ajudat a ordenar les idees i a entendre
+        alguns conceptes que no coneixíem.
+      </p>
+
+      <p>
+        Tot i això, no ens podem quedar només amb les
+        seves respostes, perquè de vegades pot donar
+        informació que no sigui del tot correcta.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Cerca a Google Acadèmic</h2>
+
+      <p>
+        Després hem buscat articles científics a Google
+        Acadèmic. Per trobar informació relacionada amb
+        el nostre tema hem utilitzat el nom
+        <i>Vitis vinifera</i> i paraules en anglès com
+        organic, conventional, nutrients i polyphenols.
+      </p>
+
+      <p>
+        Hem fet servir aquesta eina per trobar investigacions
+        que parlin directament del raïm i de la seva composició.
+      </p>
+
+      <p>
+        <a href="https://scholar.google.com/"
+           target="_blank" rel="noopener">
+          Entrar a Google Acadèmic →
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Comparació de les dues eines</h2>
+
+      <p>
+        Quan comparem les dues fonts, veiem que cadascuna
+        ens serveix per a una cosa diferent.
+      </p>
+
+      <div class="taula-contenidor">
+        <table>
+          <thead>
+            <tr>
+              <th>IA</th>
+              <th>Google Acadèmic</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Explica els temes de manera senzilla.</td>
+              <td>Permet trobar articles científics.</td>
+            </tr>
+
+            <tr>
+              <td>Ajuda a entendre paraules i conceptes.</td>
+              <td>Ofereix informació d'investigacions publicades.</td>
+            </tr>
+
+            <tr>
+              <td>Les respostes poden contenir errors.</td>
+              <td>Cal comprovar que els articles siguin adequats.</td>
+            </tr>
+
+            <tr>
+              <td>És útil per començar a investigar.</td>
+              <td>És útil per comprovar les dades.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="nota">
+        En el nostre cas, la IA ens ha ajudat a entendre
+        el tema, mentre que Google Acadèmic ens serveix
+        per buscar estudis i comprovar la informació.
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Gràfic de la recerca</h2>
+
+      <p>
+        Aquí es mostra el gràfic que hem preparat per
+        representar les dades de la comparació.
+      </p>
+
+      <div class="grafica">
+        <img
+          src="grafic-raim.png"
+          alt="Gràfic de la comparació del raïm ecològic i convencional"
+          onerror="this.style.display='none'; document.getElementById('avis-grafic').style.display='block';">
+
+        <p id="avis-grafic" style="display:none;">
+          No s'ha trobat grafic-raim.png. Comprova que
+          la imatge estigui dins de la carpeta ia.
+        </p>
+
+        <p>Gràfic de les dades del raïm.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Articles científics</h2>
+
+      <p>
+        També hem de consultar tres articles científics
+        relacionats amb el nostre tema. En aquest apartat
+        posem les dades de cada article i l'enllaç per consultar-lo.
+      </p>
+
+      <div class="article">
+        <h3>Article 1</h3>
+
+        <p>
+          <strong>Títol:</strong> Carotenoids, total polyphenols
+          and antioxidant activity of grapes (Vitis vinifera)
+          cultivated in organic and conventional systems.
+        </p>
+
+        <p>
+          <strong>Autors:</strong> Bunea, C. I., Pop, N.,
+          Babeş, A. C., Matea, C., Dulf, F. V. i Bunea, A.
+        </p>
+
+        <p><strong>Any:</strong> 2012.</p>
+
+        <p><strong>Revista:</strong> Chemistry Central Journal.</p>
+
+        <p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/22762349/"
+             target="_blank" rel="noopener">
+            Consultar l'article →
+          </a>
+        </p>
+      </div>
+
+      <div class="article">
+        <h3>Article 2</h3>
+
+        <p><strong>Títol:</strong> Pendent de completar.</p>
+        <p><strong>Autors:</strong> Pendent de completar.</p>
+        <p><strong>Any:</strong> Pendent de completar.</p>
+        <p><strong>Revista:</strong> Pendent de completar.</p>
+
+        <p>
+          <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+organic+conventional+nutrients"
+             target="_blank" rel="noopener">
+            Buscar a Google Acadèmic →
+          </a>
+        </p>
+      </div>
+
+      <div class="article">
+        <h3>Article 3</h3>
+
+        <p><strong>Títol:</strong> Pendent de completar.</p>
+        <p><strong>Autors:</strong> Pendent de completar.</p>
+        <p><strong>Any:</strong> Pendent de completar.</p>
+        <p><strong>Revista:</strong> Pendent de completar.</p>
+
+        <p>
+          <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+grape+polyphenols+carotenoids"
+             target="_blank" rel="noopener">
+            Buscar a Google Acadèmic →
+          </a>
+        </p>
+      </div>
+
+      <div class="nota">
+        Encara hem de completar els dos últims articles
+        amb les dades de les publicacions que seleccionem.
+        També hem de comprovar que compleixin les condicions
+        que ha demanat el professor.
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Què hem après?</h2>
+
+      <p>
+        Amb aquesta recerca hem conegut millor els nutrients
+        i els compostos que hi ha en el raïm. També hem vist
+        que és important mirar d'on surt la informació abans
+        de donar-la per bona.
+      </p>
+
+      <p>
+        La IA ens ha anat bé per entendre el tema, però
+        els articles científics ens permeten consultar
+        investigacions reals.
+      </p>
+
+      <p>
+        <a href="../t/index.html">
+          Veure la comparació de les dades →
+        </a>
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Bibliografia</h2>
+
+      <p>
+        Bunea, C. I., Pop, N., Babeş, A. C., Matea, C.,
+        Dulf, F. V., & Bunea, A. (2012). Carotenoids, total
+        polyphenols and antioxidant activity of grapes
+        (<i>Vitis vinifera</i>) cultivated in organic and
+        conventional systems. <i>Chemistry Central Journal,
+        6</i>, 66.
+      </p>
+
+      <p>
+        <a href="https://doi.org/10.1186/1752-153X-6-66"
+           target="_blank" rel="noopener">
+          Consultar la publicació →
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Treball de Victoria Mabel
+  </footer>
+
+</body>
+</html>
