@@ -2,794 +2,316 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a12">
-  <meta name="description" content="Comparació científica del raïm ecològic i convencional, Vitis vinifera.">
-  <title>Victoria Mabel | Estudi del raïm</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #090a12;
-      --surface: rgba(255,255,255,.055);
-      --text: #f5f4fa;
-      --muted: #a6a5b5;
-      --silver: #d8d9e5;
-      --violet: #a78bfa;
-      --line: rgba(255,255,255,.13);
-      --max: 1500px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 75% 20%, rgba(125,90,190,.20), transparent 38%),
-        radial-gradient(ellipse at 10% 85%, rgba(120,130,170,.13), transparent 35%),
-        var(--bg);
-      font-family: "DM Sans", sans-serif;
-    }
-
-    body.light {
-      --bg: #f3f2f8;
-      --surface: rgba(255,255,255,.72);
-      --text: #171622;
-      --muted: #656475;
-      --silver: #49485a;
-      --line: rgba(20,20,40,.14);
-      background:
-        radial-gradient(ellipse at 75% 20%, rgba(167,139,250,.19), transparent 38%),
-        #f3f2f8;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(90%, var(--max));
-      margin: auto;
-    }
-
-    .progress {
-      position: fixed;
-      z-index: 20;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #a78bfa, #e3e4f0);
-    }
-
-    header {
-      position: relative;
-      z-index: 5;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      font-weight: 700;
-      letter-spacing: .08em;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(216,217,229,.5);
-      border-radius: 13px;
-      background: linear-gradient(145deg, rgba(255,255,255,.19), rgba(255,255,255,.025));
-      color: var(--silver);
-      font-family: "Playfair Display", serif;
-      font-size: 21px;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-label {
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .theme-button {
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 18px;
-      transition: transform .25s ease;
-    }
-
-    .theme-button:hover {
-      transform: rotate(20deg);
-    }
-
-    main {
-      padding: clamp(65px, 11vh, 140px) 0 100px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      align-items: center;
-      gap: clamp(40px, 7vw, 110px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 27px;
-      color: var(--violet);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    h1 {
-      max-width: 850px;
-      font-family: "Playfair Display", serif;
-      font-size: clamp(3.5rem, 7.5vw, 8.5rem);
-      font-weight: 500;
-      line-height: .98;
-      letter-spacing: -.055em;
-    }
-
-    h1 span {
-      display: block;
-      color: transparent;
-      background: linear-gradient(110deg, #fff, #aaa9bd 55%, #a78bfa);
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-
-    body.light h1 span {
-      background-image: linear-gradient(110deg, #242232, #77738e 55%, #8764d5);
-    }
-
-    .intro {
-      max-width: 620px;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: clamp(15px, 1.3vw, 19px);
-      line-height: 1.9;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 17px;
-      margin-top: 38px;
-    }
-
-    .primary-button,
-    .third-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      min-height: 58px;
-      padding: 0 25px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: transform .25s, box-shadow .25s;
-    }
-
-    .primary-button {
-      border: 1px solid rgba(255,255,255,.28);
-      background: linear-gradient(110deg, #dedee9, #a9a8bd);
-      color: #14131d;
-    }
-
-    .primary-button:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 15px 40px rgba(167,139,250,.2);
-    }
-
-    .third-button {
-      border: 1px solid rgba(167,139,250,.5);
-      background: rgba(167,139,250,.10);
-      color: var(--text);
-    }
-
-    .third-button:hover {
-      transform: translateY(-4px);
-      background: rgba(167,139,250,.20);
-      box-shadow: 0 15px 35px rgba(167,139,250,.15);
-    }
-
-    .secondary-button {
-      padding: 15px 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .secondary-button:hover {
-      color: var(--text);
-    }
-
-    .arrow {
-      font-size: 20px;
-    }
-
-    .visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 500px;
-      isolation: isolate;
-    }
-
-    .orb {
-      position: absolute;
-      width: min(36vw, 470px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(216,217,229,.25);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,.2), transparent 23%),
-        radial-gradient(circle at 65% 70%, rgba(167,139,250,.24), transparent 35%),
-        linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.015));
-      box-shadow:
-        inset 0 0 80px rgba(255,255,255,.035),
-        0 0 100px rgba(167,139,250,.12);
-      animation: float 7s ease-in-out infinite;
-    }
-
-    .orb::before,
-    .orb::after {
-      content: "";
-      position: absolute;
-      inset: 12%;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 50%;
-      transform: rotateX(65deg) rotateZ(25deg);
-    }
-
-    .orb::after {
-      transform: rotateX(65deg) rotateZ(-35deg);
-    }
-
-    .orb-text {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
-
-    .grape {
-      display: block;
-      margin-bottom: 12px;
-      font-size: clamp(5rem, 10vw, 8rem);
-      filter: drop-shadow(0 10px 25px rgba(167,139,250,.25));
-    }
-
-    .orb-text strong {
-      display: block;
-      color: var(--silver);
-      font-family: "Playfair Display", serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 500;
-      letter-spacing: -.05em;
-    }
-
-    .orb-text span {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-    }
-
-    .floating-card {
-      position: absolute;
-      right: 0;
-      bottom: 12%;
-      padding: 19px 22px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 20px 60px rgba(0,0,0,.15);
-    }
-
-    .floating-card small {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-    }
-
-    .floating-card strong {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .divider {
-      width: 100%;
-      height: 1px;
-      margin: 50px 0;
-      background: var(--line);
-    }
-
-    .preview {
-      display: grid;
-      grid-template-columns: .7fr 1.3fr;
-      gap: 50px;
-      align-items: start;
-    }
-
-    .section-heading {
-      font-family: "Playfair Display", serif;
-      font-size: clamp(2rem, 3.5vw, 3.6rem);
-      font-weight: 500;
-      line-height: 1.15;
-    }
-
-    .section-copy {
-      max-width: 750px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.9;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .tag {
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      border-radius: 50px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .04em;
-    }
-
-    .objectives {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 35px;
-    }
-
-    .objective-card {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-      transition: transform .3s, border-color .3s;
-    }
-
-    .objective-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(167,139,250,.5);
-    }
-
-    .objective-number {
-      color: var(--violet);
-      font-family: "Playfair Display", serif;
-      font-size: 30px;
-    }
-
-    .objective-card h3 {
-      margin: 12px 0;
-      color: var(--silver);
-      font-family: "Playfair Display", serif;
-      font-size: 20px;
-      font-weight: 500;
-    }
-
-    .objective-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .source-note {
-      margin-top: 25px;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .source-note a {
-      color: var(--violet);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    footer {
-      padding: 28px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .footer-content {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .8s ease, transform .8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-15px) rotate(3deg); }
-    }
-
-    @media (min-width: 2000px) {
-      .container {
-        width: min(84%, 1900px);
-      }
-    }
-
-    @media (max-width: 850px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .visual {
-        min-height: 390px;
-      }
-
-      .orb {
-        width: min(65vw, 390px);
-      }
-
-      .preview {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-
-      .objectives {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 520px) {
-      header {
-        padding: 18px 0;
-      }
-
-      .nav-label {
-        display: none;
-      }
-
-      main {
-        padding-top: 65px;
-      }
-
-      .visual {
-        min-height: 320px;
-      }
-
-      .floating-card {
-        right: 0;
-        bottom: 3%;
-      }
-
-      .actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .primary-button,
-      .third-button {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Projecte de recerca sobre el raïm ecològic i convencional, Vitis vinifera.">
+<title>Victoria Mabel | Estudi del raïm</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#ffffff;
+ --surface:#ffffff;
+ --surface2:#f8f6fc;
+ --text:#252233;
+ --muted:#777386;
+ --purple:#8060b8;
+ --purple-light:#eee8f8;
+ --silver:#c5c3cf;
+ --line:#e9e5ef;
+ --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:"DM Sans",sans-serif;
+ line-height:1.8;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(90%,var(--max));margin:auto}
+
+/* NAVEGACIÓ */
+nav{
+ position:sticky;top:0;z-index:20;
+ background:rgba(255,255,255,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+.nav-content{
+ display:flex;align-items:center;justify-content:space-between;
+ min-height:75px;gap:20px;
+}
+.logo{
+ font-family:"Playfair Display",serif;
+ font-size:23px;font-weight:700;color:var(--purple);
+}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:13px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--purple)}
+
+/* PORTADA */
+.hero{
+ min-height:690px;
+ display:flex;align-items:center;
+ background:
+ radial-gradient(ellipse at 85% 30%,rgba(166,139,207,.15),transparent 35%),
+ linear-gradient(135deg,#fff 55%,#faf8fd);
+ border-bottom:1px solid var(--line);
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.2fr .8fr;
+ gap:60px;align-items:center;padding:80px 0;
+}
+.eyebrow{
+ color:var(--purple);font-size:12px;
+ letter-spacing:3px;font-weight:700;
+}
+h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(3rem,6vw,5.8rem);
+ line-height:1.1;font-weight:500;
+ margin:25px 0;color:#292338;
+}
+h1 span{color:var(--purple)}
+.hero-text{
+ color:var(--muted);font-size:17px;
+ max-width:650px;margin-bottom:30px;
+}
+.buttons{display:flex;flex-wrap:wrap;gap:13px}
+.btn{
+ display:inline-block;padding:13px 23px;
+ border-radius:8px;font-size:13px;font-weight:700;
+ transition:.25s;
+}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:#69489f;transform:translateY(-3px)}
+.btn-secondary{border:1px solid var(--silver);color:var(--text);background:white}
+.btn-secondary:hover{border-color:var(--purple);color:var(--purple)}
+
+.grape-card{
+ min-height:390px;border-radius:28px;
+ background:linear-gradient(145deg,#f7f3fc,#eee8f8);
+ border:1px solid #e8def5;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ padding:35px;position:relative;overflow:hidden;
+ box-shadow:0 25px 70px rgba(90,65,125,.09);
+}
+.grape-symbol{font-size:110px;filter:drop-shadow(0 12px 12px rgba(80,50,100,.12))}
+.grape-card h2{
+ font-family:"Playfair Display",serif;
+ font-size:27px;font-weight:500;margin-top:15px;
+}
+.grape-card p{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* SECCIONS */
+section{padding:90px 0}
+.section-label{
+ color:var(--purple);font-size:11px;
+ letter-spacing:3px;font-weight:700;
+}
+.section-title{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(2rem,4vw,3rem);
+ font-weight:500;margin:12px 0;color:#292338;
+}
+.section-intro{max-width:750px;color:var(--muted);margin-bottom:35px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.card{
+ background:white;border:1px solid var(--line);
+ border-radius:16px;padding:30px;
+ box-shadow:0 12px 35px rgba(40,30,60,.045);
+}
+.card h3{
+ font-family:"Playfair Display",serif;
+ font-size:22px;font-weight:600;color:var(--purple);
+ margin-bottom:12px;
+}
+.card p{color:var(--muted);font-size:14px}
+.soft-section{background:#faf9fc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{
+ padding:28px;border:1px solid var(--line);
+ background:white;border-radius:15px;
+}
+.step-number{font-family:"Playfair Display",serif;font-size:35px;color:#b49bd8}
+.step h3{font-size:17px;margin:10px 0;color:#342b47}
+.step p{font-size:13px;color:var(--muted)}
+
+/* ENLLAÇOS */
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.project-card{
+ padding:35px;border-radius:18px;
+ border:1px solid var(--line);background:white;
+ box-shadow:0 15px 40px rgba(40,30,60,.05);
+ transition:.25s;
+}
+.project-card:hover{transform:translateY(-5px);border-color:#c9b5e5}
+.project-icon{font-size:36px;margin-bottom:15px}
+.project-card h3{
+ font-family:"Playfair Display",serif;
+ font-size:25px;color:#342b47;margin-bottom:10px;
+}
+.project-card p{font-size:14px;color:var(--muted);margin-bottom:22px}
+.project-link{font-size:13px;font-weight:700;color:var(--purple)}
+
+/* PEU */
+footer{
+ padding:40px 0;text-align:center;
+ border-top:1px solid var(--line);
+ color:var(--muted);font-size:13px;
+}
+footer strong{color:var(--purple)}
+
+@media(max-width:800px){
+ .hero-grid{grid-template-columns:1fr;gap:35px}
+ .hero{min-height:auto}
+ .grape-card{min-height:280px}
+ .about-grid,.steps,.project-grid{grid-template-columns:1fr}
+ .nav-content{align-items:flex-start;flex-direction:column;padding:15px 0}
+ .nav-links{gap:15px;flex-wrap:wrap}
+ section{padding:65px 0}
+}
+</style>
 </head>
 
 <body>
-  <div class="progress" id="progress"></div>
 
-  <header>
-    <div class="container nav">
-      <a class="brand" href="./" aria-label="Inici">
-        <span class="brand-mark">V</span>
-        <span>VICTORIA MABEL</span>
-      </a>
+<nav>
+ <div class="container nav-content">
+  <a class="logo" href="index.html">Victoria Mabel.</a>
+  <div class="nav-links">
+   <a href="#inici">Inici</a>
+   <a href="#projecte">Projecte</a>
+   <a href="#metodologia">Metodologia</a>
+   <a href="#apartats">Apartats</a>
+  </div>
+ </div>
+</nav>
 
-      <div class="nav-right">
-        <span class="nav-label">Projecte acadèmic · DIGI</span>
-        <button class="theme-button" id="themeToggle"
-          aria-label="Canviar el tema" title="Canviar el tema">☼</button>
-      </div>
-    </div>
-  </header>
+<header class="hero" id="inici">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">PROJECTE DE RECERCA · DIGI</div>
+   <h1>El món del <span>raïm</span></h1>
+   <p class="hero-text">
+    Comparació del raïm ecològic i convencional a través de la investigació científica, les eines digitals i l'anàlisi de dades.
+   </p>
+   <div class="buttons">
+    <a class="btn btn-primary" href="#projecte">Descobrir el projecte</a>
+    <a class="btn btn-secondary" href="ia/">Veure investigació</a>
+   </div>
+  </div>
 
-  <main class="container">
+  <div class="grape-card">
+   <div class="grape-symbol">🍇</div>
+   <h2><em>Vitis vinifera</em></h2>
+   <p>Estudi del raïm ecològic i convencional</p>
+  </div>
+ </div>
+</header>
 
-    <section class="hero">
-      <div class="hero-content reveal">
-        <div class="eyebrow">Projecte de recerca · DIGI</div>
+<main>
 
-        <h1>
-          Estudi del
-          <span>raïm.</span>
-        </h1>
+<section id="projecte">
+ <div class="container">
+  <div class="section-label">01 · PRESENTACIÓ</div>
+  <h2 class="section-title">Sobre el projecte</h2>
+  <p class="section-intro">
+   Aquest treball estudia les possibles diferències entre el raïm ecològic i el convencional, centrant-se en la seva composició nutricional i en els compostos bioactius.
+  </p>
 
-        <p class="intro">
-          Una investigació científica sobre el raïm
-          (<em>Vitis vinifera</em>) que compara els sistemes de
-          cultiu ecològic i convencional. L'objectiu és estudiar
-          les diferències en els nutrients i els compostos
-          bioactius presents en aquest fruit.
-        </p>
+  <div class="about-grid">
+   <article class="card">
+    <h3>🍇 El raïm</h3>
+    <p>
+     El raïm és el fruit de la vinya (<em>Vitis vinifera</em>). Conté aigua, sucres, vitamines, minerals i diferents compostos bioactius, com els polifenols i els carotenoides.
+    </p>
+   </article>
 
-        <div class="actions">
-          <a class="primary-button" href="ia/index.html">
-            Investigació amb IA
-            <span class="arrow">↗</span>
-          </a>
+   <article class="card">
+    <h3>🔬 La comparació</h3>
+    <p>
+     La investigació compara informació científica sobre els sistemes de cultiu ecològic i convencional per estudiar si existeixen diferències en alguns nutrients i compostos del fruit.
+    </p>
+   </article>
+  </div>
+ </div>
+</section>
 
-          <a class="third-button" href="t/index.html">
-            Anàlisi estadística
-            <span class="arrow">↗</span>
-          </a>
+<section class="soft-section" id="metodologia">
+ <div class="container">
+  <div class="section-label">02 · METODOLOGIA</div>
+  <h2 class="section-title">Com s'ha fet la investigació?</h2>
+  <p class="section-intro">
+   El projecte combina la consulta de fonts científiques, l'ús de la intel·ligència artificial i l'anàlisi estadística.
+  </p>
 
-          <a class="secondary-button" href="#projecte">
-            Descobrir el projecte ↓
-          </a>
-        </div>
-      </div>
+  <div class="steps">
+   <article class="step">
+    <div class="step-number">01</div>
+    <h3>Recerca científica</h3>
+    <p>Consulta d'articles científics relacionats amb el raïm i la seva composició nutricional.</p>
+   </article>
 
-      <div class="visual reveal">
-        <div class="orb"></div>
+   <article class="step">
+    <div class="step-number">02</div>
+    <h3>Eines digitals</h3>
+    <p>Ús de ChatGPT i Google Acadèmic per organitzar, comparar i interpretar la informació.</p>
+   </article>
 
-        <div class="orb-text">
-          <span class="grape">🍇</span>
-          <strong>Vitis vinifera</strong>
-          <span>Scientific research</span>
-        </div>
+   <article class="step">
+    <div class="step-number">03</div>
+    <h3>Anàlisi de dades</h3>
+    <p>Representació de dades mitjançant taules, gràfiques i càlculs estadístics.</p>
+   </article>
+  </div>
+ </div>
+</section>
 
-        <div class="floating-card">
-          <small>Tema d'investigació</small>
-          <strong>Raïm ecològic i convencional</strong>
-        </div>
-      </div>
-    </section>
+<section id="apartats">
+ <div class="container">
+  <div class="section-label">03 · CONTINGUT</div>
+  <h2 class="section-title">Apartats del treball</h2>
+  <p class="section-intro">Accedeix a les diferents parts de la investigació.</p>
 
-    <div class="divider"></div>
+  <div class="project-grid">
+   <article class="project-card">
+    <div class="project-icon">📚</div>
+    <h3>Investigació amb IA</h3>
+    <p>
+     Informació sobre el raïm ecològic i convencional, nutrients, compostos bioactius, fonts científiques i comparació de resultats.
+    </p>
+    <a class="project-link" href="ia/">ENTRAR A LA INVESTIGACIÓ →</a>
+   </article>
 
-    <section class="preview reveal" id="projecte">
-      <div>
-        <div class="eyebrow">01 · El projecte</div>
-        <h2 class="section-heading">
-          Ciència, nutrició i investigació.
-        </h2>
-      </div>
+   <article class="project-card">
+    <div class="project-icon">📊</div>
+    <h3>Anàlisi estadística</h3>
+    <p>
+     Estudi de les dades, taules comparatives, gràfiques, càlculs estadístics i conclusions de la investigació.
+    </p>
+    <a class="project-link" href="t/">ENTRAR A L'ANÀLISI →</a>
+   </article>
+  </div>
+ </div>
+</section>
 
-      <div>
-        <p class="section-copy">
-          El projecte estudia la composició del raïm i analitza
-          si el sistema de cultiu pot estar relacionat amb
-          diferències en el seu contingut nutricional.
+</main>
 
-          La comparació se centra en el raïm ecològic i
-          convencional de l'espècie <em>Vitis vinifera</em>.
-          Per fer-ho, es treballa amb informació científica,
-          eines digitals i anàlisis de dades.
-        </p>
-
-        <div class="tags">
-          <span class="tag">Vitis vinifera</span>
-          <span class="tag">Raïm ecològic</span>
-          <span class="tag">Raïm convencional</span>
-          <span class="tag">Nutrients</span>
-          <span class="tag">Compostos bioactius</span>
-          <span class="tag">Google Acadèmic</span>
-          <span class="tag">Intel·ligència artificial</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <section class="reveal" id="objectius">
-      <div class="eyebrow">02 · Objectius</div>
-      <h2 class="section-heading">Què volem investigar?</h2>
-
-      <div class="objectives">
-
-        <article class="objective-card">
-          <div class="objective-number">01</div>
-          <h3>Estudiar els nutrients</h3>
-          <p>
-            Analitzar les vitamines i els minerals presents
-            en el raïm i comparar la informació disponible
-            per als dos sistemes de cultiu.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <div class="objective-number">02</div>
-          <h3>Analitzar els compostos bioactius</h3>
-          <p>
-            Investigar els polifenols, els carotenoides
-            i altres compostos relacionats amb l'activitat
-            antioxidant del raïm.
-          </p>
-        </article>
-
-        <article class="objective-card">
-          <div class="objective-number">03</div>
-          <h3>Comparar els resultats</h3>
-          <p>
-            Utilitzar dades científiques, representacions
-            gràfiques i eines estadístiques per interpretar
-            les possibles diferències.
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <section class="preview reveal" id="metodologia">
-      <div>
-        <div class="eyebrow">03 · Metodologia</div>
-        <h2 class="section-heading">
-          De les fonts científiques als resultats.
-        </h2>
-      </div>
-
-      <div>
-        <p class="section-copy">
-          La investigació combina la consulta d'articles
-          científics localitzats a Google Acadèmic amb
-          l'ús d'eines d'intel·ligència artificial.
-
-          Les dades obtingudes s'organitzen en taules,
-          es representen mitjançant gràfiques i, quan
-          les dades ho permeten, s'analitzen amb
-          procediments estadístics.
-
-          Finalment, s'elaboren conclusions basades
-          en les fonts i els resultats disponibles.
-        </p>
-
-        <p class="source-note">
-          Nom científic de l'aliment:
-          <em>Vitis vinifera L.</em>.
-          Pots consultar la fitxa botànica de
-          <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30478388-2/general-information"
-             target="_blank" rel="noopener">
-            Plants of the World Online · Kew
-          </a>.
-        </p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container footer-content">
-      <span>© 2026 · Victoria Mabel</span>
-      <span>Projecte de DIGI · Estudi del raïm</span>
-      <span><em>Vitis vinifera</em></span>
-    </div>
-  </footer>
-
-  <script>
-    // Barra de progrés
-    const progress = document.getElementById("progress");
-
-    window.addEventListener("scroll", () => {
-      const total =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      const percentage = total > 0
-        ? (window.scrollY / total) * 100
-        : 0;
-
-      progress.style.width = percentage + "%";
-    });
-
-    // Canvi de tema
-    const themeToggle = document.getElementById("themeToggle");
-
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-
-      themeToggle.textContent =
-        document.body.classList.contains("light") ? "☾" : "☼";
-    });
-
-    // Animacions d'aparició
-    const revealElements = document.querySelectorAll(".reveal");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      revealElements.forEach((element) => {
-        observer.observe(element);
-      });
-    } else {
-      revealElements.forEach((element) => {
-        element.classList.add("visible");
-      });
-    }
-  </script>
+<footer>
+ <div class="container">
+  <strong>VICTORIA MABEL</strong>
+  <p>Projecte DIGI · Estudi del raïm ecològic i convencional</p>
+  <p><em>Vitis vinifera</em> · 2026</p>
+ </div>
+</footer>
 
 </body>
 </html>
