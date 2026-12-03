@@ -2,690 +2,578 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Anàlisi estadística de nou varietats de raïm ecològic i convencional.">
-<title>Anàlisi estadística | Victoria Mabel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-window.MathJax={
- tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
- svg:{fontCache:'global'}
-};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <title>Anàlisi estadística del raïm | Victoria Mabel</title>
 
-<style>
-:root{
- --bg:#fff;
- --text:#292338;
- --muted:#777386;
- --purple:#8060b8;
- --purple-light:#eee8f8;
- --silver:#c5c3cf;
- --line:#e9e5ef;
- --max:1200px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
-body{
- background:var(--bg);
- color:var(--text);
- font-family:"DM Sans",sans-serif;
- line-height:1.8;
-}
-a{color:inherit;text-decoration:none}
-.container{width:min(90%,var(--max));margin:auto}
-.progress{
- position:fixed;top:0;left:0;height:3px;width:0;
- background:linear-gradient(90deg,#8060b8,#c5b1e4,#d8d8df);
- z-index:100;
-}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-/* NAVEGACIÓ */
-nav{
- position:sticky;top:0;z-index:50;
- background:rgba(255,255,255,.95);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--line);
-}
-.nav-content{
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;min-height:75px;
-}
-.logo{
- font-family:"Playfair Display",serif;
- font-size:23px;font-weight:700;color:var(--purple);
- white-space:nowrap;
-}
-.nav-links{display:flex;gap:21px;overflow-x:auto;white-space:nowrap}
-.nav-links a{font-size:12px;font-weight:700;color:var(--muted)}
-.nav-links a:hover{color:var(--purple)}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-/* PORTADA */
-.hero{
- padding:85px 0;
- background:
- radial-gradient(ellipse at 85% 20%,rgba(166,139,207,.15),transparent 35%),
- linear-gradient(135deg,#fff 55%,#faf8fd);
- border-bottom:1px solid var(--line);
-}
-.hero-grid{
- display:grid;grid-template-columns:1.2fr .8fr;
- gap:55px;align-items:center;
-}
-.eyebrow{
- color:var(--purple);font-size:11px;
- letter-spacing:3px;font-weight:700;
-}
-h1{
- font-family:"Playfair Display",serif;
- font-size:clamp(2.8rem,6vw,5.2rem);
- line-height:1.12;font-weight:500;
- margin:22px 0;color:#292338;
-}
-h1 span{color:var(--purple)}
-.hero p{color:var(--muted);max-width:680px}
-.hero-art{
- min-height:300px;border-radius:25px;
- border:1px solid #e8def5;
- background:linear-gradient(145deg,#f7f3fc,#eee8f8);
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;
- padding:30px;
-}
-.grape{font-size:95px}
-.hero-art h2{
- font-family:"Playfair Display",serif;
- font-size:25px;font-weight:500;margin-top:12px;
-}
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #333333;
+      line-height: 1.6;
+    }
 
-/* GENERAL */
-section{padding:75px 0}
-.soft{background:#faf9fc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.section-label{
- color:var(--purple);font-size:11px;
- letter-spacing:3px;font-weight:700;
-}
-.section-title{
- font-family:"Playfair Display",serif;
- font-size:clamp(2rem,4vw,2.9rem);
- font-weight:500;margin:10px 0 15px;color:#292338;
-}
-.intro{max-width:850px;color:var(--muted);margin-bottom:30px}
-.card{
- background:white;border:1px solid var(--line);
- border-radius:16px;padding:27px;
- box-shadow:0 12px 35px rgba(40,30,60,.045);
- margin:20px 0;
-}
-.card h3{
- font-family:"Playfair Display",serif;
- font-size:21px;color:var(--purple);margin-bottom:10px;
-}
-.card p{font-size:14px;color:var(--muted);margin:9px 0}
-.callout{
- padding:23px 26px;background:#f7f3fc;
- border-left:3px solid var(--purple);
- border-radius:10px;margin:25px 0;
-}
-.callout strong{color:#513b75}
-.callout p{font-size:14px;color:var(--muted);margin-top:7px}
-.warning{
- background:#fffaf4;border-left-color:#c58b55;
-}
-.warning strong{color:#895c30}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.stat{
- background:white;border:1px solid var(--line);
- border-radius:15px;padding:23px;
-}
-.stat span{display:block;color:var(--muted);font-size:12px}
-.stat strong{
- display:block;color:var(--purple);
- font-family:"Playfair Display",serif;
- font-size:clamp(1.5rem,3vw,2.2rem);margin-top:5px;
-}
+    header {
+      padding: 20px 8%;
+      border-bottom: 1px solid #eeeeee;
+    }
 
-/* TAULES */
-.table-wrap{
- overflow-x:auto;border:1px solid var(--line);
- border-radius:13px;margin:25px 0;
-}
-table{width:100%;min-width:850px;border-collapse:collapse;background:white;font-size:13px}
-th{background:#eee8f8;color:#513b75;padding:13px;text-align:center}
-td{padding:12px;border-bottom:1px solid var(--line);color:var(--muted);text-align:center}
-td:first-child{text-align:left;font-weight:600;color:#443958}
-tr:last-child td{border-bottom:0}
-tr:hover td{background:#faf8fd}
+    header h1 {
+      margin: 0;
+      color: #65458a;
+      font-size: 23px;
+      font-weight: 600;
+    }
 
-/* FORMULES */
-.formula{
- background:#f7f3fc;border:1px solid #e8def5;
- border-radius:13px;padding:23px;margin:18px 0;
- overflow-x:auto;
-}
-.formula-title{
- color:var(--purple);font-size:11px;
- font-weight:700;letter-spacing:2px;margin-bottom:12px;
-}
-mjx-container{color:#443958!important;max-width:100%;overflow-x:auto}
+    nav {
+      margin-top: 12px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-/* GRÀFIQUES */
-.chart-card{
- background:white;border:1px solid var(--line);
- border-radius:16px;padding:25px;
- box-shadow:0 12px 35px rgba(40,30,60,.045);
- margin:22px 0;
-}
-.chart-card h3{
- font-family:"Playfair Display",serif;
- font-size:22px;color:#513b75;margin-bottom:10px;
-}
-.chart-box{height:390px;position:relative;margin:20px 0}
-.chart-note{font-size:12px;color:var(--muted)}
+    nav a {
+      color: #65458a;
+      text-decoration: none;
+      font-size: 14px;
+    }
 
-/* CONCLUSIONS */
-.conclusion{
- padding:28px;border:1px solid #e8def5;
- background:linear-gradient(145deg,#faf8fd,#fff);
- border-radius:15px;margin:20px 0;
-}
-.conclusion h3{
- font-family:"Playfair Display",serif;
- color:#513b75;font-size:23px;margin-bottom:10px;
-}
-.conclusion p{color:var(--muted);font-size:14px}
+    nav a:hover {
+      text-decoration: underline;
+    }
 
-/* BIBLIOGRAFIA */
-.reference{
- padding:25px;background:white;
- border:1px solid var(--line);border-radius:15px;
-}
-.reference p{font-size:14px;color:var(--muted)}
-.reference a{color:var(--purple);font-weight:700;overflow-wrap:anywhere}
-.btn{
- display:inline-block;padding:12px 20px;
- border-radius:8px;background:var(--purple);
- color:white;font-size:12px;font-weight:700;
- transition:.2s;margin-top:15px;
-}
-.btn:hover{background:#69489f;transform:translateY(-2px)}
-.small{font-size:12px;color:var(--muted)}
-footer{
- padding:40px 0;text-align:center;
- border-top:1px solid var(--line);
- color:var(--muted);font-size:13px;
-}
-footer strong{color:var(--purple)}
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 25px;
+    }
 
-@media(max-width:850px){
- .hero-grid{grid-template-columns:1fr}
- .grid-3{grid-template-columns:1fr}
- .nav-content{align-items:flex-start;flex-direction:column;padding:13px 0}
- .nav-links{width:100%;padding-bottom:5px}
-}
-@media(max-width:650px){
- section{padding:55px 0}
- .card{padding:20px}
- .chart-box{height:330px}
-}
-</style>
+    .introduccio {
+      margin-bottom: 40px;
+    }
+
+    .introduccio h2 {
+      color: #49345f;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .introduccio p {
+      color: #666666;
+      max-width: 750px;
+    }
+
+    section {
+      margin: 42px 0;
+    }
+
+    section h2 {
+      color: #65458a;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    section p {
+      color: #555555;
+    }
+
+    .nota {
+      background: #f7f4fa;
+      border-left: 3px solid #8062a3;
+      padding: 14px 18px;
+      margin: 20px 0;
+      color: #555555;
+    }
+
+    .taula-contenidor {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #e8e1ef;
+      padding: 11px;
+      text-align: center;
+    }
+
+    th {
+      background: #f3eef8;
+      color: #49345f;
+    }
+
+    td:first-child {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .grafica {
+      margin: 25px 0;
+      padding: 15px;
+      border: 1px solid #eeeeee;
+      border-radius: 7px;
+      background: #ffffff;
+    }
+
+    .grafica h3 {
+      color: #49345f;
+      font-size: 17px;
+      margin-top: 0;
+    }
+
+    .grafica canvas {
+      max-height: 380px;
+    }
+
+    .formula {
+      background: #f7f4fa;
+      padding: 14px 18px;
+      border-radius: 5px;
+      margin: 15px 0;
+      overflow-x: auto;
+    }
+
+    .formula p {
+      margin: 5px 0;
+    }
+
+    a {
+      color: #65458a;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #eeeeee;
+      padding: 22px;
+      margin-top: 60px;
+      color: #888888;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .introduccio h2 {
+        font-size: 27px;
+      }
+
+      main {
+        margin-top: 25px;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<div class="progress" id="progress"></div>
 
-<nav>
- <div class="container nav-content">
-  <a href="../" class="logo">Victoria Mabel.</a>
-  <div class="nav-links">
-   <a href="../">INICI</a>
-   <a href="#objectiu">OBJECTIU</a>
-   <a href="#dades">DADES</a>
-   <a href="#grafiques">GRÀFIQUES</a>
-   <a href="#calculs">CÀLCULS</a>
-   <a href="#conclusions">CONCLUSIONS</a>
-   <a href="#bibliografia">BIBLIOGRAFIA</a>
-  </div>
- </div>
-</nav>
+  <header>
+    <h1>Estudi del raïm</h1>
 
-<header class="hero">
- <div class="container hero-grid">
-  <div>
-   <div class="eyebrow">PROJECTE DE RECERCA · DIGI</div>
-   <h1>Anàlisi <span>estadística</span></h1>
-   <p>
-    Comparació del contingut de polifenols totals de nou varietats de raïm ecològic i convencional (<em>Vitis vinifera</em>), a partir de dades d'un article científic.
-   </p>
-   <a class="btn" href="#dades">Consultar les dades</a>
-  </div>
-  <div class="hero-art">
-   <div class="grape">🍇</div>
-   <h2><em>Vitis vinifera</em></h2>
-   <p>Estudi comparatiu de nou varietats</p>
-  </div>
- </div>
-</header>
+    <nav>
+      <a href="../index.html">Inici</a>
+      <a href="../ia/index.html">Recerca</a>
+      <a href="./index.html">Anàlisi estadística</a>
+    </nav>
+  </header>
 
-<main>
+  <main>
 
-<!-- OBJECTIU -->
-<section id="objectiu">
- <div class="container">
-  <div class="section-label">01 · OBJECTIU</div>
-  <h2 class="section-title">Què analitzem?</h2>
-  <p class="intro">
-   L'objectiu és comparar la concentració de polifenols totals en nou varietats de raïm cultivades amb dos sistemes diferents: ecològic i convencional.
-  </p>
+    <div class="introduccio">
+      <h2>Anàlisi estadística</h2>
 
-  <div class="card">
-   <h3>Què són els polifenols?</h3>
-   <p>
-    Els polifenols són compostos bioactius presents en els vegetals. En el raïm es troben especialment a la pell i inclouen diferents famílies de substàncies, com els flavonoides i les antocianines.
-   </p>
-   <p>
-    En l'article estudiat, el contingut de polifenols totals es va determinar mitjançant el mètode Folin-Ciocalteu i es va expressar en mil·ligrams equivalents d'àcid gàl·lic per quilogram de mostra.
-   </p>
-  </div>
+      <p>
+        En aquesta part del treball comparem algunes dades del
+        raïm ecològic i convencional. Utilitzem una taula i
+        diferents gràfics per veure millor els resultats.
+      </p>
+    </div>
 
-  <div class="grid-3">
-   <div class="stat">
-    <span>Varietats estudiades</span>
-    <strong>9</strong>
-   </div>
-   <div class="stat">
-    <span>Sistemes de cultiu</span>
-    <strong>2</strong>
-   </div>
-   <div class="stat">
-    <span>Rèpliques indicades</span>
-    <strong>n = 3</strong>
-   </div>
-  </div>
- </div>
-</section>
+    <section>
+      <h2>1. Objectiu</h2>
 
-<!-- FONT -->
-<section class="soft" id="font">
- <div class="container">
-  <div class="section-label">02 · FONT DE LES DADES</div>
-  <h2 class="section-title">Article científic utilitzat</h2>
-  <div class="card">
-   <h3>Bunea et al. (2012)</h3>
-   <p>
-    L'estudi compara carotenoides, polifenols totals i activitat antioxidant de diferents varietats de raïm (<em>Vitis vinifera</em>) cultivades en sistemes ecològics i convencionals.
-   </p>
-   <p>
-    Per a aquesta anàlisi s'utilitza la taula 2 de l'article, que presenta els resultats de polifenols totals de nou varietats.
-   </p>
-   <p><strong>Part analitzada:</strong> extractes de pell del raïm.</p>
-   <p><strong>Mètode:</strong> Folin-Ciocalteu.</p>
-   <p><strong>Unitat:</strong> mg GAE/kg de mostra.</p>
-   <p><strong>Resultats:</strong> mitjana ± desviació estàndard, amb tres anàlisis.</p>
-   <a class="btn" href="https://doi.org/10.1186/1752-153X-6-66" target="_blank" rel="noopener">Consultar l'article científic →</a>
-  </div>
- </div>
-</section>
+      <p>
+        L'objectiu és observar si la quantitat de polifenols
+        del raïm canvia segons el sistema de cultiu.
+        Per fer la comparació utilitzem dades d'un estudi científic
+        sobre diferents varietats de raïm.
+      </p>
+    </section>
 
-<!-- DADES -->
-<section id="dades">
- <div class="container">
-  <div class="section-label">03 · DADES</div>
-  <h2 class="section-title">Taula de resultats</h2>
-  <p class="intro">
-   La taula mostra la mitjana i la desviació estàndard del contingut de polifenols totals de cada varietat, segons el sistema de cultiu.
-  </p>
+    <section>
+      <h2>2. Font de les dades</h2>
 
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr>
-      <th>Varietat</th>
-      <th>Ecològic<br>Mitjana ± SD</th>
-      <th>Convencional<br>Mitjana ± SD</th>
-      <th>Diferència</th>
-      <th>Diferència %</th>
-     </tr>
-    </thead>
-    <tbody>
-     <tr><td>Aromat de Iași</td><td>220,38 ± 14,21</td><td>228,84 ± 6,23</td><td>−8,46</td><td>−3,70 %</td></tr>
-     <tr><td>Traminer roz</td><td>219,33 ± 4,02</td><td>330,37 ± 2,36</td><td>−111,04</td><td>−33,61 %</td></tr>
-     <tr><td>Riesling italian</td><td>423,43 ± 10,36</td><td>436,12 ± 11,02</td><td>−12,69</td><td>−2,91 %</td></tr>
-     <tr><td>Fetească regală</td><td>579,94 ± 11,12</td><td>575,71 ± 9,06</td><td>+4,23</td><td>+0,73 %</td></tr>
-     <tr><td>Muscat Ottonel</td><td>631,38 ± 21,00</td><td>541,27 ± 32,30</td><td>+90,11</td><td>+16,65 %</td></tr>
-     <tr><td>Timpuriu de Cluj</td><td>331,34 ± 3,52</td><td>380,62 ± 23,50</td><td>−49,28</td><td>−12,95 %</td></tr>
-     <tr><td>Napoca</td><td>1341,37 ± 21,10</td><td>1231,38 ± 21,00</td><td>+109,99</td><td>+8,93 %</td></tr>
-     <tr><td>Chasselas doré</td><td>163,26 ± 3,66</td><td>148,47 ± 1,69</td><td>+14,79</td><td>+9,96 %</td></tr>
-     <tr><td>Muscat Hamburg</td><td>978,08 ± 12,80</td><td>953,04 ± 10,90</td><td>+25,04</td><td>+2,63 %</td></tr>
-    </tbody>
-   </table>
-  </div>
+      <p>
+        Les dades provenen de l'article de Bunea i altres autors
+        publicat l'any 2012, titulat
+        <i>Carotenoids, total polyphenols and antioxidant activity
+        of grapes (Vitis vinifera) cultivated in organic and
+        conventional systems</i>.
+      </p>
 
-  <p class="small">
-   Totes les concentracions estan expressades en mg GAE/kg de mostra. Diferència = ecològic − convencional. Diferència percentual calculada respecte del valor convencional. Les dades originals són mitjanes ± desviació estàndard, n = 3.
-  </p>
- </div>
-</section>
+      <p>
+        L'estudi compara diferents varietats de raïm cultivades
+        de manera ecològica i convencional.
+      </p>
 
-<!-- GRAFICS -->
-<section class="soft" id="grafiques">
- <div class="container">
-  <div class="section-label">04 · REPRESENTACIÓ GRÀFICA</div>
-  <h2 class="section-title">Comparació visual</h2>
+      <p>
+        <a href="https://doi.org/10.1186/1752-153X-6-66"
+           target="_blank" rel="noopener">
+          Consultar l'article científic
+        </a>
+      </p>
 
-  <div class="chart-card">
-   <h3>Polifenols totals per varietat</h3>
-   <p class="small">Comparació entre el raïm ecològic i convencional.</p>
-   <div class="chart-box">
-    <canvas id="varietyChart"></canvas>
-   </div>
-  </div>
+      <div class="nota">
+        Les dades de la taula corresponen a la concentració total
+        de polifenols en extractes de pell del raïm. La unitat
+        utilitzada és mg GAE/kg.
+      </div>
+    </section>
 
-  <div class="chart-card">
-   <h3>Diferència entre sistemes de cultiu</h3>
-   <p class="small">Valors positius: més polifenols en ecològic. Valors negatius: més polifenols en convencional.</p>
-   <div class="chart-box">
-    <canvas id="differenceChart"></canvas>
-   </div>
-  </div>
- </div>
-</section>
+    <section>
+      <h2>3. Taula de dades</h2>
 
-<!-- CALCULS -->
-<section id="calculs">
- <div class="container">
-  <div class="section-label">05 · CÀLCULS</div>
-  <h2 class="section-title">Càlculs estadístics</h2>
-  <p class="intro">
-   A continuació es mostra com s'han calculat les diferències entre els dos sistemes de cultiu a partir de les dades de l'article.
-  </p>
+      <p>
+        A la taula podem veure els resultats de nou varietats
+        de raïm. També hi apareix la diferència entre els dos
+        sistemes de cultiu.
+      </p>
 
-  <div class="card">
-   <h3>5.1. Diferència de mitjanes</h3>
-   <p>Es resta el valor convencional del valor ecològic:</p>
-   <div class="formula">
-    <div class="formula-title">FÓRMULA</div>
-    \[
-    D=\bar{x}_{eco}-\bar{x}_{conv}
-    \]
-   </div>
-   <p><strong>Exemple amb la varietat Napoca:</strong></p>
-   <div class="formula">
-    \[
-    D=1341,37-1231,38
-    \]
-    \[
-    \boxed{D=109,99\text{ mg GAE/kg}}
-    \]
-   </div>
-   <p>El valor ecològic és 109,99 mg GAE/kg superior en aquesta varietat.</p>
-  </div>
+      <div class="taula-contenidor">
+        <table>
+          <thead>
+            <tr>
+              <th>Varietat</th>
+              <th>Ecològic</th>
+              <th>Convencional</th>
+              <th>Diferència</th>
+            </tr>
+          </thead>
 
-  <div class="card">
-   <h3>5.2. Diferència percentual</h3>
-   <p>Es calcula quin percentatge representa la diferència respecte del valor convencional.</p>
-   <div class="formula">
-    <div class="formula-title">FÓRMULA</div>
-    \[
-    \%\ D=\frac{D}{\bar{x}_{conv}}\times100
-    \]
-   </div>
-   <p><strong>Exemple amb Napoca:</strong></p>
-   <div class="formula">
-    \[
-    \%\ D=\frac{109,99}{1231,38}\times100
-    \]
-    \[
-    \boxed{8,93\%}
-    \]
-   </div>
-   <p>En aquesta varietat, el valor ecològic és un 8,93 % superior al convencional.</p>
-  </div>
+          <tbody>
+            <tr>
+              <td>Aromat de Iași</td>
+              <td>220,38</td>
+              <td>228,84</td>
+              <td>-8,46</td>
+            </tr>
 
-  <div class="card">
-   <h3>5.3. Càlcul de la variància</h3>
-   <p>La variància és el quadrat de la desviació estàndard.</p>
-   <div class="formula">
-    \[
-    s^2=SD^2
-    \]
-    \[
-    s^2_{eco}=21,1^2=445,21
-    \]
-    \[
-    s^2_{conv}=21,0^2=441
-    \]
-   </div>
-   <p>Aquests valors corresponen a la varietat Napoca.</p>
-  </div>
+            <tr>
+              <td>Traminer roz</td>
+              <td>219,33</td>
+              <td>330,37</td>
+              <td>-111,04</td>
+            </tr>
 
-  <div class="card">
-   <h3>5.4. Resum de l'exemple Napoca</h3>
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>Operació</th><th>Resultat</th></tr></thead>
-     <tbody>
-      <tr><td>Diferència de mitjanes</td><td>109,99 mg GAE/kg</td></tr>
-      <tr><td>Diferència percentual</td><td>8,93 %</td></tr>
-      <tr><td>Variància ecològica</td><td>445,21</td></tr>
-      <tr><td>Variància convencional</td><td>441,00</td></tr>
-     </tbody>
-    </table>
-   </div>
-  </div>
+            <tr>
+              <td>Riesling italian</td>
+              <td>423,43</td>
+              <td>436,12</td>
+              <td>-12,69</td>
+            </tr>
 
-  <div class="callout warning">
-   <strong>Sobre la significació estadística</strong>
-   <p>
-    L'article indica que les dades són mitjanes de tres anàlisis i que les lletres de la taula comparen les varietats dins de cada sistema de cultiu. Aquest resultat no s'ha d'interpretar automàticament com una prova de diferència significativa entre ecològic i convencional per a cada varietat.
-   </p>
-   <p>
-    Per fer una prova estadística independent entre sistemes caldria confirmar el disseny experimental i disposar de rèpliques biològiques independents. Per això, aquí es presenten diferències descriptives i no una conclusió estadística definitiva.
-   </p>
-  </div>
- </div>
-</section>
+            <tr>
+              <td>Fetească regală</td>
+              <td>579,94</td>
+              <td>575,71</td>
+              <td>+4,23</td>
+            </tr>
 
-<!-- INTERPRETACIO -->
-<section class="soft" id="interpretacio">
- <div class="container">
-  <div class="section-label">06 · INTERPRETACIÓ</div>
-  <h2 class="section-title">Què indiquen els resultats?</h2>
+            <tr>
+              <td>Muscat Ottonel</td>
+              <td>631,38</td>
+              <td>541,27</td>
+              <td>+90,11</td>
+            </tr>
 
-  <div class="card">
-   <h3>Resultats principals</h3>
-   <ul style="padding-left:22px;color:#777386;font-size:14px">
-    <li>La varietat Napoca presenta els valors més elevats de polifenols totals en els dos sistemes de cultiu.</li>
-    <li>En cinc de les nou varietats, la mitjana ecològica és superior a la convencional.</li>
-    <li>En quatre varietats, la mitjana convencional és superior a l'ecològica.</li>
-    <li>La diferència entre els dos sistemes varia segons la varietat.</li>
-   </ul>
-  </div>
+            <tr>
+              <td>Timpuriu de Cluj</td>
+              <td>331,34</td>
+              <td>380,62</td>
+              <td>-49,28</td>
+            </tr>
 
-  <div class="grid-3">
-   <div class="stat">
-    <span>Varietats amb valor ecològic superior</span>
-    <strong>5 de 9</strong>
-   </div>
-   <div class="stat">
-    <span>Varietats amb valor convencional superior</span>
-    <strong>4 de 9</strong>
-   </div>
-   <div class="stat">
-    <span>Major valor de polifenols</span>
-    <strong>Napoca</strong>
-   </div>
-  </div>
+            <tr>
+              <td>Napoca</td>
+              <td>1341,37</td>
+              <td>1231,38</td>
+              <td>+109,99</td>
+            </tr>
 
-  <p class="small">
-   El recompte s'ha fet comparant les mitjanes de cada varietat de la taula 2 de l'article.
-  </p>
- </div>
-</section>
+            <tr>
+              <td>Chasselas doré</td>
+              <td>163,26</td>
+              <td>148,47</td>
+              <td>+14,79</td>
+            </tr>
 
-<!-- CONCLUSIONS -->
-<section id="conclusions">
- <div class="container">
-  <div class="section-label">07 · CONCLUSIONS</div>
-  <h2 class="section-title">Conclusions de l'anàlisi</h2>
+            <tr>
+              <td>Muscat Hamburg</td>
+              <td>978,08</td>
+              <td>953,04</td>
+              <td>+25,04</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="conclusion">
-   <h3>🍇 La varietat és important</h3>
-   <p>
-    Les dades mostren diferències entre varietats. Napoca i Muscat Hamburg presenten els valors més elevats de polifenols totals en aquesta investigació.
-   </p>
-  </div>
+      <p>
+        Una diferència positiva significa que el valor ecològic
+        és més alt. Una diferència negativa significa que el
+        valor convencional és més alt.
+      </p>
+    </section>
 
-  <div class="conclusion">
-   <h3>Els dos sistemes poden donar resultats diferents</h3>
-   <p>
-    El raïm ecològic presenta una mitjana superior en cinc varietats, mentre que el convencional la presenta en quatre. Per tant, no hi ha un únic resultat que es repeteixi en totes les varietats.
-   </p>
-  </div>
+    <section>
+      <h2>4. Gràfic comparatiu</h2>
 
-  <div class="conclusion">
-   <h3>Conclusió general</h3>
-   <p>
-    En aquest estudi, la quantitat de polifenols totals depèn de la varietat de raïm i no es pot afirmar que el sistema ecològic sigui sempre superior al convencional. Per obtenir conclusions més generals caldria comparar més estudis, varietats i condicions de cultiu.
-   </p>
-  </div>
- </div>
-</section>
+      <p>
+        Aquest gràfic permet comparar visualment la quantitat
+        de polifenols de cada varietat segons el tipus de cultiu.
+      </p>
 
-<!-- BIBLIOGRAFIA -->
-<section class="soft" id="bibliografia">
- <div class="container">
-  <div class="section-label">08 · BIBLIOGRAFIA</div>
-  <h2 class="section-title">Referència científica</h2>
+      <div class="grafica">
+        <h3>Polifenols en cada varietat de raïm</h3>
+        <canvas id="graficaComparacio"></canvas>
+      </div>
+    </section>
 
-  <div class="reference">
-   <p>
-    Bunea, C. I., Pop, N., Babeş, A. C., Matea, C., Dulf, F. V., & Bunea, A. (2012). Carotenoids, total polyphenols and antioxidant activity of grapes (<em>Vitis vinifera</em>) cultivated in organic and conventional systems. <em>Chemistry Central Journal, 6</em>, 66.
-   </p>
-   <p style="margin-top:12px">
-    DOI:
-    <a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank" rel="noopener">https://doi.org/10.1186/1752-153X-6-66</a>
-   </p>
-  </div>
- </div>
-</section>
+    <section>
+      <h2>5. Diferències entre els resultats</h2>
 
-</main>
+      <p>
+        En aquest segon gràfic es mostra la diferència entre
+        el valor ecològic i el convencional.
+      </p>
 
-<footer>
- <div class="container">
-  <strong>VICTORIA MABEL</strong>
-  <p>Projecte DIGI · Estudi del raïm ecològic i convencional</p>
-  <p><em>Vitis vinifera</em> · 2026</p>
-  <p style="margin-top:12px"><a href="../" style="color:#8060b8;font-weight:700">← Tornar a la pàgina principal</a></p>
- </div>
-</footer>
+      <div class="grafica">
+        <h3>Diferència de polifenols</h3>
+        <canvas id="graficaDiferencies"></canvas>
+      </div>
+    </section>
 
-<script>
-const progress=document.getElementById("progress");
-window.addEventListener("scroll",()=>{
- const total=document.documentElement.scrollHeight-window.innerHeight;
- progress.style.width=(total>0?window.scrollY/total*100:0)+"%";
-});
+    <section>
+      <h2>6. Càlculs</h2>
 
-Chart.defaults.color="#777386";
-Chart.defaults.font.family="DM Sans";
+      <p>
+        Per comparar els resultats hem utilitzat dues operacions:
+        la diferència entre els valors i el percentatge de diferència.
+      </p>
 
-const varieties=[
- "Aromat de Iași",
- "Traminer roz",
- "Riesling italian",
- "Fetească regală",
- "Muscat Ottonel",
- "Timpuriu de Cluj",
- "Napoca",
- "Chasselas doré",
- "Muscat Hamburg"
-];
+      <div class="formula">
+        <p><strong>Diferència:</strong></p>
+        <p>Valor ecològic − valor convencional</p>
+      </div>
 
-const organic=[
- 220.38,219.33,423.43,579.94,631.38,331.34,1341.37,163.26,978.08
-];
+      <div class="formula">
+        <p><strong>Percentatge de diferència:</strong></p>
+        <p>(Diferència ÷ valor convencional) × 100</p>
+      </div>
 
-const conventional=[
- 228.84,330.37,436.12,575.71,541.27,380.62,1231.38,148.47,953.04
-];
+      <p>
+        Per exemple, en la varietat Napoca:
+      </p>
 
-const differences=[
- -8.46,-111.04,-12.69,4.23,90.11,-49.28,109.99,14.79,25.04
-];
+      <div class="formula">
+        <p>1341,37 − 1231,38 = 109,99</p>
+        <p>(109,99 ÷ 1231,38) × 100 = 8,93 %</p>
+      </div>
 
-new Chart(document.getElementById("varietyChart"),{
- type:"bar",
- data:{
-  labels:varieties,
-  datasets:[
-   {
-    label:"Ecològic",
-    data:organic,
-    backgroundColor:"#a78bca",
-    borderRadius:5
-   },
-   {
-    label:"Convencional",
-    data:conventional,
-    backgroundColor:"#bfc0ce",
-    borderRadius:5
-   }
-  ]
- },
- options:{
-  responsive:true,
-  maintainAspectRatio:false,
-  interaction:{mode:"index",intersect:false},
-  plugins:{
-   legend:{position:"bottom"},
-   tooltip:{callbacks:{
-    label:(context)=>context.dataset.label+": "+context.raw.toLocaleString("ca-ES")+" mg GAE/kg"
-   }}
-  },
-  scales:{
-   x:{ticks:{maxRotation:45,minRotation:25},grid:{display:false}},
-   y:{beginAtZero:true,title:{display:true,text:"mg GAE/kg"},grid:{color:"#eeeaf3"}}
-  }
- }
-});
+      <p>
+        Això vol dir que, en aquesta varietat, el valor de
+        polifenols del raïm ecològic és aproximadament un 8,93 %
+        més alt que el convencional.
+      </p>
+    </section>
 
-new Chart(document.getElementById("differenceChart"),{
- type:"bar",
- data:{
-  labels:varieties,
-  datasets:[{
-   label:"Diferència (ecològic − convencional)",
-   data:differences,
-   backgroundColor:differences.map(v=>v>=0?"#a78bca":"#bfc0ce"),
-   borderRadius:5
-  }]
- },
- options:{
-  indexAxis:"y",
-  responsive:true,
-  maintainAspectRatio:false,
-  plugins:{
-   legend:{display:false},
-   tooltip:{callbacks:{
-    label:(context)=>context.raw.toLocaleString("ca-ES")+" mg GAE/kg"
-   }}
-  },
-  scales:{
-   x:{title:{display:true,text:"Diferència en mg GAE/kg"},grid:{color:"#eeeaf3"}},
-   y:{grid:{display:false}}
-  }
- }
-});
-</script>
+    <section>
+      <h2>7. Resultats</h2>
+
+      <p>
+        En cinc de les nou varietats, el valor de polifenols
+        és més alt en el raïm ecològic. En les altres quatre,
+        el valor és més alt en el raïm convencional.
+      </p>
+
+      <p>
+        La varietat Napoca presenta els valors més elevats
+        dels dos sistemes de cultiu. En canvi, Chasselas doré
+        presenta els valors més baixos.
+      </p>
+
+      <div class="nota">
+        Els resultats no són iguals en totes les varietats.
+        Per tant, amb aquestes dades no podem afirmar que
+        un sistema de cultiu sempre tingui més polifenols
+        que l'altre.
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Conclusió</h2>
+
+      <p>
+        Després de comparar les dades, hem vist que hi ha
+        diferències entre el raïm ecològic i el convencional,
+        però aquestes canvien segons la varietat.
+      </p>
+
+      <p>
+        En alguns casos el valor ecològic és més alt i en
+        altres és més baix. Això ens mostra que no només
+        importa el sistema de cultiu, sinó que també cal
+        tenir en compte la varietat del raïm.
+      </p>
+
+      <p>
+        Per tant, no podem dir que el raïm ecològic sigui
+        sempre més ric en polifenols que el convencional.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Bibliografia</h2>
+
+      <p>
+        Bunea, C. I., Pop, N., Babeş, A. C., Matea, C.,
+        Dulf, F. V., & Bunea, A. (2012). Carotenoids, total
+        polyphenols and antioxidant activity of grapes
+        (<i>Vitis vinifera</i>) cultivated in organic and
+        conventional systems. <i>Chemistry Central Journal,
+        6</i>, 66.
+      </p>
+
+      <p>
+        <a href="https://doi.org/10.1186/1752-153X-6-66"
+           target="_blank" rel="noopener">
+          https://doi.org/10.1186/1752-153X-6-66
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Projecte elaborat per Victoria Mabel
+  </footer>
+
+  <script>
+    const varietats = [
+      "Aromat de Iași",
+      "Traminer roz",
+      "Riesling italian",
+      "Fetească regală",
+      "Muscat Ottonel",
+      "Timpuriu de Cluj",
+      "Napoca",
+      "Chasselas doré",
+      "Muscat Hamburg"
+    ];
+
+    const ecologic = [
+      220.38, 219.33, 423.43, 579.94, 631.38,
+      331.34, 1341.37, 163.26, 978.08
+    ];
+
+    const convencional = [
+      228.84, 330.37, 436.12, 575.71, 541.27,
+      380.62, 1231.38, 148.47, 953.04
+    ];
+
+    const diferencies = ecologic.map((valor, index) =>
+      Number((valor - convencional[index]).toFixed(2))
+    );
+
+    Chart.defaults.font.family = "Arial";
+
+    new Chart(document.getElementById("graficaComparacio"), {
+      type: "bar",
+      data: {
+        labels: varietats,
+        datasets: [
+          {
+            label: "Ecològic",
+            data: ecologic,
+            backgroundColor: "#9878b8"
+          },
+          {
+            label: "Convencional",
+            data: convencional,
+            backgroundColor: "#c5b7d5"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+          legend: {
+            position: "bottom"
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: "mg GAE/kg"
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("graficaDiferencies"), {
+      type: "bar",
+      data: {
+        labels: varietats,
+        datasets: [
+          {
+            label: "Ecològic − convencional",
+            data: diferencies,
+            backgroundColor: "#9878b8"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        indexAxis: "y",
+        plugins: {
+          legend: {
+            display: false
+          }
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: "Diferència (mg GAE/kg)"
+            }
+          }
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>
