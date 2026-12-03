@@ -4,9 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-
-  <title>Anàlisi estadística del raïm | Victoria Mabel</title>
+  <title>Anàlisi del raïm | Victoria Mabel</title>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -17,29 +15,29 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #ffffff;
-      color: #333333;
+      font-family: Arial, sans-serif;
+      background: white;
+      color: #333;
       line-height: 1.6;
     }
 
     header {
       padding: 20px 8%;
-      border-bottom: 1px solid #eeeeee;
+      border-bottom: 1px solid #eee;
     }
 
     header h1 {
       margin: 0;
       color: #65458a;
       font-size: 23px;
-      font-weight: 600;
+      font-weight: normal;
     }
 
     nav {
-      margin-top: 12px;
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
+      margin-top: 12px;
     }
 
     nav a {
@@ -58,18 +56,14 @@
       padding: 0 25px;
     }
 
-    .introduccio {
-      margin-bottom: 40px;
-    }
-
     .introduccio h2 {
       color: #49345f;
       font-size: 32px;
-      margin-bottom: 12px;
+      font-weight: normal;
     }
 
     .introduccio p {
-      color: #666666;
+      color: #666;
       max-width: 750px;
     }
 
@@ -80,19 +74,12 @@
     section h2 {
       color: #65458a;
       font-size: 23px;
+      font-weight: normal;
       margin-bottom: 12px;
     }
 
     section p {
-      color: #555555;
-    }
-
-    .nota {
-      background: #f7f4fa;
-      border-left: 3px solid #8062a3;
-      padding: 14px 18px;
-      margin: 20px 0;
-      color: #555555;
+      color: #555;
     }
 
     .taula-contenidor {
@@ -119,37 +106,44 @@
 
     td:first-child {
       text-align: left;
-      font-weight: 600;
     }
 
     .grafica {
-      margin: 25px 0;
-      padding: 15px;
-      border: 1px solid #eeeeee;
-      border-radius: 7px;
-      background: #ffffff;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 18px;
+      margin: 22px 0;
     }
 
     .grafica h3 {
       color: #49345f;
       font-size: 17px;
+      font-weight: normal;
       margin-top: 0;
     }
 
     .grafica canvas {
-      max-height: 380px;
+      max-height: 390px;
     }
 
-    .formula {
+    .exemple {
       background: #f7f4fa;
-      padding: 14px 18px;
-      border-radius: 5px;
-      margin: 15px 0;
+      border-left: 3px solid #8062a3;
+      padding: 15px 18px;
+      margin: 18px 0;
       overflow-x: auto;
     }
 
-    .formula p {
+    .exemple p {
       margin: 5px 0;
+    }
+
+    .nota {
+      background: #f7f4fa;
+      padding: 14px 18px;
+      margin: 20px 0;
+      border-radius: 5px;
+      color: #555;
     }
 
     a {
@@ -158,20 +152,20 @@
 
     footer {
       text-align: center;
-      border-top: 1px solid #eeeeee;
-      padding: 22px;
-      margin-top: 60px;
-      color: #888888;
+      border-top: 1px solid #eee;
+      padding: 20px;
+      margin-top: 55px;
+      color: #888;
       font-size: 13px;
     }
 
     @media (max-width: 600px) {
-      .introduccio h2 {
-        font-size: 27px;
-      }
-
       main {
         margin-top: 25px;
+      }
+
+      .introduccio h2 {
+        font-size: 27px;
       }
 
       table {
@@ -188,7 +182,7 @@
 <body>
 
   <header>
-    <h1>Estudi del raïm</h1>
+    <h1>El raïm</h1>
 
     <nav>
       <a href="../index.html">Inici</a>
@@ -200,63 +194,58 @@
   <main>
 
     <div class="introduccio">
-      <h2>Anàlisi estadística</h2>
+      <h2>Comparació de les dades</h2>
 
       <p>
-        En aquesta part del treball comparem algunes dades del
-        raïm ecològic i convencional. Utilitzem una taula i
-        diferents gràfics per veure millor els resultats.
+        En aquesta part del treball hem comparat les dades
+        del raïm ecològic i convencional. Per fer-ho,
+        hem utilitzat els resultats d'un estudi científic
+        i els hem posat en una taula i en dos gràfics.
       </p>
     </div>
 
     <section>
-      <h2>1. Objectiu</h2>
+      <h2>1. Què volem comparar?</h2>
 
       <p>
-        L'objectiu és observar si la quantitat de polifenols
-        del raïm canvia segons el sistema de cultiu.
-        Per fer la comparació utilitzem dades d'un estudi científic
-        sobre diferents varietats de raïm.
+        Ens hem centrat en els polifenols, que són uns
+        compostos naturals que es troben en el raïm.
+        L'objectiu és veure si n'hi ha més en el raïm
+        ecològic o en el convencional.
       </p>
     </section>
 
     <section>
-      <h2>2. Font de les dades</h2>
+      <h2>2. D'on hem tret les dades?</h2>
 
       <p>
-        Les dades provenen de l'article de Bunea i altres autors
-        publicat l'any 2012, titulat
-        <i>Carotenoids, total polyphenols and antioxidant activity
-        of grapes (Vitis vinifera) cultivated in organic and
-        conventional systems</i>.
+        Hem utilitzat un article científic publicat l'any
+        2012 per Bunea i altres investigadors. En aquest
+        estudi es comparen diferents varietats de raïm
+        cultivades amb els dos sistemes.
       </p>
 
       <p>
-        L'estudi compara diferents varietats de raïm cultivades
-        de manera ecològica i convencional.
+        Les dades que fem servir són les de la quantitat
+        total de polifenols. Els resultats estan expressats
+        en mg GAE/kg.
       </p>
 
       <p>
         <a href="https://doi.org/10.1186/1752-153X-6-66"
            target="_blank" rel="noopener">
-          Consultar l'article científic
+          Consultar l'article original →
         </a>
       </p>
-
-      <div class="nota">
-        Les dades de la taula corresponen a la concentració total
-        de polifenols en extractes de pell del raïm. La unitat
-        utilitzada és mg GAE/kg.
-      </div>
     </section>
 
     <section>
-      <h2>3. Taula de dades</h2>
+      <h2>3. Taula de resultats</h2>
 
       <p>
-        A la taula podem veure els resultats de nou varietats
-        de raïm. També hi apareix la diferència entre els dos
-        sistemes de cultiu.
+        Aquí podem veure els resultats de les nou varietats
+        que apareixen a l'estudi. Els valors estan expressats
+        com a mitjana ± desviació estàndard.
       </p>
 
       <div class="taula-contenidor">
@@ -273,97 +262,97 @@
           <tbody>
             <tr>
               <td>Aromat de Iași</td>
-              <td>220,38</td>
-              <td>228,84</td>
+              <td>220,38 ± 14,21</td>
+              <td>228,84 ± 6,23</td>
               <td>-8,46</td>
             </tr>
 
             <tr>
               <td>Traminer roz</td>
-              <td>219,33</td>
-              <td>330,37</td>
+              <td>219,33 ± 4,02</td>
+              <td>330,37 ± 2,36</td>
               <td>-111,04</td>
             </tr>
 
             <tr>
               <td>Riesling italian</td>
-              <td>423,43</td>
-              <td>436,12</td>
+              <td>423,43 ± 10,36</td>
+              <td>436,12 ± 11,02</td>
               <td>-12,69</td>
             </tr>
 
             <tr>
               <td>Fetească regală</td>
-              <td>579,94</td>
-              <td>575,71</td>
+              <td>579,94 ± 11,12</td>
+              <td>575,71 ± 9,06</td>
               <td>+4,23</td>
             </tr>
 
             <tr>
               <td>Muscat Ottonel</td>
-              <td>631,38</td>
-              <td>541,27</td>
+              <td>631,38 ± 21,0</td>
+              <td>541,27 ± 32,3</td>
               <td>+90,11</td>
             </tr>
 
             <tr>
               <td>Timpuriu de Cluj</td>
-              <td>331,34</td>
-              <td>380,62</td>
+              <td>331,34 ± 3,52</td>
+              <td>380,62 ± 23,5</td>
               <td>-49,28</td>
             </tr>
 
             <tr>
               <td>Napoca</td>
-              <td>1341,37</td>
-              <td>1231,38</td>
+              <td>1341,37 ± 21,1</td>
+              <td>1231,38 ± 21,0</td>
               <td>+109,99</td>
             </tr>
 
             <tr>
               <td>Chasselas doré</td>
-              <td>163,26</td>
-              <td>148,47</td>
+              <td>163,26 ± 3,66</td>
+              <td>148,47 ± 1,69</td>
               <td>+14,79</td>
             </tr>
 
             <tr>
               <td>Muscat Hamburg</td>
-              <td>978,08</td>
-              <td>953,04</td>
+              <td>978,08 ± 12,8</td>
+              <td>953,04 ± 10,9</td>
               <td>+25,04</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p>
-        Una diferència positiva significa que el valor ecològic
-        és més alt. Una diferència negativa significa que el
-        valor convencional és més alt.
-      </p>
+      <div class="nota">
+        Quan la diferència és positiva, el valor ecològic
+        és més alt. Quan és negativa, el valor convencional
+        és més alt.
+      </div>
     </section>
 
     <section>
-      <h2>4. Gràfic comparatiu</h2>
+      <h2>4. Gràfic de comparació</h2>
 
       <p>
-        Aquest gràfic permet comparar visualment la quantitat
-        de polifenols de cada varietat segons el tipus de cultiu.
+        En aquest gràfic es veuen els valors dels dos tipus
+        de raïm. Així és més fàcil comparar cada varietat.
       </p>
 
       <div class="grafica">
-        <h3>Polifenols en cada varietat de raïm</h3>
+        <h3>Quantitat de polifenols</h3>
         <canvas id="graficaComparacio"></canvas>
       </div>
     </section>
 
     <section>
-      <h2>5. Diferències entre els resultats</h2>
+      <h2>5. Diferències entre els dos tipus</h2>
 
       <p>
-        En aquest segon gràfic es mostra la diferència entre
-        el valor ecològic i el convencional.
+        Aquest gràfic mostra la diferència entre el valor
+        ecològic i el convencional en cada varietat.
       </p>
 
       <div class="grafica">
@@ -373,81 +362,82 @@
     </section>
 
     <section>
-      <h2>6. Càlculs</h2>
+      <h2>6. Alguns càlculs</h2>
 
       <p>
-        Per comparar els resultats hem utilitzat dues operacions:
-        la diferència entre els valors i el percentatge de diferència.
+        Per comparar les dades hem restat el valor
+        convencional al valor ecològic.
       </p>
 
-      <div class="formula">
-        <p><strong>Diferència:</strong></p>
+      <div class="exemple">
+        <p><strong>Fórmula de la diferència:</strong></p>
         <p>Valor ecològic − valor convencional</p>
       </div>
 
-      <div class="formula">
-        <p><strong>Percentatge de diferència:</strong></p>
+      <p>
+        També podem calcular el percentatge de diferència
+        respecte al valor convencional.
+      </p>
+
+      <div class="exemple">
+        <p><strong>Fórmula del percentatge:</strong></p>
         <p>(Diferència ÷ valor convencional) × 100</p>
       </div>
 
-      <p>
-        Per exemple, en la varietat Napoca:
-      </p>
+      <p>Per exemple, amb la varietat Napoca:</p>
 
-      <div class="formula">
+      <div class="exemple">
         <p>1341,37 − 1231,38 = 109,99</p>
         <p>(109,99 ÷ 1231,38) × 100 = 8,93 %</p>
       </div>
 
       <p>
-        Això vol dir que, en aquesta varietat, el valor de
-        polifenols del raïm ecològic és aproximadament un 8,93 %
-        més alt que el convencional.
+        Això vol dir que el valor ecològic de Napoca és
+        un 8,93 % més alt que el convencional.
       </p>
     </section>
 
     <section>
-      <h2>7. Resultats</h2>
+      <h2>7. Què hem observat?</h2>
 
       <p>
-        En cinc de les nou varietats, el valor de polifenols
-        és més alt en el raïm ecològic. En les altres quatre,
-        el valor és més alt en el raïm convencional.
+        Mirant els resultats, hem vist que en cinc de les
+        nou varietats el valor ecològic és més alt.
+        En les altres quatre, és més alt el convencional.
       </p>
 
       <p>
-        La varietat Napoca presenta els valors més elevats
-        dels dos sistemes de cultiu. En canvi, Chasselas doré
-        presenta els valors més baixos.
+        També destaca la varietat Napoca, perquè és la que
+        té més polifenols dels dos tipus de cultiu.
+        En canvi, Chasselas doré és la que en té menys.
       </p>
 
-      <div class="nota">
-        Els resultats no són iguals en totes les varietats.
-        Per tant, amb aquestes dades no podem afirmar que
-        un sistema de cultiu sempre tingui més polifenols
-        que l'altre.
-      </div>
+      <p>
+        Per tant, els resultats no són iguals en totes
+        les varietats.
+      </p>
     </section>
 
     <section>
       <h2>8. Conclusió</h2>
 
       <p>
-        Després de comparar les dades, hem vist que hi ha
-        diferències entre el raïm ecològic i el convencional,
-        però aquestes canvien segons la varietat.
+        Després de fer la comparació, hem vist que no sempre
+        hi ha més polifenols en el raïm ecològic. En algunes
+        varietats el valor és més alt i en altres passa
+        justament el contrari.
       </p>
 
       <p>
-        En alguns casos el valor ecològic és més alt i en
-        altres és més baix. Això ens mostra que no només
-        importa el sistema de cultiu, sinó que també cal
-        tenir en compte la varietat del raïm.
+        Això ens fa pensar que també és important tenir
+        en compte la varietat del raïm i no només la manera
+        com s'ha cultivat.
       </p>
 
       <p>
-        Per tant, no podem dir que el raïm ecològic sigui
-        sempre més ric en polifenols que el convencional.
+        Amb aquest estudi podem comparar aquestes varietats,
+        però no podem afirmar que tots els raïms ecològics
+        tinguin més polifenols que els convencionals.
       </p>
     </section>
 
@@ -474,7 +464,7 @@
   </main>
 
   <footer>
-    Projecte elaborat per Victoria Mabel
+    Treball de Victoria Mabel
   </footer>
 
   <script>
@@ -505,6 +495,7 @@
     );
 
     Chart.defaults.font.family = "Arial";
+    Chart.defaults.color = "#555";
 
     new Chart(document.getElementById("graficaComparacio"), {
       type: "bar",
@@ -525,7 +516,6 @@
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
         plugins: {
           legend: {
             position: "bottom"
@@ -549,7 +539,7 @@
         labels: varietats,
         datasets: [
           {
-            label: "Ecològic − convencional",
+            label: "Ecològic - convencional",
             data: diferencies,
             backgroundColor: "#9878b8"
           }
