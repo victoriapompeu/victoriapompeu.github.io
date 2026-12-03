@@ -2,593 +2,440 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Investigació sobre el raïm ecològic i convencional, Vitis vinifera.">
-<title>Investigació amb IA | Victoria Mabel</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>Recerca sobre el raïm | Victoria Mabel</title>
 
-<style>
-:root{
- --bg:#ffffff;
- --surface:#ffffff;
- --surface2:#faf9fc;
- --text:#292338;
- --muted:#777386;
- --purple:#8060b8;
- --purple-light:#eee8f8;
- --silver:#c5c3cf;
- --line:#e9e5ef;
- --max:1200px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
-body{
- background:var(--bg);
- color:var(--text);
- font-family:"DM Sans",sans-serif;
- line-height:1.8;
-}
-a{color:inherit;text-decoration:none}
-.container{width:min(90%,var(--max));margin:auto}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-/* BARRA DE PROGRÉS */
-.progress{
- position:fixed;top:0;left:0;height:3px;width:0;
- background:linear-gradient(90deg,#8060b8,#c5b1e4,#d8d8df);
- z-index:100;
-}
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #333333;
+      line-height: 1.6;
+    }
 
-/* NAVEGACIÓ */
-nav{
- position:sticky;top:0;z-index:50;
- background:rgba(255,255,255,.95);
- backdrop-filter:blur(15px);
- border-bottom:1px solid var(--line);
-}
-.nav-content{
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;min-height:75px;
-}
-.logo{
- font-family:"Playfair Display",serif;
- font-size:23px;font-weight:700;color:var(--purple);
- white-space:nowrap;
-}
-.nav-links{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
-.nav-links a{font-size:12px;font-weight:700;color:var(--muted)}
-.nav-links a:hover{color:var(--purple)}
+    header {
+      padding: 20px 8%;
+      border-bottom: 1px solid #eeeeee;
+    }
 
-/* PORTADA */
-.hero{
- padding:85px 0 75px;
- background:
- radial-gradient(ellipse at 85% 20%,rgba(166,139,207,.15),transparent 35%),
- linear-gradient(135deg,#fff 55%,#faf8fd);
- border-bottom:1px solid var(--line);
-}
-.hero-grid{
- display:grid;grid-template-columns:1.2fr .8fr;
- gap:55px;align-items:center;
-}
-.eyebrow{
- color:var(--purple);font-size:11px;
- letter-spacing:3px;font-weight:700;
-}
-h1{
- font-family:"Playfair Display",serif;
- font-size:clamp(2.8rem,6vw,5.2rem);
- line-height:1.12;font-weight:500;
- margin:22px 0;color:#292338;
-}
-h1 span{color:var(--purple)}
-.hero p{color:var(--muted);max-width:680px}
-.hero-image{
- min-height:310px;border-radius:25px;
- border:1px solid #e8def5;
- background:linear-gradient(145deg,#f7f3fc,#eee8f8);
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- text-align:center;padding:30px;
-}
-.grape{font-size:100px;filter:drop-shadow(0 10px 12px rgba(80,50,100,.12))}
-.hero-image h2{
- font-family:"Playfair Display",serif;
- font-size:25px;font-weight:500;margin-top:12px;
-}
-.hero-image p{font-size:13px;margin-top:5px}
+    header h1 {
+      margin: 0;
+      color: #65458a;
+      font-size: 23px;
+      font-weight: 600;
+    }
 
-/* ELEMENTS GENERALS */
-section{padding:75px 0}
-.soft{background:#faf9fc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.section-label{
- color:var(--purple);font-size:11px;
- letter-spacing:3px;font-weight:700;
-}
-h2.section-title{
- font-family:"Playfair Display",serif;
- font-size:clamp(2rem,4vw,2.9rem);
- font-weight:500;margin:10px 0 15px;color:#292338;
-}
-.intro{max-width:820px;color:var(--muted);margin-bottom:30px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{
- background:white;border:1px solid var(--line);
- border-radius:16px;padding:27px;
- box-shadow:0 12px 35px rgba(40,30,60,.045);
-}
-.card h3{
- font-family:"Playfair Display",serif;
- font-size:21px;color:var(--purple);margin-bottom:10px;
-}
-.card p,.card li{font-size:14px;color:var(--muted)}
-.card ul{padding-left:20px}
-.card li{margin:7px 0}
-.number{
- font-family:"Playfair Display",serif;
- font-size:35px;color:#b49bd8;
-}
-.tag{
- display:inline-block;padding:5px 12px;
- border-radius:30px;background:var(--purple-light);
- color:var(--purple);font-size:11px;font-weight:700;
-}
-.callout{
- padding:23px 26px;background:#f7f3fc;
- border-left:3px solid var(--purple);
- border-radius:10px;margin:25px 0;
-}
-.callout p{font-size:14px;color:var(--muted)}
-.callout strong{color:#513b75}
+    nav {
+      margin-top: 12px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-/* TAULES */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin:25px 0}
-table{width:100%;min-width:600px;border-collapse:collapse;background:white;font-size:13px}
-th{background:#eee8f8;color:#513b75;padding:14px;text-align:left}
-td{padding:14px;border-bottom:1px solid var(--line);color:var(--muted)}
-tr:last-child td{border-bottom:0}
+    nav a {
+      color: #65458a;
+      text-decoration: none;
+      font-size: 14px;
+    }
 
-/* ARTICLES */
-.article{
- border:1px solid var(--line);border-radius:15px;
- padding:25px;background:white;margin:18px 0;
-}
-.article h3{font-family:"Playfair Display",serif;color:#513b75;font-size:21px}
-.article p{font-size:13px;color:var(--muted);margin-top:8px}
-.article .status{font-size:11px;color:var(--purple);font-weight:700;letter-spacing:1px}
-.article a{color:var(--purple);font-size:13px;font-weight:700}
+    nav a:hover {
+      text-decoration: underline;
+    }
 
-/* GRÀFICA */
-.chart-card{
- border:1px solid var(--line);border-radius:16px;
- padding:25px;background:white;
- box-shadow:0 12px 35px rgba(40,30,60,.045);
-}
-.chart-placeholder{
- min-height:230px;border:1px dashed #c9b5e5;
- border-radius:12px;background:#faf9fc;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:25px;
- color:var(--muted);
-}
-.chart-placeholder .icon{font-size:42px;margin-bottom:12px}
-.chart-placeholder p{font-size:13px}
+    main {
+      max-width: 950px;
+      margin: 40px auto;
+      padding: 0 25px;
+    }
 
-/* BOTONS */
-.btn{
- display:inline-block;padding:12px 20px;
- border-radius:8px;background:var(--purple);
- color:white;font-size:12px;font-weight:700;
- transition:.2s;
-}
-.btn:hover{background:#69489f;transform:translateY(-2px)}
-.btn-outline{
- background:white;border:1px solid var(--silver);color:var(--text);
-}
-.btn-outline:hover{background:var(--purple-light);color:var(--purple)}
+    .introduccio {
+      margin-bottom: 40px;
+    }
 
-/* PEU */
-footer{
- padding:40px 0;text-align:center;
- border-top:1px solid var(--line);
- color:var(--muted);font-size:13px;
-}
-footer strong{color:var(--purple)}
-.small{font-size:12px;color:var(--muted)}
+    .introduccio h2 {
+      color: #49345f;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
 
-@media(max-width:850px){
- .hero-grid{grid-template-columns:1fr}
- .grid-3{grid-template-columns:1fr}
- .nav-content{align-items:flex-start;flex-direction:column;padding:13px 0}
- .nav-links{width:100%;padding-bottom:5px}
-}
-@media(max-width:650px){
- .grid-2{grid-template-columns:1fr}
- .hero{padding:60px 0}
- section{padding:55px 0}
- .card{padding:21px}
-}
-</style>
+    .introduccio p {
+      color: #666666;
+      max-width: 750px;
+    }
+
+    section {
+      margin: 42px 0;
+    }
+
+    section h2 {
+      color: #65458a;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    section p {
+      color: #555555;
+    }
+
+    .nota {
+      background: #f7f4fa;
+      border-left: 3px solid #8062a3;
+      padding: 14px 18px;
+      margin: 20px 0;
+      color: #555555;
+    }
+
+    .taula-contenidor {
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #e8e1ef;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #f3eef8;
+      color: #49345f;
+    }
+
+    .grafica {
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .grafica img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid #eeeeee;
+      border-radius: 6px;
+    }
+
+    .grafica p {
+      font-size: 13px;
+      color: #888888;
+      margin-top: 8px;
+    }
+
+    .article {
+      border: 1px solid #e8e1ef;
+      border-radius: 7px;
+      padding: 18px;
+      margin: 15px 0;
+    }
+
+    .article h3 {
+      color: #65458a;
+      font-size: 17px;
+      margin-top: 0;
+    }
+
+    .article p {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    a {
+      color: #65458a;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #eeeeee;
+      padding: 22px;
+      margin-top: 60px;
+      color: #888888;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .introduccio h2 {
+        font-size: 27px;
+      }
+
+      main {
+        margin-top: 25px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="progress" id="progress"></div>
+  <header>
+    <h1>Estudi del raïm</h1>
 
-<nav>
- <div class="container nav-content">
-  <a href="../" class="logo">Victoria Mabel.</a>
-  <div class="nav-links">
-   <a href="../">INICI</a>
-   <a href="#objectiu">OBJECTIU</a>
-   <a href="#nutrients">NUTRIENTS</a>
-   <a href="#metode">METODOLOGIA</a>
-   <a href="#articles">ARTICLES</a>
-   <a href="#resultats">RESULTATS</a>
-   <a href="#conclusions">CONCLUSIONS</a>
-  </div>
- </div>
-</nav>
+    <nav>
+      <a href="../index.html">Inici</a>
+      <a href="./index.html">Recerca</a>
+      <a href="../t/index.html">Anàlisi estadística</a>
+    </nav>
+  </header>
 
-<header class="hero">
- <div class="container hero-grid">
-  <div>
-   <div class="eyebrow">01 · INVESTIGACIÓ AMB INTEL·LIGÈNCIA ARTIFICIAL</div>
-   <h1>Estudi del <span>raïm</span></h1>
-   <p>
-    Comparació del raïm ecològic i convencional a través de la intel·ligència artificial i la investigació científica amb Google Acadèmic.
-   </p>
-   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:25px">
-    <a class="btn" href="#objectiu">Començar la investigació</a>
-    <a class="btn btn-outline" href="../t/">Anàlisi estadística</a>
-   </div>
-  </div>
+  <main>
 
-  <div class="hero-image">
-   <div class="grape">🍇</div>
-   <h2><em>Vitis vinifera</em></h2>
-   <p>Raïm ecològic i convencional</p>
-  </div>
- </div>
-</header>
+    <div class="introduccio">
+      <h2>Recerca sobre el raïm ecològic i convencional</h2>
 
-<main>
+      <p>
+        En aquesta part del treball recollim informació sobre
+        la composició del raïm i comparem la informació obtinguda
+        amb la intel·ligència artificial i Google Acadèmic.
+      </p>
+    </div>
 
-<!-- OBJECTIU -->
-<section id="objectiu">
- <div class="container">
-  <div class="section-label">02 · OBJECTIU</div>
-  <h2 class="section-title">Què volem investigar?</h2>
-  <p class="intro">
-   L'objectiu d'aquest treball és estudiar si existeixen diferències en la composició nutricional i en els compostos bioactius del raïm segons el sistema de cultiu.
-  </p>
+    <section>
+      <h2>1. Objectiu de la recerca</h2>
 
-  <div class="grid-2">
-   <article class="card">
-    <span class="tag">CULTIU ECOLÒGIC</span>
-    <h3>Raïm ecològic</h3>
-    <p>
-     És el raïm produït seguint les normes de l'agricultura ecològica, que regulen l'ús de fertilitzants i productes fitosanitaris i altres pràctiques de producció.
-    </p>
-    <p>La investigació estudiarà la seva composició nutricional i els seus compostos bioactius.</p>
-   </article>
+      <p>
+        L'objectiu és saber si hi ha diferències entre el raïm
+        ecològic i el convencional pel que fa als nutrients i
+        altres substàncies que contenen.
+      </p>
 
-   <article class="card">
-    <span class="tag">CULTIU CONVENCIONAL</span>
-    <h3>Raïm convencional</h3>
-    <p>
-     És el raïm produït mitjançant sistemes agrícoles convencionals, d'acord amb la normativa vigent.
-    </p>
-    <p>Es compararà la seva composició amb la del raïm ecològic.</p>
-   </article>
-  </div>
- </div>
-</section>
+      <p>
+        Ens fixem sobretot en les vitamines, els minerals i els
+        compostos antioxidants, com els polifenols i els carotenoides.
+      </p>
+    </section>
 
-<!-- NUTRIENTS -->
-<section class="soft" id="nutrients">
- <div class="container">
-  <div class="section-label">03 · COMPOSICIÓ NUTRICIONAL</div>
-  <h2 class="section-title">Què conté el raïm?</h2>
-  <p class="intro">
-   El raïm és un fruit que conté aigua, hidrats de carboni, vitamines, minerals i diferents compostos bioactius. La quantitat d'aquests components pot variar segons la varietat, la maduració i les condicions de cultiu.
-  </p>
+    <section>
+      <h2>2. Què hem estudiat?</h2>
 
-  <div class="grid-3">
-   <article class="card">
-    <div class="number">01</div>
-    <h3>Vitamines</h3>
-    <ul>
-     <li>Vitamina C</li>
-     <li>Vitamina E</li>
-     <li>Vitamines del grup B</li>
-    </ul>
-   </article>
+      <p>
+        El raïm, conegut científicament com a
+        <i>Vitis vinifera</i>, conté diferents substàncies que
+        formen part de la seva composició.
+      </p>
 
-   <article class="card">
-    <div class="number">02</div>
-    <h3>Minerals</h3>
-    <ul>
-     <li>Potassi</li>
-     <li>Magnesi</li>
-     <li>Calci</li>
-     <li>Ferro i coure</li>
-    </ul>
-   </article>
+      <div class="taula-contenidor">
+        <table>
+          <thead>
+            <tr>
+              <th>Compost</th>
+              <th>Què és?</th>
+            </tr>
+          </thead>
 
-   <article class="card">
-    <div class="number">03</div>
-    <h3>Compostos bioactius</h3>
-    <ul>
-     <li>Polifenols</li>
-     <li>Flavonoides</li>
-     <li>Antocianines</li>
-     <li>Carotenoides</li>
-    </ul>
-   </article>
-  </div>
+          <tbody>
+            <tr>
+              <td>Vitamina C</td>
+              <td>Una vitamina que també té funció antioxidant.</td>
+            </tr>
 
-  <div class="callout">
-   <strong>Què són els compostos bioactius?</strong>
-   <p>
-    Són substàncies presents en els aliments que poden tenir activitat biològica. En el raïm destaquen els polifenols, que inclouen diferents compostos antioxidants.
-   </p>
-  </div>
+            <tr>
+              <td>Vitamina E</td>
+              <td>Una vitamina amb funció antioxidant.</td>
+            </tr>
 
-  <h3 style="font-family:'Playfair Display',serif;color:#513b75;font-size:23px;margin:35px 0 12px">Components que s'estudiaran</h3>
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr><th>Component</th><th>Tipus</th><th>Què s'investiga?</th></tr>
-    </thead>
-    <tbody>
-     <tr><td>Vitamina C</td><td>Vitamina</td><td>Presència i quantitat en el fruit</td></tr>
-     <tr><td>Vitamina E</td><td>Vitamina</td><td>Contingut de tocoferols</td></tr>
-     <tr><td>Vitamina B</td><td>Vitamines</td><td>Presència de vitamines del grup B</td></tr>
-     <tr><td>Potassi i magnesi</td><td>Minerals</td><td>Concentració mineral</td></tr>
-     <tr><td>Ferro i coure</td><td>Minerals</td><td>Contingut de minerals</td></tr>
-     <tr><td>Polifenols</td><td>Compostos bioactius</td><td>Contingut total i tipus de polifenols</td></tr>
-     <tr><td>Carotenoides</td><td>Pigments</td><td>Presència i concentració</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <p class="small">Aquesta taula presenta els components que es volen investigar; no representa resultats quantitatius ni afirma que tots es trobin en la mateixa proporció en cada mostra.</p>
- </div>
-</section>
+            <tr>
+              <td>Vitamines del grup B</td>
+              <td>Participen en diferents funcions de l'organisme.</td>
+            </tr>
 
-<!-- METODOLOGIA -->
-<section id="metode">
- <div class="container">
-  <div class="section-label">04 · METODOLOGIA</div>
-  <h2 class="section-title">Com s'ha dut a terme?</h2>
-  <p class="intro">
-   La investigació combina dues fonts d'informació: les respostes de la intel·ligència artificial i els articles científics localitzats a Google Acadèmic.
-  </p>
+            <tr>
+              <td>Polifenols</td>
+              <td>Compostos vegetals amb activitat antioxidant.</td>
+            </tr>
 
-  <div class="grid-2">
-   <article class="card">
-    <h3>🤖 ChatGPT</h3>
-    <p>
-     S'utilitza per obtenir una primera explicació sobre els nutrients del raïm, identificar compostos bioactius i organitzar la informació.
-    </p>
-    <p>
-     Les respostes s'han de contrastar amb fonts científiques per comprovar-ne la precisió.
-    </p>
-   </article>
+            <tr>
+              <td>Carotenoides</td>
+              <td>Pigments naturals presents en les plantes.</td>
+            </tr>
 
-   <article class="card">
-    <h3>🔎 Google Acadèmic</h3>
-    <p>
-     S'utilitza per localitzar estudis científics sobre el raïm ecològic i convencional i consultar-ne els resums i les dades bibliogràfiques.
-    </p>
-    <p>
-     Els articles seleccionats serveixen com a base documental per a la comparació.
-    </p>
-   </article>
-  </div>
+            <tr>
+              <td>Minerals</td>
+              <td>Com el ferro, el coure i el magnesi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <div class="callout">
-   <strong>Paraules clau utilitzades en la recerca</strong>
-   <p>
-    <em>Vitis vinifera, organic, conventional, nutrients, bioactive compounds, polyphenols, carotenoids, vitamins, minerals.</em>
-   </p>
-  </div>
+    <section>
+      <h2>3. Informació obtinguda amb la IA</h2>
 
-  <a class="btn" href="https://scholar.google.com/" target="_blank" rel="noopener">Obrir Google Acadèmic →</a>
- </div>
-</section>
+      <p>
+        Hem utilitzat la intel·ligència artificial per obtenir
+        una primera explicació sobre els nutrients del raïm i
+        les possibles diferències entre els dos tipus de cultiu.
+      </p>
 
-<!-- COMPARACIÓ -->
-<section class="soft" id="comparacio">
- <div class="container">
-  <div class="section-label">05 · COMPARACIÓ</div>
-  <h2 class="section-title">Intel·ligència artificial i recerca científica</h2>
-  <p class="intro">
-   Les dues eines tenen funcions diferents i es poden complementar durant una investigació.
-  </p>
+      <p>
+        La IA ens ha servit per entendre millor alguns conceptes
+        i organitzar la informació. Tot i això, les seves respostes
+        s'han de comprovar amb estudis científics, ja que no sempre
+        són exactes.
+      </p>
+    </section>
 
-  <div class="table-wrap">
-   <table>
-    <thead>
-     <tr><th>Aspecte</th><th>ChatGPT</th><th>Google Acadèmic</th></tr>
-    </thead>
-    <tbody>
-     <tr><td>Funció principal</td><td>Explicar i organitzar informació</td><td>Localitzar publicacions científiques</td></tr>
-     <tr><td>Tipus d'informació</td><td>Respostes generades per IA</td><td>Articles i estudis acadèmics</td></tr>
-     <tr><td>Avantatge</td><td>Facilita la comprensió</td><td>Permet consultar fonts originals</td></tr>
-     <tr><td>Limitació</td><td>Pot cometre errors</td><td>Cal seleccionar i interpretar els articles</td></tr>
-     <tr><td>Ús en el projecte</td><td>Primera anàlisi i explicació</td><td>Contrast i verificació científica</td></tr>
-    </tbody>
-   </table>
-  </div>
+    <section>
+      <h2>4. Informació de Google Acadèmic</h2>
 
-  <div class="card">
-   <h3>Per què és important comparar-les?</h3>
-   <p>
-    La intel·ligència artificial pot ajudar a entendre conceptes científics, però les dades i les conclusions s'han de contrastar amb estudis publicats. Així es pot detectar informació incorrecta i evitar utilitzar dades sense una font verificable.
-   </p>
-  </div>
- </div>
-</section>
+      <p>
+        També hem consultat Google Acadèmic per buscar articles
+        científics relacionats amb el raïm i la seva composició.
+        Hem utilitzat el nom científic <i>Vitis vinifera</i> i
+        paraules com ara organic, conventional, nutrients i
+        polyphenols.
+      </p>
 
-<!-- ARTICLES -->
-<section id="articles">
- <div class="container">
-  <div class="section-label">06 · FONTS CIENTÍFIQUES</div>
-  <h2 class="section-title">Articles de Google Acadèmic</h2>
-  <p class="intro">
-   En aquesta secció s'incorporaran els tres articles científics seleccionats per a la investigació. Cada article ha de tractar el raïm i algun dels nutrients o compostos bioactius estudiats.
-  </p>
+      <p>
+        Aquesta cerca ens permet consultar informació publicada
+        en estudis científics i comparar-la amb les respostes
+        de la IA.
+      </p>
 
-  <div class="article">
-   <div class="status">ARTICLE CIENTÍFIC 01</div>
-   <h3>Primer article seleccionat</h3>
-   <p><strong>Títol:</strong> Pendent d'introduir.</p>
-   <p><strong>Autors i any:</strong> Pendent de verificar.</p>
-   <p><strong>Objectiu i resultats:</strong> Resum de la investigació i dels compostos estudiats.</p>
-   <p><strong>DOI o enllaç:</strong> Pendent d'afegir.</p>
-  </div>
+      <p>
+        <a href="https://scholar.google.com/" target="_blank" rel="noopener">
+          Consultar Google Acadèmic
+        </a>
+      </p>
+    </section>
 
-  <div class="article">
-   <div class="status">ARTICLE CIENTÍFIC 02</div>
-   <h3>Segon article seleccionat</h3>
-   <p><strong>Títol:</strong> Pendent d'introduir.</p>
-   <p><strong>Autors i any:</strong> Pendent de verificar.</p>
-   <p><strong>Objectiu i resultats:</strong> Resum de la investigació i dels compostos estudiats.</p>
-   <p><strong>DOI o enllaç:</strong> Pendent d'afegir.</p>
-  </div>
+    <section>
+      <h2>5. Comparació de les dues fonts</h2>
 
-  <div class="article">
-   <div class="status">ARTICLE CIENTÍFIC 03</div>
-   <h3>Tercer article seleccionat</h3>
-   <p><strong>Títol:</strong> Pendent d'introduir.</p>
-   <p><strong>Autors i any:</strong> Pendent de verificar.</p>
-   <p><strong>Objectiu i resultats:</strong> Resum de la investigació i dels compostos estudiats.</p>
-   <p><strong>DOI o enllaç:</strong> Pendent d'afegir.</p>
-  </div>
+      <div class="taula-contenidor">
+        <table>
+          <thead>
+            <tr>
+              <th>Intel·ligència artificial</th>
+              <th>Google Acadèmic</th>
+            </tr>
+          </thead>
 
-  <div class="callout">
-   <strong>Important</strong>
-   <p>
-    Els tres articles s'han de buscar i comprovar a Google Acadèmic. Cal verificar que compleixen les condicions del professor, especialment que el resum sigui accessible però que el PDF complet no estigui disponible segons les instruccions de l'activitat.
-   </p>
-  </div>
- </div>
-</section>
+          <tbody>
+            <tr>
+              <td>Explica els conceptes de manera senzilla.</td>
+              <td>Permet consultar articles científics.</td>
+            </tr>
 
-<!-- RESULTATS -->
-<section class="soft" id="resultats">
- <div class="container">
-  <div class="section-label">07 · RESULTATS</div>
-  <h2 class="section-title">Anàlisi de dades</h2>
-  <p class="intro">
-   En aquesta secció es presentaran les dades obtingudes dels articles científics i les comparacions entre el raïm ecològic i convencional.
-  </p>
+            <tr>
+              <td>Ajuda a organitzar la informació.</td>
+              <td>Ofereix dades obtingudes en investigacions.</td>
+            </tr>
 
-  <div class="chart-card" style="margin-bottom:22px">
-   <h3 style="font-family:'Playfair Display',serif;color:#513b75;margin-bottom:12px">Gràfic de la investigació</h3>
-   <p style="font-size:14px;color:var(--muted);margin-bottom:18px">
-    Comparació dels resultats científics del raïm ecològic i convencional.
-   </p>
+            <tr>
+              <td>Pot donar informació incorrecta.</td>
+              <td>Cal revisar la qualitat i la rellevància dels articles.</td>
+            </tr>
 
-   <div class="chart-placeholder">
-    <div class="icon">📊</div>
-    <strong>Gràfic pendent d'incorporar</strong>
-    <p>Quan es disposi de les dades verificades, s'hi afegirà la representació gràfica corresponent.</p>
-   </div>
-  </div>
+            <tr>
+              <td>És útil per entendre el tema.</td>
+              <td>És útil per comprovar la informació.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="card">
-   <h3>Resultats de la investigació</h3>
-   <p>
-    Els valors quantitatius s'incorporaran després de consultar les taules i els resultats dels articles científics seleccionats.
-   </p>
-   <p>
-    No s'han introduït dades inventades ni s'han atribuït valors a estudis sense verificar-ne la font original.
-   </p>
-  </div>
+      <div class="nota">
+        Les dues eines poden ser útils, però la informació
+        científica s'ha de contrastar amb les fonts originals.
+      </div>
+    </section>
 
-  <div style="margin-top:22px">
-   <a class="btn" href="../t/">Consultar l'anàlisi estadística →</a>
-  </div>
- </div>
-</section>
+    <section>
+      <h2>6. Resultats de la recerca</h2>
 
-<!-- CONCLUSIONS -->
-<section id="conclusions">
- <div class="container">
-  <div class="section-label">08 · CONCLUSIONS</div>
-  <h2 class="section-title">Conclusions de la investigació</h2>
-  <p class="intro">
-   Les conclusions definitives es redactaran quan s'hagin revisat els tres articles científics i s'hagin comparat les dades.
-  </p>
+      <p>
+        A continuació es mostra el gràfic preparat per representar
+        les dades del treball sobre el raïm ecològic i convencional.
+      </p>
 
-  <div class="grid-2">
-   <article class="card">
-    <h3>Què hem après?</h3>
-    <p>
-     El raïm conté diferents nutrients i compostos bioactius. La seva composició pot variar segons diversos factors, entre els quals hi ha la varietat i les condicions de cultiu.
-    </p>
-   </article>
+      <div class="grafica">
+        <img
+          src="grafic-raim.png"
+          alt="Gràfic de comparació del raïm ecològic i convencional"
+          onerror="this.style.display='none'; document.getElementById('avis-grafic').style.display='block';">
 
-   <article class="card">
-    <h3>Què falta comprovar?</h3>
-    <p>
-     Cal comparar les dades dels estudis seleccionats per determinar si existeixen diferències consistents entre el raïm ecològic i el convencional.
-    </p>
-   </article>
-  </div>
+        <p id="avis-grafic" style="display:none;">
+          No s'ha trobat la imatge. Comprova que el fitxer
+          grafic-raim.png estigui dins de la carpeta ia.
+        </p>
 
-  <div class="callout">
-   <strong>Conclusió provisional</strong>
-   <p>
-    La comparació entre els dos sistemes de cultiu requereix dades científiques verificables. No es pot afirmar que un sistema sigui millor que l'altre sense analitzar els resultats i les condicions de cada estudi.
-   </p>
-  </div>
- </div>
-</section>
+        <p>Gràfic de comparació de les dades del raïm.</p>
+      </div>
+    </section>
 
-<!-- BIBLIOGRAFIA -->
-<section class="soft" id="bibliografia">
- <div class="container">
-  <div class="section-label">09 · BIBLIOGRAFIA</div>
-  <h2 class="section-title">Fonts i referències</h2>
-  <div class="card">
-   <h3>Referències bibliogràfiques</h3>
-   <p>
-    Les referències definitives s'afegiran en format APA 7 quan s'hagin seleccionat i verificat els tres articles científics.
-   </p>
-   <p style="margin-top:15px">
-    <a class="btn" href="https://scholar.google.com/" target="_blank" rel="noopener">Consultar Google Acadèmic →</a>
-   </p>
-  </div>
- </div>
-</section>
+    <section>
+      <h2>7. Articles científics consultats</h2>
 
-</main>
+      <p>
+        En aquest apartat s'han d'incloure els tres articles
+        seleccionats a Google Acadèmic. Les referències s'han
+        de completar amb les dades reals de cada publicació.
+      </p>
 
-<footer>
- <div class="container">
-  <strong>VICTORIA MABEL</strong>
-  <p>Projecte DIGI · Estudi del raïm ecològic i convencional</p>
-  <p><em>Vitis vinifera</em> · 2026</p>
-  <p style="margin-top:12px"><a href="../" style="color:#8060b8;font-weight:700">← Tornar a la pàgina principal</a></p>
- </div>
-</footer>
+      <div class="article">
+        <h3>Article 1</h3>
+        <p><strong>Títol:</strong> Afegir el títol de l'article.</p>
+        <p><strong>Autors:</strong> Afegir els autors.</p>
+        <p><strong>Any:</strong> Afegir l'any de publicació.</p>
+        <p><strong>Revista:</strong> Afegir el nom de la revista.</p>
+      </div>
 
-<script>
-const progress=document.getElementById("progress");
+      <div class="article">
+        <h3>Article 2</h3>
+        <p><strong>Títol:</strong> Afegir el títol de l'article.</p>
+        <p><strong>Autors:</strong> Afegir els autors.</p>
+        <p><strong>Any:</strong> Afegir l'any de publicació.</p>
+        <p><strong>Revista:</strong> Afegir el nom de la revista.</p>
+      </div>
 
-window.addEventListener("scroll",()=>{
- const total=document.documentElement.scrollHeight-window.innerHeight;
- progress.style.width=(total>0?window.scrollY/total*100:0)+"%";
-});
-</script>
+      <div class="article">
+        <h3>Article 3</h3>
+        <p><strong>Títol:</strong> Afegir el títol de l'article.</p>
+        <p><strong>Autors:</strong> Afegir els autors.</p>
+        <p><strong>Any:</strong> Afegir l'any de publicació.</p>
+        <p><strong>Revista:</strong> Afegir el nom de la revista.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Conclusió</h2>
+
+      <p>
+        Amb aquesta recerca hem pogut conèixer millor la composició
+        del raïm i els diferents compostos que conté. També hem
+        après que no n'hi ha prou amb consultar una sola font:
+        és important comparar la informació i comprovar que
+        estigui basada en estudis científics.
+      </p>
+
+      <p>
+        Les dades i els gràfics de la comparació estadística
+        es poden consultar a l'apartat d'anàlisi.
+      </p>
+
+      <p>
+        <a href="../t/index.html">Anar a l'anàlisi estadística →</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Projecte elaborat per Victoria Mabel
+  </footer>
 
 </body>
 </html>
