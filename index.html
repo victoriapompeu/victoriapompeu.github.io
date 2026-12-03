@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
 
-  <title>Estudi del raïm | Victoria Mabel</title>
+  <title>El raïm | Victoria Mabel</title>
 
   <style>
     * {
@@ -15,61 +15,55 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #ffffff;
-      color: #333333;
+      font-family: Arial, sans-serif;
+      background: white;
+      color: #333;
       line-height: 1.6;
     }
 
     header {
-      padding: 22px 8%;
-      border-bottom: 1px solid #eeeeee;
+      padding: 20px 8%;
+      border-bottom: 1px solid #eee;
     }
 
     header h1 {
       margin: 0;
       color: #65458a;
       font-size: 23px;
-      font-weight: 600;
+      font-weight: normal;
     }
 
     main {
       max-width: 900px;
-      margin: 55px auto;
+      margin: 45px auto;
       padding: 0 25px;
     }
 
     .presentacio {
       text-align: center;
-      padding: 35px 10px;
+      margin-bottom: 35px;
     }
 
-    .presentacio .etiqueta {
-      color: #8062a3;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    h2 {
+    .presentacio h2 {
       color: #49345f;
-      font-size: 34px;
-      line-height: 1.25;
-      margin: 10px 0 18px;
+      font-size: 32px;
+      font-weight: normal;
+      line-height: 1.3;
     }
 
     .presentacio p {
       max-width: 650px;
-      margin: 0 auto;
-      color: #666666;
-      font-size: 17px;
+      margin: auto;
+      color: #666;
+      font-size: 16px;
     }
 
     .imatge {
-      margin: 35px auto;
       max-width: 680px;
       height: 230px;
-      border-radius: 8px;
+      margin: 30px auto 45px;
       overflow: hidden;
+      border-radius: 6px;
       background: #f5f1f8;
     }
 
@@ -79,76 +73,63 @@
       object-fit: cover;
     }
 
-    .contingut {
-      margin-top: 45px;
+    section {
+      margin: 40px 0;
     }
 
-    .contingut h3 {
+    section h3 {
       color: #65458a;
       font-size: 22px;
-      margin-bottom: 12px;
+      font-weight: normal;
     }
 
-    .contingut p {
-      color: #555555;
-      margin-top: 0;
+    section p {
+      color: #555;
     }
 
     .apartats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 28px;
+      gap: 18px;
+      margin-top: 20px;
     }
 
     .apartat {
       border: 1px solid #e8e1ef;
-      border-radius: 8px;
-      padding: 23px;
-      background: #ffffff;
+      border-radius: 6px;
+      padding: 20px;
     }
 
     .apartat h3 {
-      margin: 0 0 10px;
-      color: #65458a;
+      margin-top: 0;
       font-size: 20px;
     }
 
     .apartat p {
-      color: #666666;
       font-size: 15px;
-      margin-bottom: 18px;
     }
 
     .apartat a {
-      display: inline-block;
       color: #65458a;
       text-decoration: none;
-      font-weight: bold;
-      border-bottom: 1px solid #65458a;
-      padding-bottom: 2px;
     }
 
     .apartat a:hover {
-      color: #39234f;
+      text-decoration: underline;
     }
 
     footer {
       text-align: center;
-      border-top: 1px solid #eeeeee;
-      padding: 22px;
-      margin-top: 65px;
-      color: #888888;
+      border-top: 1px solid #eee;
+      padding: 20px;
+      margin-top: 55px;
+      color: #888;
       font-size: 13px;
     }
 
     @media (max-width: 600px) {
-      main {
-        margin-top: 25px;
-      }
-
-      h2 {
-        font-size: 28px;
+      .presentacio h2 {
+        font-size: 27px;
       }
 
       .apartats {
@@ -165,22 +146,20 @@
 <body>
 
   <header>
-    <h1>Estudi del raïm</h1>
+    <h1>El raïm</h1>
   </header>
 
   <main>
 
-    <section class="presentacio">
-      <div class="etiqueta">PROJECTE DE RECERCA</div>
-
+    <div class="presentacio">
       <h2>Comparació del raïm ecològic i convencional</h2>
 
       <p>
-        En aquest treball estudiem les diferències entre el raïm
-        ecològic i el convencional, centrant-nos en els nutrients
-        i els compostos que contenen.
+        Aquest treball tracta sobre el raïm i les diferències
+        que pot haver-hi entre el que es cultiva de manera
+        ecològica i el que es cultiva de manera convencional.
       </p>
-    </section>
+    </div>
 
     <div class="imatge">
       <img
@@ -188,44 +167,55 @@
         alt="Raïm en una vinya">
     </div>
 
-    <section class="contingut">
-      <h3>Sobre el treball</h3>
+    <section>
+      <h3>De què tracta el treball?</h3>
 
       <p>
-        El raïm és una fruita que conté diferents nutrients i
-        substàncies antioxidants. L'objectiu d'aquest projecte és
-        comparar el raïm cultivat de manera ecològica amb el que
-        es cultiva de manera convencional per veure si hi ha
-        diferències en la seva composició.
+        Hem escollit el raïm perquè és una fruita que conté
+        diferents nutrients i substàncies antioxidants.
+        Ens interessa saber si la manera de cultivar-lo
+        pot influir en la seva composició.
       </p>
 
       <p>
-        Per fer-ho, hem consultat informació científica i hem
-        organitzat les dades per poder comparar els resultats.
+        Per investigar-ho, hem buscat informació sobre les
+        vitamines, els minerals, els polifenols i altres
+        compostos que es troben en el raïm.
+      </p>
+
+      <p>
+        També hem comparat informació de la intel·ligència
+        artificial amb articles científics trobats a
+        Google Acadèmic.
       </p>
     </section>
 
-    <section class="contingut">
-      <h3>Parts del projecte</h3>
+    <section>
+      <h3>Les parts del treball</h3>
 
       <div class="apartats">
 
         <div class="apartat">
           <h3>Recerca</h3>
+
           <p>
-            Informació sobre el raïm, els seus nutrients i els
-            estudis científics consultats.
+            En aquest apartat hi ha la informació que hem
+            trobat sobre el raïm, els seus nutrients i els
+            articles científics que hem consultat.
           </p>
-          <a href="ia/">Veure la recerca →</a>
+
+          <a href="ia/">Entrar a la recerca →</a>
         </div>
 
         <div class="apartat">
           <h3>Anàlisi estadística</h3>
+
           <p>
-            Comparació de les dades del raïm ecològic i convencional
-            mitjançant taules i gràfics.
+            Aquí comparem les dades del raïm ecològic i
+            convencional amb taules, gràfics i alguns càlculs.
           </p>
-          <a href="t/">Veure l'anàlisi →</a>
+
+          <a href="t/">Veure les dades →</a>
         </div>
 
       </div>
@@ -234,7 +224,7 @@
   </main>
 
   <footer>
-    Projecte elaborat per Victoria Mabel
+    Treball de Victoria Mabel
   </footer>
 
 </body>
