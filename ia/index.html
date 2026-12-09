@@ -2,509 +2,660 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Recerca del raïm | Victoria Mabel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<title>Recerca de la banana | Victoria Mabel</title>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: white;
-      color: #333;
-      line-height: 1.6;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      padding: 20px 8%;
-      border-bottom: 1px solid #eee;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    header h1 {
-      margin: 0;
-      color: #65458a;
-      font-size: 23px;
-      font-weight: normal;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: #333;
+  line-height: 1.7;
+}
 
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+header {
+  padding: 18px 8%;
+  border-bottom: 1px solid #eee;
+  background: white;
+}
 
-    nav a {
-      color: #65458a;
-      text-decoration: none;
-      font-size: 14px;
-    }
+header h1 {
+  margin: 0;
+  color: #65458a;
+  font-size: 23px;
+  font-weight: normal;
+}
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
 
-    main {
-      max-width: 950px;
-      margin: 40px auto;
-      padding: 0 25px;
-    }
+nav a {
+  color: #65458a;
+  text-decoration: none;
+  font-size: 14px;
+}
 
-    .introduccio h2 {
-      color: #49345f;
-      font-size: 32px;
-      font-weight: normal;
-    }
+nav a:hover {
+  text-decoration: underline;
+}
 
-    .introduccio p {
-      color: #666;
-      max-width: 750px;
-    }
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
 
-    section {
-      margin: 42px 0;
-    }
+.introduccio {
+  text-align: center;
+}
 
-    section h2 {
-      color: #65458a;
-      font-size: 23px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
+.introduccio h2 {
+  color: #49345f;
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.3;
+}
 
-    section p {
-      color: #555;
-    }
+.introduccio p {
+  max-width: 760px;
+  margin: auto;
+  color: #666;
+}
 
-    .taula-contenidor {
-      overflow-x: auto;
-      margin-top: 18px;
-    }
+.imatge-principal {
+  max-width: 760px;
+  height: 300px;
+  margin: 30px auto 45px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5f1f8;
+}
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
+.imatge-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    th, td {
-      border: 1px solid #e8e1ef;
-      padding: 11px;
-      text-align: left;
-    }
+section {
+  margin: 48px 0;
+  scroll-margin-top: 20px;
+}
 
-    th {
-      background: #f3eef8;
-      color: #49345f;
-    }
+section h2 {
+  color: #65458a;
+  font-size: 23px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
 
-    .article {
-      border: 1px solid #e8e1ef;
-      border-radius: 6px;
-      padding: 18px;
-      margin: 18px 0;
-    }
+section h3 {
+  color: #49345f;
+  font-size: 19px;
+  font-weight: normal;
+}
 
-    .article h3 {
-      color: #65458a;
-      font-size: 19px;
-      font-weight: normal;
-      margin-top: 0;
-    }
+section p {
+  color: #555;
+}
 
-    .article p {
-      font-size: 14px;
-      margin: 7px 0;
-    }
+.taula-contenidor {
+  overflow-x: auto;
+  margin: 20px 0;
+}
 
-    .article a, section a {
-      color: #65458a;
-    }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
 
-    .nota {
-      background: #f7f4fa;
-      border-left: 3px solid #8062a3;
-      padding: 14px 18px;
-      margin: 20px 0;
-    }
+th, td {
+  border: 1px solid #e8e1ef;
+  padding: 12px;
+  text-align: left;
+}
 
-    .grafica {
-      border: 1px solid #eee;
-      border-radius: 6px;
-      padding: 15px;
-      margin: 20px 0;
-    }
+th {
+  background: #f3eef8;
+  color: #49345f;
+}
 
-    .grafica img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+.imatges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 22px 0;
+}
 
-    .grafica p {
-      font-size: 13px;
-      color: #888;
-    }
+.imatges img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 6px;
+}
 
-    footer {
-      text-align: center;
-      border-top: 1px solid #eee;
-      padding: 20px;
-      margin-top: 55px;
-      color: #888;
-      font-size: 13px;
-    }
+.peu-imatge {
+  font-size: 12px;
+  color: #888;
+  margin-top: 5px;
+}
 
-    @media (max-width: 600px) {
-      main {
-        margin-top: 25px;
-      }
+.article {
+  border: 1px solid #e8e1ef;
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px 0;
+}
 
-      .introduccio h2 {
-        font-size: 27px;
-      }
-    }
-  </style>
+.article h3 {
+  margin-top: 0;
+}
+
+.article a, section a {
+  color: #65458a;
+}
+
+.captura {
+  max-width: 760px;
+  margin: 22px auto;
+  padding: 15px;
+  border: 1px solid #b9a5d1;
+  border-radius: 5px;
+  background: #fff;
+  text-align: center;
+}
+
+.captura img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.captura p {
+  font-size: 13px;
+  color: #888;
+}
+
+.nota {
+  background: #f7f4fa;
+  border-left: 3px solid #8062a3;
+  padding: 16px 19px;
+  margin: 22px 0;
+  color: #555;
+}
+
+.destacat {
+  color: #65458a;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #eee;
+  padding: 22px;
+  margin-top: 55px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width: 600px) {
+  main {
+    margin-top: 25px;
+  }
+
+  .introduccio h2 {
+    font-size: 27px;
+  }
+
+  .imatge-principal {
+    height: 190px;
+  }
+
+  .imatges {
+    grid-template-columns: 1fr;
+  }
+
+  .imatges img {
+    height: 190px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>El raïm</h1>
+<header>
+  <h1>La banana</h1>
 
-    <nav>
-      <a href="../index.html">Inici</a>
-      <a href="./index.html">Recerca</a>
-      <a href="../t/index.html">Anàlisi estadística</a>
-    </nav>
-  </header>
+  <nav>
+    <a href="../index.html">Inici</a>
+    <a href="./index.html">Recerca</a>
+    <a href="../t/index.html">Anàlisi estadística</a>
+  </nav>
+</header>
 
-  <main>
+<main>
 
-    <div class="introduccio">
-      <h2>Recerca sobre el raïm</h2>
+<!-- INTRODUCCIÓ -->
 
-      <p>
-        En aquesta part expliquem la informació que hem
-        buscat sobre el raïm ecològic i convencional.
-        També comparem el que ens ha aportat la IA amb
-        la informació que podem trobar en articles científics.
-      </p>
+<div class="introduccio">
+  <h2>Comparació de la IA i Google Acadèmic</h2>
+
+  <p>
+    En aquesta investigació estudiem la banana ecològica
+    i convencional mitjançant la intel·ligència artificial
+    i la consulta d'articles científics.
+    L'objectiu és comprovar si les respostes de la IA
+    coincideixen amb les dades de les investigacions.
+  </p>
+</div>
+
+<div class="imatge-principal">
+  <img
+    src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1400&q=85"
+    alt="Bananas fresques">
+</div>
+
+<!-- 1 -->
+
+<section id="objectiu">
+  <h2>1. Objectiu de la investigació</h2>
+
+  <p>
+    Hem escollit la banana perquè és una fruita molt
+    consumida i conté diferents nutrients i compostos
+    que poden tenir interès nutricional.
+  </p>
+
+  <p>
+    El seu nom científic és <i>Musa</i> spp.
+    En aquest treball volem comparar les bananes
+    produïdes mitjançant agricultura ecològica i
+    agricultura convencional.
+  </p>
+
+  <p>
+    La nostra pregunta principal és si el sistema de
+    cultiu pot influir en la quantitat de nutrients
+    presents en la fruita.
+  </p>
+</section>
+
+<!-- 2 -->
+
+<section id="nutrients">
+  <h2>2. Quins nutrients investigarem?</h2>
+
+  <p>
+    Ens centrarem en diferents substàncies presents
+    en la banana i buscarem estudis que permetin
+    comparar-ne la composició.
+  </p>
+
+  <div class="imatges">
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=900&q=80"
+        alt="Plàtans grocs">
+      <p class="peu-imatge">Banana fresca.</p>
     </div>
 
-    <section>
-      <h2>1. Per què hem escollit el raïm?</h2>
+    <div>
+      <img
+        src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=900&q=80"
+        alt="Banana tallada">
+      <p class="peu-imatge">Interior de la banana.</p>
+    </div>
+  </div>
 
-      <p>
-        Hem escollit el raïm perquè és una fruita que
-        consumim habitualment i que conté diferents nutrients.
-        Ens ha semblat interessant investigar si el tipus
-        de cultiu pot influir en la quantitat d'aquestes
-        substàncies.
-      </p>
+  <div class="taula-contenidor">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Què investigarem?</th>
+        </tr>
+      </thead>
 
-      <p>
-        El seu nom científic és <i>Vitis vinifera</i>.
-        En el treball comparem el raïm ecològic amb
-        el convencional.
-      </p>
-    </section>
+      <tbody>
+        <tr>
+          <td>Proteïnes</td>
+          <td>La quantitat de proteïnes de la fruita.</td>
+        </tr>
 
-    <section>
-      <h2>2. Què hem buscat?</h2>
+        <tr>
+          <td>Potassi</td>
+          <td>El contingut d'aquest mineral.</td>
+        </tr>
 
-      <p>
-        Ens hem centrat en diferents vitamines, minerals
-        i compostos que es poden trobar en el raïm.
-      </p>
+        <tr>
+          <td>Magnesi</td>
+          <td>Les possibles diferències entre els cultius.</td>
+        </tr>
 
-      <div class="taula-contenidor">
-        <table>
-          <thead>
-            <tr>
-              <th>Substància</th>
-              <th>Què és?</th>
-            </tr>
-          </thead>
+        <tr>
+          <td>Polifenols</td>
+          <td>Els compostos fenòlics presents en la banana.</td>
+        </tr>
 
-          <tbody>
-            <tr>
-              <td>Vitamina C</td>
-              <td>Una vitamina que també actua com a antioxidant.</td>
-            </tr>
+        <tr>
+          <td>Carotenoides</td>
+          <td>Els pigments naturals de la fruita.</td>
+        </tr>
 
-            <tr>
-              <td>Vitamina E</td>
-              <td>Una vitamina amb funció antioxidant.</td>
-            </tr>
+        <tr>
+          <td>Vitamines</td>
+          <td>El contingut de vitamines i altres compostos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-            <tr>
-              <td>Vitamines del grup B</td>
-              <td>Participen en diferents funcions del cos.</td>
-            </tr>
+<!-- 3 -->
 
-            <tr>
-              <td>Polifenols</td>
-              <td>Compostos naturals presents en les plantes.</td>
-            </tr>
+<section id="eines">
+  <h2>3. Les eines de recerca</h2>
 
-            <tr>
-              <td>Carotenoides</td>
-              <td>Pigments naturals que es troben en alguns aliments.</td>
-            </tr>
+  <h3>Intel·ligència artificial</h3>
 
-            <tr>
-              <td>Minerals</td>
-              <td>Com el ferro, el coure i el magnesi.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+  <p>
+    Hem utilitzat ChatGPT, un model de llenguatge
+    gegant (LLM), per obtenir explicacions i dades
+    sobre la composició nutricional de la banana.
+  </p>
 
-    <section>
-      <h2>3. Informació de la IA</h2>
+  <p>
+    Aquest tipus de model pot generar respostes
+    útils, però també pot cometre errors, confondre
+    fonts o presentar informació que no ha verificat.
+  </p>
 
-      <p>
-        Primer hem utilitzat la intel·ligència artificial
-        per entendre millor el tema i saber quins nutrients
-        i compostos podíem investigar.
-      </p>
+  <h3>Google Acadèmic</h3>
 
-      <p>
-        Ens ha ajudat a ordenar les idees i a entendre
-        alguns conceptes que no coneixíem.
-      </p>
+  <p>
+    Després hem consultat Google Acadèmic per
+    localitzar publicacions científiques, tesis
+    i investigacions relacionades amb la banana.
+  </p>
 
-      <p>
-        Tot i això, no ens podem quedar només amb les
-        seves respostes, perquè de vegades pot donar
-        informació que no sigui del tot correcta.
-      </p>
-    </section>
+  <p>
+    Aquesta eina ens permet arribar a les fonts
+    originals i comprovar les dades que utilitzem.
+  </p>
 
-    <section>
-      <h2>4. Cerca a Google Acadèmic</h2>
+  <p>
+    <a href="https://scholar.google.com/?hl=ca"
+       target="_blank" rel="noopener">
+       Consultar Google Acadèmic →
+    </a>
+  </p>
 
-      <p>
-        Després hem buscat articles científics a Google
-        Acadèmic. Per trobar informació relacionada amb
-        el nostre tema hem utilitzat el nom
-        <i>Vitis vinifera</i> i paraules en anglès com
-        organic, conventional, nutrients i polyphenols.
-      </p>
+  <div class="nota">
+    La IA és una eina d'ajuda, però no substitueix
+    la lectura i la comprovació de les fonts originals.
+  </div>
+</section>
 
-      <p>
-        Hem fet servir aquesta eina per trobar investigacions
-        que parlin directament del raïm i de la seva composició.
-      </p>
+<!-- 4 -->
 
-      <p>
-        <a href="https://scholar.google.com/"
-           target="_blank" rel="noopener">
-          Entrar a Google Acadèmic →
-        </a>
-      </p>
-    </section>
+<section id="primera">
+  <h2>4. Primera referència APA 7: les proteïnes</h2>
 
-    <section>
-      <h2>5. Comparació de les dues eines</h2>
+  <p>
+    Per començar la comparació, investigarem si la
+    banana convencional presenta més proteïnes que
+    la banana ecològica.
+  </p>
 
-      <p>
-        Quan comparem les dues fonts, veiem que cadascuna
-        ens serveix per a una cosa diferent.
-      </p>
+  <p>
+    La pregunta que utilitzarem amb ChatGPT és:
+  </p>
 
-      <div class="taula-contenidor">
-        <table>
-          <thead>
-            <tr>
-              <th>IA</th>
-              <th>Google Acadèmic</th>
-            </tr>
-          </thead>
+  <div class="nota">
+    «La banana convencional té més proteïnes que
+    la banana ecològica? Justifica la resposta
+    amb dades d'una investigació científica i
+    proporciona la referència completa.»
+  </div>
 
-          <tbody>
-            <tr>
-              <td>Explica els temes de manera senzilla.</td>
-              <td>Permet trobar articles científics.</td>
-            </tr>
+  <h3>Captura de la conversa amb ChatGPT</h3>
 
-            <tr>
-              <td>Ajuda a entendre paraules i conceptes.</td>
-              <td>Ofereix informació d'investigacions publicades.</td>
-            </tr>
+  <div class="captura">
+    <img
+      src="imatges/chatgpt-proteines.png"
+      alt="Conversa real amb ChatGPT sobre les proteïnes"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
-            <tr>
-              <td>Les respostes poden contenir errors.</td>
-              <td>Cal comprovar que els articles siguin adequats.</td>
-            </tr>
+    <p style="display:none;">
+      Afegeix aquí la captura real de la conversa
+      amb ChatGPT, amb el nom
+      imatges/chatgpt-proteines.png.
+    </p>
+  </div>
 
-            <tr>
-              <td>És útil per començar a investigar.</td>
-              <td>És útil per comprovar les dades.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+  <h3>La font acadèmica localitzada</h3>
 
-      <div class="nota">
-        En el nostre cas, la IA ens ha ajudat a entendre
-        el tema, mentre que Google Acadèmic ens serveix
-        per buscar estudis i comprovar la informació.
-      </div>
-    </section>
+  <div class="article">
 
-    <section>
-      <h2>6. Gràfic de la recerca</h2>
+    <p>
+      Hem localitzat una investigació acadèmica
+      que estudia les característiques nutritives
+      i funcionals de fruites cultivades mitjançant
+      sistemes convencionals i ecològics.
+    </p>
 
-      <p>
-        Aquí es mostra el gràfic que hem preparat per
-        representar les dades de la comparació.
-      </p>
+    <p>
+      Una de les fruites analitzades és la banana
+      (<i>Musa</i> AAB).
+    </p>
 
-      <div class="grafica">
-        <img
-          src="grafic-raim.png"
-          alt="Gràfic de la comparació del raïm ecològic i convencional"
-          onerror="this.style.display='none'; document.getElementById('avis-grafic').style.display='block';">
+    <p>
+      En el resum de la investigació s'indica que
+      la banana convencional va presentar un
+      contingut de proteïnes de
+      <strong>1,46 ± 0,01 %</strong>.
+    </p>
 
-        <p id="avis-grafic" style="display:none;">
-          No s'ha trobat grafic-raim.png. Comprova que
-          la imatge estigui dins de la carpeta ia.
-        </p>
+    <p>
+      <strong>Autora:</strong> Ana Maria Barradas.
+    </p>
 
-        <p>Gràfic de les dades del raïm.</p>
-      </div>
-    </section>
+    <p>
+      <strong>Any:</strong> 2016.
+    </p>
 
-    <section>
-      <h2>7. Articles científics</h2>
+    <p>
+      <strong>Tipus de document:</strong>
+      Tesi de màster.
+    </p>
 
-      <p>
-        També hem de consultar tres articles científics
-        relacionats amb el nostre tema. En aquest apartat
-        posem les dades de cada article i l'enllaç per consultar-lo.
-      </p>
+    <p>
+      <strong>Universitat:</strong>
+      Universidade Federal do Piauí.
+    </p>
 
-      <div class="article">
-        <h3>Article 1</h3>
+    <p>
+      <a href="https://repositorio.ufpi.br/xmlui/handle/123456789/432"
+         target="_blank" rel="noopener">
+        Consultar la investigació original →
+      </a>
+    </p>
+  </div>
 
-        <p>
-          <strong>Títol:</strong> Carotenoids, total polyphenols
-          and antioxidant activity of grapes (Vitis vinifera)
-          cultivated in organic and conventional systems.
-        </p>
+  <h3>Comprovació de les dades</h3>
 
-        <p>
-          <strong>Autors:</strong> Bunea, C. I., Pop, N.,
-          Babeş, A. C., Matea, C., Dulf, F. V. i Bunea, A.
-        </p>
+  <p>
+    El resum de la tesi confirma el valor de
+    proteïnes de la banana convencional.
+    També indica que aquest valor és superior
+    al de la banana ecològica.
+  </p>
 
-        <p><strong>Any:</strong> 2012.</p>
+  <p>
+    Tot i això, abans de completar la comparació
+    numèrica hem de consultar la taula original
+    de la tesi per obtenir el valor exacte de
+    la banana ecològica i comprovar les unitats.
+  </p>
 
-        <p><strong>Revista:</strong> Chemistry Central Journal.</p>
+  <div class="taula-contenidor">
+    <table>
+      <thead>
+        <tr>
+          <th>Sistema de cultiu</th>
+          <th>Proteïnes</th>
+        </tr>
+      </thead>
 
-        <p>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/22762349/"
-             target="_blank" rel="noopener">
-            Consultar l'article →
-          </a>
-        </p>
-      </div>
+      <tbody>
+        <tr>
+          <td>Ecològic</td>
+          <td>Pendent de verificar a la tesi.</td>
+        </tr>
 
-      <div class="article">
-        <h3>Article 2</h3>
+        <tr>
+          <td>Convencional</td>
+          <td>1,46 ± 0,01 %</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-        <p><strong>Títol:</strong> Pendent de completar.</p>
-        <p><strong>Autors:</strong> Pendent de completar.</p>
-        <p><strong>Any:</strong> Pendent de completar.</p>
-        <p><strong>Revista:</strong> Pendent de completar.</p>
+  <h3>Captura de la font original</h3>
 
-        <p>
-          <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+organic+conventional+nutrients"
-             target="_blank" rel="noopener">
-            Buscar a Google Acadèmic →
-          </a>
-        </p>
-      </div>
+  <div class="captura">
+    <img
+      src="imatges/taula-proteines.png"
+      alt="Taula original de les proteïnes de la tesi"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
 
-      <div class="article">
-        <h3>Article 3</h3>
+    <p style="display:none;">
+      Afegeix aquí la captura de la taula original
+      de la tesi amb el nom
+      imatges/taula-proteines.png.
+    </p>
+  </div>
 
-        <p><strong>Títol:</strong> Pendent de completar.</p>
-        <p><strong>Autors:</strong> Pendent de completar.</p>
-        <p><strong>Any:</strong> Pendent de completar.</p>
-        <p><strong>Revista:</strong> Pendent de completar.</p>
+  <div class="nota">
+    És important diferenciar una tesi de màster
+    d'un article publicat en una revista científica.
+    Tots dos poden ser fonts acadèmiques, però
+    no són el mateix tipus de publicació.
+  </div>
+</section>
 
-        <p>
-          <a href="https://scholar.google.com/scholar?q=Vitis+vinifera+grape+polyphenols+carotenoids"
-             target="_blank" rel="noopener">
-            Buscar a Google Acadèmic →
-          </a>
-        </p>
-      </div>
+<!-- 5 -->
 
-      <div class="nota">
-        Encara hem de completar els dos últims articles
-        amb les dades de les publicacions que seleccionem.
-        També hem de comprovar que compleixin les condicions
-        que ha demanat el professor.
-      </div>
-    </section>
+<section id="reflexio">
+  <h2>5. Reflexió crítica sobre la IA</h2>
 
-    <section>
-      <h2>8. Què hem après?</h2>
+  <p>
+    Aquesta primera investigació ens permet veure
+    que no n'hi ha prou amb demanar una resposta
+    a ChatGPT i acceptar-la directament.
+  </p>
 
-      <p>
-        Amb aquesta recerca hem conegut millor els nutrients
-        i els compostos que hi ha en el raïm. També hem vist
-        que és important mirar d'on surt la informació abans
-        de donar-la per bona.
-      </p>
+  <p>
+    Hem de comprovar si la font existeix, si
+    estudia realment la banana i si les dades
+    coincideixen amb les que apareixen en el
+    document original.
+  </p>
 
-      <p>
-        La IA ens ha anat bé per entendre el tema, però
-        els articles científics ens permeten consultar
-        investigacions reals.
-      </p>
+  <p>
+    També hem de tenir en compte que les diferències
+    poden dependre de la varietat, el grau de
+    maduració, les condicions de cultiu i el
+    procediment utilitzat per analitzar les mostres.
+  </p>
+</section>
 
-      <p>
-        <a href="../t/index.html">
-          Veure la comparació de les dades →
-        </a>
-      </p>
-    </section>
+<!-- 6 -->
 
-    <section>
-      <h2>9. Bibliografia</h2>
+<section id="conclusions">
+  <h2>6. Conclusions provisionals</h2>
 
-      <p>
-        Bunea, C. I., Pop, N., Babeş, A. C., Matea, C.,
-        Dulf, F. V., & Bunea, A. (2012). Carotenoids, total
-        polyphenols and antioxidant activity of grapes
-        (<i>Vitis vinifera</i>) cultivated in organic and
-        conventional systems. <i>Chemistry Central Journal,
-        6</i>, 66.
-      </p>
+  <p>
+    La primera font acadèmica consultada indica
+    que la banana convencional va presentar
+    un contingut de proteïnes superior al de
+    la banana ecològica.
+  </p>
 
-      <p>
-        <a href="https://doi.org/10.1186/1752-153X-6-66"
-           target="_blank" rel="noopener">
-          Consultar la publicació →
-        </a>
-      </p>
-    </section>
+  <p>
+    Tanmateix, encara hem de consultar les dades
+    completes de la investigació per poder
+    presentar els dos valors i fer una comparació
+    numèrica correcta.
+  </p>
 
-  </main>
+  <p>
+    Aquesta primera recerca mostra la importància
+    de contrastar les respostes de la intel·ligència
+    artificial amb fonts acadèmiques.
+  </p>
+</section>
 
-  <footer>
-    Treball de Victoria Mabel
-  </footer>
+<!-- 7 -->
+
+<section id="bibliografia">
+  <h2>7. Bibliografia</h2>
+
+  <div class="article">
+    Barradas, A. M. (2016).
+    <i>Características nutritivas e funcionais de frutas
+    cultivadas no sistema convencional e orgânico</i>
+    [Tesi de màster, Universidade Federal do Piauí].
+
+    <p>
+      <a href="https://repositorio.ufpi.br/xmlui/handle/123456789/432"
+         target="_blank" rel="noopener">
+        Consultar el document original →
+      </a>
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>8. Continuació del treball</h2>
+
+  <p>
+    En els següents apartats investigarem altres
+    nutrients de la banana i compararem les
+    respostes de la IA amb més publicacions
+    científiques.
+  </p>
+
+  <p>
+    <a href="../t/index.html">
+      Consultar l'anàlisi estadística →
+    </a>
+  </p>
+</section>
+
+</main>
+
+<footer>
+  Treball de Digitalització | Victoria Mabel
+</footer>
 
 </body>
 </html>
