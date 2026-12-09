@@ -1,215 +1,226 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anàlisi de la banana | Victoria Mabel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anàlisi estadística de la patata | Victoria Mabel</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: white;
-      color: #333;
-      line-height: 1.6;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: #333;
+  line-height: 1.6;
+}
 
-    header {
-      padding: 20px 8%;
-      border-bottom: 1px solid #eee;
-    }
+header {
+  padding: 20px 8%;
+  border-bottom: 1px solid #eee;
+}
 
-    header h1 {
-      margin: 0;
-      color: #65458a;
-      font-size: 23px;
-      font-weight: normal;
-    }
+header h1 {
+  margin: 0;
+  color: #65458a;
+  font-size: 23px;
+  font-weight: normal;
+}
 
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
 
-    nav a {
-      color: #65458a;
-      text-decoration: none;
-      font-size: 14px;
-    }
+nav a {
+  color: #65458a;
+  text-decoration: none;
+  font-size: 14px;
+}
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+nav a:hover {
+  text-decoration: underline;
+}
 
-    main {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 25px;
-    }
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
 
-    .introduccio h2 {
-      color: #49345f;
-      font-size: 32px;
-      font-weight: normal;
-    }
+.introduccio h2 {
+  color: #49345f;
+  font-size: 32px;
+  font-weight: normal;
+}
 
-    .introduccio p {
-      color: #666;
-      max-width: 750px;
-    }
+.introduccio p {
+  color: #666;
+  max-width: 750px;
+}
 
-    .imatge {
-      max-width: 750px;
-      height: 260px;
-      margin: 25px auto 40px;
-      overflow: hidden;
-      border-radius: 6px;
-    }
+section {
+  margin: 42px 0;
+}
 
-    .imatge img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+section h2 {
+  color: #65458a;
+  font-size: 23px;
+  font-weight: normal;
+  margin-bottom: 12px;
+}
 
-    section {
-      margin: 42px 0;
-    }
+section p {
+  color: #555;
+}
 
-    section h2 {
-      color: #65458a;
-      font-size: 23px;
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
+.imatge {
+  max-width: 750px;
+  height: 260px;
+  margin: 25px auto 40px;
+  overflow: hidden;
+  border-radius: 6px;
+}
 
-    section p {
-      color: #555;
-    }
+.imatge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    .taula-contenidor {
-      overflow-x: auto;
-      margin-top: 20px;
-    }
+.taula-contenidor {
+  overflow-x: auto;
+  margin-top: 20px;
+}
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
 
-    th, td {
-      border: 1px solid #e8e1ef;
-      padding: 11px;
-      text-align: center;
-    }
+th, td {
+  border: 1px solid #e8e1ef;
+  padding: 11px;
+  text-align: center;
+}
 
-    th {
-      background: #f3eef8;
-      color: #49345f;
-    }
+th {
+  background: #f3eef8;
+  color: #49345f;
+}
 
-    td:first-child {
-      text-align: left;
-    }
+td:first-child {
+  text-align: left;
+}
 
-    .grafica {
-      border: 1px solid #eee;
-      border-radius: 6px;
-      padding: 18px;
-      margin: 22px 0;
-    }
+.grafica {
+  border: 1px solid #eee;
+  border-radius: 6px;
+  padding: 18px;
+  margin: 22px 0;
+}
 
-    .grafica h3 {
-      color: #49345f;
-      font-size: 17px;
-      font-weight: normal;
-      margin-top: 0;
-    }
+.grafica h3 {
+  color: #49345f;
+  font-size: 17px;
+  font-weight: normal;
+  margin-top: 0;
+}
 
-    .grafica canvas {
-      max-height: 390px;
-    }
+.grafica canvas {
+  max-height: 390px;
+}
 
-    .exemple {
-      background: #f7f4fa;
-      border-left: 3px solid #8062a3;
-      padding: 15px 18px;
-      margin: 18px 0;
-      overflow-x: auto;
-    }
+.exemple {
+  background: #f7f4fa;
+  border-left: 3px solid #8062a3;
+  padding: 15px 18px;
+  margin: 18px 0;
+  overflow-x: auto;
+}
 
-    .nota {
-      background: #f7f4fa;
-      padding: 14px 18px;
-      margin: 20px 0;
-      border-radius: 5px;
-      color: #555;
-    }
+.nota {
+  background: #f7f4fa;
+  padding: 14px 18px;
+  margin: 20px 0;
+  border-radius: 5px;
+  color: #555;
+}
 
-    .article {
-      border: 1px solid #e8e1ef;
-      padding: 18px;
-      border-radius: 6px;
-      margin: 20px 0;
-    }
+.article {
+  border: 1px solid #e8e1ef;
+  padding: 18px;
+  border-radius: 6px;
+  margin: 20px 0;
+}
 
-    .article h3 {
-      color: #65458a;
-      font-weight: normal;
-      margin-top: 0;
-    }
+.article h3 {
+  color: #65458a;
+  font-weight: normal;
+  margin-top: 0;
+}
 
-    a {
-      color: #65458a;
-    }
+a {
+  color: #65458a;
+}
 
-    footer {
-      text-align: center;
-      border-top: 1px solid #eee;
-      padding: 20px;
-      margin-top: 55px;
-      color: #888;
-      font-size: 13px;
-    }
+.imatge-taula {
+  width: 100%;
+  max-width: 800px;
+  display: block;
+  margin: 22px auto;
+  border: 1px solid #e8e1ef;
+  border-radius: 5px;
+}
 
-    @media (max-width: 600px) {
-      main {
-        margin-top: 25px;
-      }
+.peu-imatge {
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+}
 
-      .introduccio h2 {
-        font-size: 27px;
-      }
+footer {
+  text-align: center;
+  border-top: 1px solid #eee;
+  padding: 20px;
+  margin-top: 55px;
+  color: #888;
+  font-size: 13px;
+}
 
-      .imatge {
-        height: 180px;
-      }
+@media (max-width: 600px) {
+  main {
+    margin-top: 25px;
+  }
 
-      table {
-        font-size: 12px;
-      }
+  .introduccio h2 {
+    font-size: 27px;
+  }
 
-      th, td {
-        padding: 8px;
-      }
-    }
-  </style>
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 8px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>La banana</h1>
+  <h1>Estudi de la patata</h1>
 
   <nav>
     <a href="../index.html">Inici</a>
@@ -220,487 +231,40 @@
 
 <main>
 
-  <div class="introduccio">
-    <h2>Comparació de les dades</h2>
-
-    <p>
-      En aquesta part del treball comparem les dades
-      de la banana ecològica i convencional.
-      Hem utilitzat un article científic que estudia
-      diferents varietats de banana i la seva composició.
-    </p>
-  </div>
-
-  <div class="imatge">
-    <img
-      src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1200&q=85"
-      alt="Bananas madures">
-  </div>
-
-  <section>
-    <h2>1. Què volem comparar?</h2>
-
-    <p>
-      Ens hem centrat en els sucres totals de la banana.
-      Aquests sucres formen part dels nutrients energètics
-      que conté aquesta fruita.
-    </p>
-
-    <p>
-      L'objectiu és observar si hi ha diferències entre
-      les bananas cultivades de manera ecològica i les
-      cultivades de manera convencional.
-    </p>
-  </section>
-
-  <section>
-    <h2>2. D'on hem tret les dades?</h2>
-
-    <p>
-      Hem utilitzat un article científic publicat l'any
-      2012 per Ribeiro i altres investigadors a la
-      Revista Brasileira de Fruticultura.
-    </p>
-
-    <p>
-      L'estudi analitza sis varietats de banana:
-      Caipira, Maravilha, Pacovan Ken, Prata-Anã,
-      Thap Maeo i Tropical.
-    </p>
-
-    <p>
-      Els investigadors comparen diferents característiques
-      físiques i químiques dels dos sistemes de cultiu.
-    </p>
-
-    <p>
-      Per al nostre estudi hem seleccionat les dades
-      dels sucres totals de la Taula 4.
-    </p>
-
-    <div class="article">
-      <h3>Article científic original</h3>
-
-      <p>
-        <strong>Autors:</strong> Lindinéia Rios Ribeiro,
-        Lenaldo Muniz de Oliveira, Sebastião de Oliveira
-        e Silva i Ana Lúcia Borges.
-      </p>
-
-      <p><strong>Any:</strong> 2012.</p>
-
-      <p>
-        <strong>Títol:</strong> Physical and chemical
-        characterization of bananas produced in
-        conventional and organic cultivation systems.
-      </p>
-
-      <p>
-        <strong>Revista:</strong>
-        Revista Brasileira de Fruticultura, 34(3), 774–782.
-      </p>
-
-      <p>
-        <a href="https://doi.org/10.1590/S0100-29452012000300017"
-           target="_blank" rel="noopener">
-          Consultar l'article original →
-        </a>
-      </p>
-
-      <p>
-        <a href="https://www.scielo.br/pdf/rbf/v34n3/17.pdf"
-           target="_blank" rel="noopener">
-          Consultar el PDF de l'article →
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <h2>3. Taula de resultats</h2>
-
-    <p>
-      Aquesta taula mostra els resultats dels sucres totals
-      de les sis varietats estudiades.
-      Les dades estan expressades en grams de glucosa
-      per cada 100 grams de polpa.
-    </p>
-
-    <div class="taula-contenidor">
-      <table>
-        <thead>
-          <tr>
-            <th>Varietat</th>
-            <th>Convencional</th>
-            <th>Ecològic</th>
-            <th>Diferència</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>Caipira</td>
-            <td>12,34</td>
-            <td>13,90</td>
-            <td>+1,56</td>
-          </tr>
-
-          <tr>
-            <td>Maravilha</td>
-            <td>15,67</td>
-            <td>10,74</td>
-            <td>-4,93</td>
-          </tr>
-
-          <tr>
-            <td>Pacovan Ken</td>
-            <td>15,42</td>
-            <td>15,81</td>
-            <td>+0,39</td>
-          </tr>
-
-          <tr>
-            <td>Prata-Anã</td>
-            <td>16,67</td>
-            <td>18,15</td>
-            <td>+1,48</td>
-          </tr>
-
-          <tr>
-            <td>Thap Maeo</td>
-            <td>20,65</td>
-            <td>20,63</td>
-            <td>-0,02</td>
-          </tr>
-
-          <tr>
-            <td>Tropical</td>
-            <td>13,78</td>
-            <td>16,35</td>
-            <td>+2,57</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="nota">
-      Una diferència positiva indica que el valor ecològic
-      és més alt. Una diferència negativa indica que
-      el valor convencional és més alt.
-    </div>
-  </section>
-
-  <section>
-    <h2>4. Gràfic de comparació</h2>
-
-    <p>
-      En aquest gràfic podem comparar els sucres totals
-      de cada varietat segons el seu sistema de cultiu.
-    </p>
-
-    <div class="grafica">
-      <h3>Quantitat de sucres totals</h3>
-      <canvas id="graficaComparacio"></canvas>
-    </div>
-  </section>
-
-  <section>
-    <h2>5. Diferències entre els dos sistemes</h2>
-
-    <p>
-      Aquest gràfic representa la diferència entre
-      el cultiu ecològic i el convencional en cada varietat.
-    </p>
-
-    <div class="grafica">
-      <h3>Diferència de sucres totals</h3>
-      <canvas id="graficaDiferencies"></canvas>
-    </div>
-  </section>
-
-  <section>
-    <h2>6. Alguns càlculs</h2>
-
-    <p>
-      Per comparar els resultats hem restat el valor
-      convencional al valor ecològic.
-    </p>
-
-    <div class="exemple">
-      <p><strong>Fórmula de la diferència:</strong></p>
-      <p>Valor ecològic − valor convencional</p>
-    </div>
-
-    <p>
-      També podem calcular el percentatge de diferència
-      respecte al valor convencional.
-    </p>
-
-    <div class="exemple">
-      <p><strong>Fórmula del percentatge:</strong></p>
-      <p>(Diferència ÷ valor convencional) × 100</p>
-    </div>
-
-    <p>Per exemple, amb la varietat Tropical:</p>
-
-    <div class="exemple">
-      <p>16,35 − 13,78 = 2,57</p>
-      <p>(2,57 ÷ 13,78) × 100 = 18,65 %</p>
-    </div>
-
-    <p>
-      Això significa que, en aquesta varietat,
-      el valor ecològic és aproximadament un 18,65 %
-      més alt que el convencional.
-    </p>
-  </section>
-
-  <section>
-    <h2>7. Anàlisi estadística de l'article</h2>
-
-    <p>
-      Els investigadors també van realitzar una anàlisi
-      de variància (ANOVA) per estudiar si existien
-      diferències entre els sistemes de cultiu.
-    </p>
-
-    <p>
-      Per als sucres totals, el valor de significació
-      de l'efecte del sistema de cultiu va ser:
-    </p>
-
-    <div class="exemple">
-      <p><strong>Valor p = 0,6910</strong></p>
-      <p>Nivell de significació: α = 0,05</p>
-    </div>
-
-    <p>
-      Com que 0,6910 és superior a 0,05,
-      no hi ha diferències estadísticament significatives
-      entre els dos sistemes pel que fa als sucres totals.
-    </p>
-
-    <p>
-      Les mitjanes generals de l'article són:
-    </p>
-
-    <div class="taula-contenidor">
-      <table>
-        <thead>
-          <tr>
-            <th>Sistema</th>
-            <th>Mitjana (g/100 g)</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td>Convencional</td>
-            <td>15,93</td>
-          </tr>
-
-          <tr>
-            <td>Ecològic</td>
-            <td>15,65</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="nota">
-      L'article publica una anàlisi ANOVA i una comparació
-      de mitjanes amb el test de Tukey. No publica les
-      desviacions estàndard necessàries per reconstruir
-      un test t de Welch independent.
-    </div>
-  </section>
-
-  <section>
-    <h2>8. Què hem observat?</h2>
-
-    <p>
-      Observant les sis varietats, veiem que en quatre
-      d'elles el valor dels sucres totals és més alt
-      en el cultiu ecològic.
-    </p>
-
-    <p>
-      En canvi, en les varietats Maravilha i Thap Maeo,
-      el valor convencional és superior.
-    </p>
-
-    <p>
-      També destaca la varietat Thap Maeo, perquè
-      presenta els valors més alts dels dos sistemes
-      de cultiu.
-    </p>
-
-    <p>
-      Per tant, les diferències depenen també de la
-      varietat de banana estudiada.
-    </p>
-  </section>
-
-  <section>
-    <h2>9. Conclusió</h2>
-
-    <p>
-      Després de comparar les dades, hem observat
-      que no totes les varietats de banana tenen
-      la mateixa quantitat de sucres totals.
-    </p>
-
-    <p>
-      Encara que en quatre de les sis varietats
-      el valor ecològic és superior, l'anàlisi
-      estadística de l'article indica que no hi ha
-      una diferència significativa entre els dos
-      sistemes de cultiu per als sucres totals.
-    </p>
-
-    <p>
-      Això ens ensenya que no podem afirmar que
-      la banana ecològica sempre tingui més sucres
-      que la convencional.
-    </p>
-
-    <p>
-      També hem après que és important diferenciar
-      entre una diferència numèrica i una diferència
-      estadísticament significativa.
-    </p>
-  </section>
-
-  <section>
-    <h2>10. Bibliografia</h2>
-
-    <p>
-      Ribeiro, L. R., Oliveira, L. M. de, Silva,
-      S. de O. e, & Borges, A. L. (2012).
-      Physical and chemical characterization of
-      bananas produced in conventional and organic
-      cultivation systems.
-      <i>Revista Brasileira de Fruticultura, 34</i>(3),
-      774–782.
-    </p>
-
-    <p>
-      <a href="https://doi.org/10.1590/S0100-29452012000300017"
-         target="_blank" rel="noopener">
-        https://doi.org/10.1590/S0100-29452012000300017
-      </a>
-    </p>
-  </section>
-
-</main>
-
-<footer>
-  Treball de Victoria Mabel
-</footer>
-
-<script>
-  const varietats = [
-    "Caipira",
-    "Maravilha",
-    "Pacovan Ken",
-    "Prata-Anã",
-    "Thap Maeo",
-    "Tropical"
-  ];
-
-  const convencional = [
-    12.34, 15.67, 15.42, 16.67, 20.65, 13.78
-  ];
-
-  const ecologic = [
-    13.90, 10.74, 15.81, 18.15, 20.63, 16.35
-  ];
-
-  const diferencies = ecologic.map((valor, index) =>
-    Number((valor - convencional[index]).toFixed(2))
-  );
-
-  Chart.defaults.font.family = "Arial";
-  Chart.defaults.color = "#555";
-
-  new Chart(document.getElementById("graficaComparacio"), {
-    type: "bar",
-
-    data: {
-      labels: varietats,
-
-      datasets: [
-        {
-          label: "Convencional",
-          data: convencional,
-          backgroundColor: "#c5b7d5"
-        },
-        {
-          label: "Ecològic",
-          data: ecologic,
-          backgroundColor: "#9878b8"
-        }
-      ]
-    },
-
-    options: {
-      responsive: true,
-
-      plugins: {
-        legend: {
-          position: "bottom"
-        }
-      },
-
-      scales: {
-        y: {
-          beginAtZero: true,
-
-          title: {
-            display: true,
-            text: "g de glucosa / 100 g de polpa"
-          }
-        }
-      }
-    }
-  });
-
-  new Chart(document.getElementById("graficaDiferencies"), {
-    type: "bar",
-
-    data: {
-      labels: varietats,
-
-      datasets: [
-        {
-          label: "Ecològic - convencional",
-          data: diferencies,
-          backgroundColor: "#9878b8"
-        }
-      ]
-    },
-
-    options: {
-      responsive: true,
-      indexAxis: "y",
-
-      plugins: {
-        legend: {
-          display: false
-        }
-      },
-
-      scales: {
-        x: {
-          title: {
-            display: true,
-            text: "Diferència (g/100 g)"
-          }
-        }
-      }
-    }
-  });
-</script>
-
-</body>
-</html>
+<div class="introduccio">
+  <h2>Comparació de les dades</h2>
+
+  <p>
+    En aquesta part del treball comparem les patates
+    ecològiques i convencionals a partir de dades
+    d'un article científic. Ens centrarem en la
+    quantitat de vitamina C i en les diferències
+    entre els dos sistemes de cultiu.
+  </p>
+</div>
+
+<div class="imatge">
+  <img
+    src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1200&q=85"
+    alt="Patates">
+</div>
+
+<section>
+<h2>1. Què volem comparar?</h2>
+
+<p>
+  Volem estudiar si existeixen diferències en la
+  quantitat de vitamina C entre les patates
+  cultivades de manera ecològica i les cultivades
+  de manera convencional.
+</p>
+
+<p>
+  La vitamina C és un nutrient que participa en
+  diferents funcions de l'organisme i és present
+  en diversos aliments d'origen vegetal.
+</p>
+</section>
+
+<section>
+<h2>2. D
