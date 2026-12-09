@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>Recerca de la banana | Victoria Mabel</title>
+<title>Comparació de la IA i Google Acadèmic | El raïm</title>
 
 <style>
 * {
@@ -77,21 +77,6 @@ main {
   color: #666;
 }
 
-.imatge-principal {
-  max-width: 760px;
-  height: 300px;
-  margin: 30px auto 45px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: #f5f1f8;
-}
-
-.imatge-principal img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 section {
   margin: 48px 0;
   scroll-margin-top: 20px;
@@ -114,46 +99,12 @@ section p {
   color: #555;
 }
 
-.taula-contenidor {
-  overflow-x: auto;
-  margin: 20px 0;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-th, td {
-  border: 1px solid #e8e1ef;
-  padding: 12px;
-  text-align: left;
-}
-
-th {
-  background: #f3eef8;
-  color: #49345f;
-}
-
-.imatges {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+.nota {
+  background: #f7f4fa;
+  border-left: 3px solid #8062a3;
+  padding: 16px 19px;
   margin: 22px 0;
-}
-
-.imatges img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.peu-imatge {
-  font-size: 12px;
-  color: #888;
-  margin-top: 5px;
+  color: #555;
 }
 
 .article {
@@ -173,9 +124,9 @@ th {
 
 .captura {
   max-width: 850px;
-  margin: 22px auto;
-  padding: 15px;
-  border: 1px solid #b9a5d1;
+  margin: 25px auto;
+  padding: 14px;
+  border: 1px solid #e8e1ef;
   border-radius: 5px;
   background: white;
 }
@@ -191,14 +142,7 @@ th {
   font-size: 13px;
   color: #888;
   text-align: center;
-}
-
-.nota {
-  background: #f7f4fa;
-  border-left: 3px solid #8062a3;
-  padding: 16px 19px;
-  margin: 22px 0;
-  color: #555;
+  margin-bottom: 2px;
 }
 
 .destacat {
@@ -223,18 +167,6 @@ footer {
   .introduccio h2 {
     font-size: 27px;
   }
-
-  .imatge-principal {
-    height: 190px;
-  }
-
-  .imatges {
-    grid-template-columns: 1fr;
-  }
-
-  .imatges img {
-    height: 190px;
-  }
 }
 </style>
 </head>
@@ -242,7 +174,7 @@ footer {
 <body>
 
 <header>
-  <h1>La banana</h1>
+  <h1>El raïm</h1>
 
   <nav>
     <a href="../index.html">Inici</a>
@@ -253,203 +185,210 @@ footer {
 
 <main>
 
+<!-- INTRODUCCIÓ -->
+
 <div class="introduccio">
   <h2>Comparació de la IA i Google Acadèmic</h2>
 
   <p>
-    En aquesta investigació estudiem la banana ecològica
-    i convencional mitjançant la intel·ligència artificial
-    i la consulta d'articles científics.
-    L'objectiu és comprovar si les respostes de la IA
-    coincideixen amb les dades de les investigacions.
+    L'objectiu d'aquest treball és aprendre a buscar
+    informació científica i comprovar si les respostes
+    de la intel·ligència artificial són correctes.
+    Per fer-ho, compararem les dades que ens proporciona
+    ChatGPT amb les que apareixen en investigacions
+    científiques.
   </p>
 </div>
 
-<div class="imatge-principal">
-  <img
-    src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=1400&q=85"
-    alt="Bananas fresques">
-</div>
-
-<section id="objectiu">
-  <h2>1. Objectiu de la investigació</h2>
+<section>
 
   <p>
-    Hem escollit la banana perquè és una fruita molt
-    consumida i conté diferents nutrients i compostos
-    que poden tenir interès nutricional.
+    La recerca d'informació a Google general no sempre
+    és fiable, ja que qualsevol persona pot publicar
+    continguts en una pàgina web. En canvi, Google
+    Acadèmic permet localitzar articles científics,
+    tesis i altres publicacions acadèmiques.
   </p>
 
   <p>
-    El seu nom científic és <i>Musa</i> spp.
-    En aquest treball volem comparar les bananes
-    produïdes mitjançant agricultura ecològica i
-    agricultura convencional.
+    Els articles científics poden publicar-se en
+    revistes especialitzades i passar per un procés
+    de revisió per altres experts abans de ser acceptats.
+    Aquest procés ajuda a comprovar la qualitat de
+    la investigació.
   </p>
 
   <p>
-    La nostra pregunta principal és si el sistema de
-    cultiu pot influir en la quantitat de nutrients
-    presents en la fruita.
-  </p>
-</section>
-
-<section id="nutrients">
-  <h2>2. Quins nutrients investigarem?</h2>
-
-  <p>
-    Ens centrarem en diferents substàncies presents
-    en la banana i buscarem estudis que permetin
-    comparar-ne la composició.
-  </p>
-
-  <div class="imatges">
-    <div>
-      <img
-        src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&w=900&q=80"
-        alt="Bananas grogues">
-      <p class="peu-imatge">Banana fresca.</p>
-    </div>
-
-    <div>
-      <img
-        src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=900&q=80"
-        alt="Banana tallada">
-      <p class="peu-imatge">Interior de la banana.</p>
-    </div>
-  </div>
-
-  <div class="taula-contenidor">
-    <table>
-      <thead>
-        <tr>
-          <th>Component</th>
-          <th>Què investigarem?</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Proteïnes</td>
-          <td>La quantitat de proteïnes de la fruita.</td>
-        </tr>
-        <tr>
-          <td>Potassi</td>
-          <td>El contingut d'aquest mineral.</td>
-        </tr>
-        <tr>
-          <td>Magnesi</td>
-          <td>Les possibles diferències entre els cultius.</td>
-        </tr>
-        <tr>
-          <td>Polifenols</td>
-          <td>Els compostos fenòlics presents en la banana.</td>
-        </tr>
-        <tr>
-          <td>Carotenoides</td>
-          <td>Els pigments naturals de la fruita.</td>
-        </tr>
-        <tr>
-          <td>Vitamines</td>
-          <td>El contingut de vitamines i altres compostos.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section id="eines">
-  <h2>3. Les eines de recerca</h2>
-
-  <h3>Intel·ligència artificial</h3>
-
-  <p>
-    Hem utilitzat ChatGPT, un model de llenguatge
-    (LLM), per obtenir explicacions i informació
-    sobre la composició nutricional de la banana.
+    Per tant, he demanat a la intel·ligència artificial
+    (ChatGPT) informació sobre el meu aliment,
+    <strong>el raïm 🍇</strong>, i la compararé amb
+    les dades de diferents articles científics que
+    estudien la seva composició segons el sistema
+    de cultiu.
   </p>
 
   <p>
-    Aquest tipus de model pot generar respostes útils,
-    però també pot cometre errors o presentar dades
-    que no ha verificat.
-  </p>
-
-  <h3>Google Acadèmic</h3>
-
-  <p>
-    Després hem consultat Google Acadèmic per
-    localitzar publicacions científiques, tesis
-    i investigacions relacionades amb la banana.
+    La IA que utilitzarem és un LLM
+    (<i>Large Language Model</i>), és a dir,
+    un model de llenguatge de gran escala.
+    Alguns exemples són ChatGPT, Gemini, Claude
+    i Copilot.
   </p>
 
   <p>
-    Aquesta eina ens permet arribar a les fonts
-    originals i comprovar les dades que utilitzem.
-  </p>
-
-  <p>
+    La font acadèmica que farem servir per contrastar
+    la informació serà
     <a href="https://scholar.google.com/?hl=ca"
        target="_blank" rel="noopener">
-       Consultar Google Acadèmic →
-    </a>
+       Google Acadèmic
+    </a>.
+    Aquest treball estudiarà
+    <strong>el raïm (<i>Vitis vinifera</i>)</strong>.
   </p>
 
-  <div class="nota">
-    La IA és una eina d'ajuda, però no substitueix
-    la lectura i la comprovació de les fonts originals.
-  </div>
 </section>
 
-<section id="primera">
-  <h2>4. Primera referència APA 7: les proteïnes</h2>
+<!-- COMPARACIÓ IA -->
+
+<section>
+  <h2>Comparació IA</h2>
 
   <p>
-    Per començar la comparació, investigarem si la
-    banana convencional presenta més proteïnes que
-    la banana ecològica.
+    En aquesta investigació és important tenir
+    un esperit <strong>crític i científic</strong>.
+    No podem acceptar totes les respostes de la IA
+    sense comprovar-les amb fonts originals.
   </p>
 
-  <p>La pregunta que utilitzarem amb ChatGPT és:</p>
+  <p>
+    Cada estudiant analitzarà una fruita o verdura
+    diferent. En el meu cas, compararé el
+    <strong>raïm ecològic i convencional</strong>
+    per investigar si el sistema de cultiu pot
+    influir en la quantitat de nutrients i altres
+    compostos beneficiosos.
+  </p>
+
+  <p>
+    Investigarem possibles diferències en proteïnes,
+    vitamines, minerals, polifenols i carotenoides.
+  </p>
+
+  <p>
+    Per començar, he buscat a Google Acadèmic
+    informació sobre el raïm ecològic i convencional.
+    Les referències científiques que utilitzi
+    s'inclouran en format APA 7.
+  </p>
+</section>
+
+<!-- PRIMERA REFERÈNCIA -->
+
+<section id="primera">
+  <h2>1. Primera referència APA 7: les proteïnes</h2>
+
+  <p>
+    Per començar la investigació, he preguntat
+    a ChatGPT si el <strong>raïm convencional
+    té més proteïnes que el raïm ecològic</strong>.
+  </p>
+
+  <p>
+    La pregunta que he utilitzat és:
+  </p>
 
   <div class="nota">
-    «La banana convencional té més proteïnes que
-    la banana ecològica? Dona'm dades d'un article
-    científic.»
+    «El raïm convencional té més proteïnes que
+    el raïm ecològic? Dona'm dades d'un article
+    científic».
   </div>
 
-  <h3>Captura de la conversa aportada</h3>
+  <h3>Primera captura de la conversa</h3>
 
   <div class="captura">
-    <img
-      src="imatges/chatgpt-proteines.webp"
-      alt="Captura de la resposta de ChatGPT sobre les proteïnes">
-
-    <p>
-      Captura de la resposta de ChatGPT.
-      La pregunta i les dades que hi apareixen fan referència
-      a la patata, no a la banana.
-    </p>
+    <img src="el raïm .png"
+         alt="Primera pregunta sobre les proteïnes del raïm">
+    <p>Primera consulta sobre les proteïnes del raïm.</p>
   </div>
 
-  <div class="nota">
-    Aquesta captura serveix per documentar una consulta
-    anterior, però no és una prova científica sobre
-    les proteïnes de la banana. Cal fer una consulta
-    específica sobre aquesta fruita.
-  </div>
-
-  <h3>Comprovació de la font científica</h3>
+  <h3>Comprovació de l'article científic</h3>
 
   <p>
-    Per utilitzar una referència científica en aquesta
-    investigació, hem de comprovar que l'estudi analitza
-    realment la banana i que les dades corresponen
-    al sistema ecològic i convencional.
+    Després de rebre la resposta de ChatGPT,
+    el següent pas és comprovar l'article científic
+    que ens ha proporcionat.
   </p>
 
   <p>
-    No presentarem valors numèrics sense haver-los
-    comprovat en el document original.
+    És important accedir al document original
+    per verificar si realment conté les dades
+    que apareixen en la resposta.
+  </p>
+
+  <div class="captura">
+    <img src="a l'article .png"
+         alt="Captura relacionada amb l'accés a l'article">
+    <p>Comprovació de l'accés a l'article científic.</p>
+  </div>
+
+  <h3>Dubtes sobre les dades proporcionades</h3>
+
+  <p>
+    Quan no podem consultar directament un article,
+    no podem donar per fet que les dades que ens
+    proporciona la IA siguin correctes.
+  </p>
+
+  <p>
+    Per això, també és important preguntar d'on
+    ha obtingut la informació i si ha pogut consultar
+    realment la publicació.
+  </p>
+
+  <div class="captura">
+    <img src="ilegal.png"
+         alt="Captura sobre els dubtes de l'accés a l'article">
+    <p>Consulta sobre l'accés a la informació científica.</p>
+  </div>
+
+  <h3>Reconeixement dels possibles errors</h3>
+
+  <p>
+    Aquesta part de la conversa serveix per analitzar
+    si ChatGPT reconeix que pot haver proporcionat
+    xifres sense haver-les comprovat directament
+    en el document original.
+  </p>
+
+  <div class="captura">
+    <img src="Són xifres totalment.png"
+         alt="Captura de la conversa sobre les xifres">
+    <p>Revisió de les xifres proporcionades per la IA.</p>
+  </div>
+
+  <h3>Última resposta de ChatGPT</h3>
+
+  <p>
+    Finalment, he continuat preguntant sobre la
+    informació i les dades que havia proporcionat.
+    L'objectiu és distingir entre una resposta
+    que sembla correcta i una resposta que està
+    demostrada per una font científica.
+  </p>
+
+  <div class="captura">
+    <img src="ULTIMO.png"
+         alt="Última captura de la conversa amb ChatGPT">
+    <p>Última part de la conversa sobre les proteïnes.</p>
+  </div>
+
+  <h3>Comparació amb les dades científiques</h3>
+
+  <p>
+    Per poder afirmar si el raïm convencional té
+    més proteïnes que l'ecològic, necessitem
+    trobar en una investigació els dos valors
+    mesurats en condicions comparables.
   </p>
 
   <div class="taula-contenidor">
@@ -457,54 +396,53 @@ footer {
       <thead>
         <tr>
           <th>Sistema de cultiu</th>
-          <th>Proteïnes</th>
+          <th>Quantitat de proteïnes</th>
         </tr>
       </thead>
+
       <tbody>
         <tr>
           <td>Ecològic</td>
-          <td>Pendent de verificar.</td>
+          <td>Pendent de verificar en l'article original.</td>
         </tr>
+
         <tr>
           <td>Convencional</td>
-          <td>Pendent de verificar.</td>
+          <td>Pendent de verificar en l'article original.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h3>Segona captura aportada</h3>
-
-  <div class="captura">
-    <img
-      src="imatges/captura-carpeta.webp"
-      alt="Captura de la carpeta amb els arxius de la investigació">
-
-    <p>
-      Captura de l'organització dels arxius del projecte.
-    </p>
+  <div class="nota">
+    No presentarem valors numèrics com si fossin
+    dades científiques confirmades fins que
+    puguem comprovar-los en la publicació original.
   </div>
 
   <h3>Referència APA 7</h3>
 
   <div class="article">
     <p>
-      La referència bibliogràfica definitiva s'afegirà
-      quan tinguem identificat i comprovat l'estudi
-      científic sobre les proteïnes de la banana.
+      La referència bibliogràfica definitiva
+      s'afegirà quan haguem identificat i comprovat
+      l'article científic que conté les dades
+      de proteïnes del raïm ecològic i convencional.
     </p>
 
     <p>
-      <a href="https://scholar.google.com/scholar?q=organic+conventional+banana+protein+Musa"
+      <a href="https://scholar.google.com/scholar?q=organic+conventional+grapes+protein"
          target="_blank" rel="noopener">
-        Buscar estudis sobre proteïnes de banana a Google Acadèmic →
+        Buscar articles científics sobre proteïnes del raïm →
       </a>
     </p>
   </div>
 </section>
 
+<!-- REFLEXIÓ -->
+
 <section id="reflexio">
-  <h2>5. Reflexió crítica sobre la IA</h2>
+  <h2>2. Reflexió crítica sobre la IA</h2>
 
   <p>
     Aquesta primera investigació ens permet veure
@@ -513,77 +451,20 @@ footer {
   </p>
 
   <p>
-    Hem de comprovar si la font existeix, si estudia
-    realment la banana i si les dades coincideixen
-    amb les que apareixen en el document original.
+    Hem de comprovar si l'article existeix,
+    si estudia realment el raïm i si les dades
+    coincideixen amb les que apareixen en el
+    document original.
   </p>
 
   <p>
-    També hem de tenir en compte que les diferències
-    poden dependre de la varietat, el grau de maduració,
-    les condicions de cultiu i el procediment utilitzat
-    per analitzar les mostres.
+    També hem de tenir en compte que els resultats
+    poden variar segons la varietat del raïm,
+    les condicions de cultiu, la maduració
+    i el mètode utilitzat per analitzar les mostres.
   </p>
 </section>
 
-<section id="conclusions">
-  <h2>6. Conclusions provisionals</h2>
+<!-- CONCLUSIONS -->
 
-  <p>
-    Encara no podem afirmar que la banana convencional
-    tingui més proteïnes que l'ecològica, perquè
-    necessitem dades verificades dels dos sistemes
-    de cultiu.
-  </p>
-
-  <p>
-    Aquesta primera recerca mostra la importància
-    de contrastar les respostes de la intel·ligència
-    artificial amb fonts acadèmiques.
-  </p>
-</section>
-
-<section id="bibliografia">
-  <h2>7. Bibliografia</h2>
-
-  <div class="article">
-    <p>
-      La referència científica sobre les proteïnes
-      de la banana quedarà incorporada aquí quan
-      s'hagi comprovat l'article original.
-    </p>
-
-    <p>
-      <a href="https://scholar.google.com/?hl=ca"
-         target="_blank" rel="noopener">
-        Google Acadèmic →
-      </a>
-    </p>
-  </div>
-</section>
-
-<section>
-  <h2>8. Continuació del treball</h2>
-
-  <p>
-    En els següents apartats investigarem altres
-    nutrients de la banana i compararem les
-    respostes de la IA amb més publicacions
-    científiques.
-  </p>
-
-  <p>
-    <a href="../t/index.html">
-      Consultar l'anàlisi estadística →
-    </a>
-  </p>
-</section>
-
-</main>
-
-<footer>
-  Treball de Digitalització | Victoria Mabel
-</footer>
-
-</body>
-</html>
+<section
