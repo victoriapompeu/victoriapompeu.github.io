@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -117,7 +118,8 @@ section p {
   margin-top: 0;
 }
 
-.article a, section a {
+.article a,
+section a {
   color: #65458a;
 }
 
@@ -149,6 +151,33 @@ section p {
   font-weight: bold;
 }
 
+.taula-contenidor {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #e8e1ef;
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background: #65458a;
+  color: white;
+  font-weight: normal;
+}
+
+tr:nth-child(even) td {
+  background: #faf8fc;
+}
+
 footer {
   text-align: center;
   border-top: 1px solid #eee;
@@ -165,6 +194,14 @@ footer {
 
   .introduccio h2 {
     font-size: 27px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 8px;
   }
 }
 </style>
@@ -239,7 +276,7 @@ footer {
     la informació serà
     <a href="https://scholar.google.com/?hl=ca"
        target="_blank" rel="noopener">
-       Google Acadèmic
+      Google Acadèmic
     </a>.
     Aquest treball estudiarà
     <strong>el raïm (<i>Vitis vinifera</i>)</strong>.
@@ -288,182 +325,4 @@ footer {
 
   <p>
     Per començar la investigació, he preguntat
-    a ChatGPT si el <strong>raïm convencional
-    té més proteïnes que el raïm ecològic</strong>.
-  </p>
-
-  <p>
-    La pregunta que he utilitzat és:
-  </p>
-
-  <div class="nota">
-    «El raïm convencional té més proteïnes que
-    el raïm ecològic? Dona'm dades d'un article
-    científic».
-  </div>
-
-  <h3>Primera captura de la conversa</h3>
-
-  <div class="captura">
-    <img src="el raïm .png"
-         alt="Primera pregunta sobre les proteïnes del raïm">
-    <p>Primera consulta sobre les proteïnes del raïm.</p>
-  </div>
-
-  <h3>Comprovació de l'article científic</h3>
-
-  <p>
-    Després de rebre la resposta de ChatGPT,
-    el següent pas és comprovar l'article científic
-    que ens ha proporcionat.
-  </p>
-
-  <p>
-    És important accedir al document original
-    per verificar si realment conté les dades
-    que apareixen en la resposta.
-  </p>
-
-  <div class="captura">
-    <img src="a l'article .png"
-         alt="Captura relacionada amb l'accés a l'article">
-    <p>Comprovació de l'accés a l'article científic.</p>
-  </div>
-
-  <h3>Dubtes sobre les dades proporcionades</h3>
-
-  <p>
-    Quan no podem consultar directament un article,
-    no podem donar per fet que les dades que ens
-    proporciona la IA siguin correctes.
-  </p>
-
-  <p>
-    Per això, també és important preguntar d'on
-    ha obtingut la informació i si ha pogut consultar
-    realment la publicació.
-  </p>
-
-  <div class="captura">
-    <img src="ilegal.png"
-         alt="Captura sobre els dubtes de l'accés a l'article">
-    <p>Consulta sobre l'accés a la informació científica.</p>
-  </div>
-
-  <h3>Reconeixement dels possibles errors</h3>
-
-  <p>
-    Aquesta part de la conversa serveix per analitzar
-    si ChatGPT reconeix que pot haver proporcionat
-    xifres sense haver-les comprovat directament
-    en el document original.
-  </p>
-
-  <div class="captura">
-    <img src="Són xifres totalment.png"
-         alt="Captura de la conversa sobre les xifres">
-    <p>Revisió de les xifres proporcionades per la IA.</p>
-  </div>
-
-  <h3>Última resposta de ChatGPT</h3>
-
-  <p>
-    Finalment, he continuat preguntant sobre la
-    informació i les dades que havia proporcionat.
-    L'objectiu és distingir entre una resposta
-    que sembla correcta i una resposta que està
-    demostrada per una font científica.
-  </p>
-
-  <div class="captura">
-    <img src="ULTIMO.png"
-         alt="Última captura de la conversa amb ChatGPT">
-    <p>Última part de la conversa sobre les proteïnes.</p>
-  </div>
-
-  <h3>Comparació amb les dades científiques</h3>
-
-  <p>
-    Per poder afirmar si el raïm convencional té
-    més proteïnes que l'ecològic, necessitem
-    trobar en una investigació els dos valors
-    mesurats en condicions comparables.
-  </p>
-
-  <div class="taula-contenidor">
-    <table>
-      <thead>
-        <tr>
-          <th>Sistema de cultiu</th>
-          <th>Quantitat de proteïnes</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <td>Ecològic</td>
-          <td>Pendent de verificar en l'article original.</td>
-        </tr>
-
-        <tr>
-          <td>Convencional</td>
-          <td>Pendent de verificar en l'article original.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="nota">
-    No presentarem valors numèrics com si fossin
-    dades científiques confirmades fins que
-    puguem comprovar-los en la publicació original.
-  </div>
-
-  <h3>Referència APA 7</h3>
-
-  <div class="article">
-    <p>
-      La referència bibliogràfica definitiva
-      s'afegirà quan haguem identificat i comprovat
-      l'article científic que conté les dades
-      de proteïnes del raïm ecològic i convencional.
-    </p>
-
-    <p>
-      <a href="https://scholar.google.com/scholar?q=organic+conventional+grapes+protein"
-         target="_blank" rel="noopener">
-        Buscar articles científics sobre proteïnes del raïm →
-      </a>
-    </p>
-  </div>
-</section>
-
-<!-- REFLEXIÓ -->
-
-<section id="reflexio">
-  <h2>2. Reflexió crítica sobre la IA</h2>
-
-  <p>
-    Aquesta primera investigació ens permet veure
-    que no n'hi ha prou amb demanar una resposta
-    a ChatGPT i acceptar-la directament.
-  </p>
-
-  <p>
-    Hem de comprovar si l'article existeix,
-    si estudia realment el raïm i si les dades
-    coincideixen amb les que apareixen en el
-    document original.
-  </p>
-
-  <p>
-    També hem de tenir en compte que els resultats
-    poden variar segons la varietat del raïm,
-    les condicions de cultiu, la maduració
-    i el mètode utilitzat per analitzar les mostres.
-  </p>
-</section>
-
-<!-- CONCLUSIONS -->
-
-<section
+    a ChatGPT si el <
