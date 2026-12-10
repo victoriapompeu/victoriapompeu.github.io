@@ -4,9 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Estudi de la patata | Victoria Mabel</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>Anàlisi estadística del raïm | Victoria Mabel</title>
 
 <script>
 window.MathJax = {
@@ -16,20 +14,18 @@ window.MathJax = {
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: white;
+  background: #fff;
   color: #333;
   line-height: 1.6;
 }
 
 header {
-  padding: 20px 8%;
+  padding: 18px 8%;
   border-bottom: 1px solid #eee;
 }
 
@@ -53,61 +49,67 @@ nav a {
   font-size: 14px;
 }
 
-nav a:hover {
-  text-decoration: underline;
-}
+nav a:hover { text-decoration: underline; }
 
 main {
   max-width: 1000px;
-  margin: 40px auto;
+  margin: 35px auto;
   padding: 0 25px;
 }
 
 .introduccio h2 {
   color: #49345f;
-  font-size: 32px;
+  font-size: 30px;
   font-weight: normal;
 }
 
 .introduccio p {
   color: #666;
-  max-width: 750px;
+  max-width: 800px;
 }
 
-section {
-  margin: 42px 0;
+.imatge-principal {
+  width: 100%;
+  max-width: 760px;
+  height: 260px;
+  margin: 25px auto 35px;
+  overflow: hidden;
+  border-radius: 5px;
 }
+
+.imatge-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+section { margin: 38px 0; }
 
 section h2 {
   color: #65458a;
-  font-size: 23px;
+  font-size: 21px;
   font-weight: normal;
   margin-bottom: 14px;
   border-left: 4px solid #65458a;
   padding-left: 12px;
 }
 
-section p {
-  color: #555;
+section p { color: #555; }
+
+.context {
+  background: #f0f6fc;
+  border-left: 4px solid #2471b8;
+  padding: 16px 19px;
+  margin: 18px 0;
+  border-radius: 0 5px 5px 0;
 }
 
-.imatge {
-  max-width: 750px;
-  height: 280px;
-  margin: 25px auto 40px;
-  overflow: hidden;
-  border-radius: 6px;
-}
-
-.imatge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.context p { margin: 0 0 12px; }
+.context p:last-child { margin-bottom: 0; }
 
 .taula-contenidor {
   overflow-x: auto;
-  margin-top: 20px;
+  margin: 18px 0;
 }
 
 table {
@@ -118,153 +120,121 @@ table {
 }
 
 th, td {
-  border: 1px solid #e8e1ef;
-  padding: 12px;
+  border: 1px solid #d8e2ed;
+  padding: 11px;
   text-align: center;
 }
 
 th {
-  background: #65458a;
+  background: #2471b8;
   color: white;
   font-weight: normal;
 }
 
-tr:nth-child(even) td {
-  background: #faf8fc;
-}
-
-.grafica {
-  border: 1px solid #e8e1ef;
-  border-radius: 6px;
-  padding: 20px;
-  margin: 25px 0;
-  background: #fff;
-}
-
-.grafica h3 {
-  color: #49345f;
-  font-size: 17px;
-  font-weight: normal;
-  margin-top: 0;
-}
-
-.grafica canvas {
-  max-height: 360px;
-}
-
-.exemple {
-  background: #f7f4fa;
-  border-left: 4px solid #8062a3;
-  padding: 16px 20px;
-  margin: 18px 0;
-  border-radius: 0 6px 6px 0;
-}
-
-.caixa-formula {
-  background: #fcfbfe;
-  border: 1px solid #e8e1ef;
-  border-radius: 6px;
-  padding: 18px 22px;
-  margin: 18px 0;
-  overflow-x: auto;
-}
-
-.caixa-formula .etiqueta {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #65458a;
-  font-weight: bold;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.formula-centre {
-  text-align: center;
-  font-size: 16px;
-  margin: 14px 0;
-}
-
-.resum-linia {
-  background: #f3eef8;
-  border-left: 4px solid #65458a;
-  padding: 14px 18px;
-  border-radius: 0 6px 6px 0;
-  color: #333;
-  margin-top: 15px;
-}
+tr:nth-child(even) td { background: #f5f8fb; }
 
 .imatge-taula {
+  display: block;
   width: 100%;
   max-width: 820px;
-  display: block;
-  margin: 22px auto;
-  border: 1px solid #e8e1ef;
-  border-radius: 5px;
+  height: auto;
+  margin: 20px auto;
+  border: 1px solid #2471b8;
 }
 
 .peu-imatge {
   text-align: center;
-  font-size: 13px;
-  color: #888;
+  font-size: 12px;
+  color: #777;
   margin-top: -12px;
-  margin-bottom: 20px;
+}
+
+.formula {
+  background: #f5f8fc;
+  border: 1px solid #d8e2ed;
+  padding: 17px;
+  margin: 15px 0;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+.formula .etiqueta {
+  display: block;
+  color: #2471b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.formula-centre {
+  text-align: center;
+  font-size: 17px;
+  margin: 12px 0;
 }
 
 .grid-conclusions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
   margin-top: 18px;
 }
 
-.targeta-conclusio {
-  border: 1px solid #e8e1ef;
-  border-top: 4px solid #65458a;
-  border-radius: 6px;
-  padding: 18px;
-  background: #fff;
+.targeta {
+  border: 1px solid #e1e6ec;
+  border-top: 4px solid #2471b8;
+  border-radius: 5px;
+  padding: 16px;
+  background: white;
 }
 
-.targeta-conclusio h3 {
+.targeta.unilateral { border-top-color: #b02a5b; }
+
+.targeta h3 {
   margin-top: 0;
   font-size: 16px;
-  color: #49345f;
+  font-weight: normal;
+  color: #2471b8;
 }
 
-a {
-  color: #65458a;
+.targeta.unilateral h3 { color: #b02a5b; }
+
+.avís {
+  background: #fceeee;
+  border-left: 4px solid #b02a5b;
+  padding: 15px 18px;
+  margin: 18px 0;
+  border-radius: 0 5px 5px 0;
 }
+
+.avís p { margin: 0 0 8px; }
+.avís p:last-child { margin-bottom: 0; }
+
+.resum {
+  background: #eaf3fb;
+  border-left: 4px solid #2471b8;
+  padding: 15px 18px;
+  margin-top: 18px;
+  border-radius: 0 5px 5px 0;
+}
+
+a { color: #2471b8; }
 
 footer {
   text-align: center;
   border-top: 1px solid #eee;
   padding: 20px;
-  margin-top: 55px;
+  margin-top: 50px;
   color: #888;
   font-size: 13px;
 }
 
 @media (max-width: 700px) {
-  .grid-conclusions {
-    grid-template-columns: 1fr;
-  }
-
-  main {
-    margin-top: 25px;
-  }
-
-  .introduccio h2 {
-    font-size: 27px;
-  }
-
-  table {
-    font-size: 12px;
-  }
-
-  th, td {
-    padding: 8px;
-  }
+  main { margin-top: 22px; }
+  .grid-conclusions { grid-template-columns: 1fr; }
+  .introduccio h2 { font-size: 26px; }
+  table { font-size: 12px; }
+  th, td { padding: 8px; }
 }
 </style>
 </head>
@@ -272,8 +242,7 @@ footer {
 <body>
 
 <header>
-  <h1>Estudi de la patata ecològica i convencional</h1>
-
+  <h1>Estudi del raïm ecològic i convencional</h1>
   <nav>
     <a href="../index.html">Inici</a>
     <a href="../ia/index.html">Recerca</a>
@@ -283,339 +252,265 @@ footer {
 
 <main>
 
-<!-- 1. INTRODUCCIÓ -->
 <div class="introduccio">
-  <h2>Comparació de les dades científiques</h2>
-
+  <h2>Anàlisi estadística de les dades del raïm</h2>
   <p>
-    En aquesta part del treball comparem la patata ecològica i la convencional
-    a partir de les dades d'un article científic. L'objectiu és estudiar si
-    existeixen diferències en el contingut de vitamina C entre els dos sistemes
-    de cultiu.
+    En aquesta pàgina comparem el contingut de polifenols totals del raïm
+    ecològic i convencional a partir d'un article científic. Per fer
+    l'anàlisi estadística utilitzem les dades de la varietat Napoca.
   </p>
 </div>
 
-<div class="imatge">
+<div class="imatge-principal">
   <img
-    src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1400&q=85"
-    alt="Patates fresques">
+    src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=1400&q=85"
+    alt="Raïm fresc"
+    onerror="this.parentElement.style.display='none';">
 </div>
 
-<!-- 2. FONT CIENTÍFICA -->
+<!-- CONTEXT -->
+<div class="context">
+  <p>
+    <strong>Context.</strong> Hem trobat un article científic que compara
+    el contingut de polifenols totals (TPC) en diferents varietats de raïm
+    cultivades de manera ecològica i convencional.
+  </p>
+
+  <p>
+    Les dades s'expressen en <strong>mg GAE/kg</strong>, és a dir,
+    mil·ligrams equivalents d'àcid gàl·lic per quilogram de mostra.
+    L'estudi analitza els extractes de la pell del raïm.
+  </p>
+
+  <p>
+    <strong>Article:</strong> Bunea, C.-I. et al. (2012).
+    <em>Carotenoids, total polyphenols and antioxidant activity of grapes
+    (Vitis vinifera) cultivated in organic and conventional systems.</em>
+    Chemistry Central Journal, 6, 66.
+    <a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank">
+      Consultar article científic
+    </a>.
+  </p>
+</div>
+
+<!-- 1 -->
 <section>
-  <h2>2. Font científica i context de l'article</h2>
-
-  <div class="exemple">
-    <p style="margin:0;">
-      <strong>Article científic:</strong>
-      Kazimierczak, R., Srednicka-Tober, D., Hallmann, E.,
-      Kopczynska, K. i Zarzynska, K. (2019).
-      <em>The Impact of Organic vs. Conventional Agricultural Practices
-      on Selected Quality Features of Eight Potato Cultivars.</em>
-      Agronomy, 9, 799.
-    </p>
-  </div>
+  <h2>1. Dades extretes de l'article</h2>
 
   <p>
-    Aquest estudi compara diferents característiques de qualitat de diverses
-    varietats de patata cultivades de manera ecològica i convencional.
-    En el nostre treball ens centrem en les dades de vitamina C,
-    expressades en mg/kg.
-  </p>
-
-  <p>
-    <strong>DOI:</strong>
-    <a href="https://doi.org/10.3390/agronomy9120799" target="_blank">
-      https://doi.org/10.3390/agronomy9120799
-    </a>
-  </p>
-</section>
-
-<!-- 3. PRIMERA TAULA -->
-<section>
-  <h2>3. Primera taula de l'article científic</h2>
-
-  <p>
-    A continuació es mostra la primera captura de la informació
-    científica utilitzada en el treball.
-  </p>
-
-  <img class="imatge-taula" src="./tabla%201.png" alt="Primera taula de l'article científic">
-
-  <p class="peu-imatge">
-    Figura 1. Primera taula de dades de l'article científic.
-  </p>
-</section>
-
-<!-- 4. SEGONA TAULA -->
-<section>
-  <h2>4. Segona taula de l'article científic</h2>
-
-  <p>
-    Aquesta és la segona captura de les dades de l'article.
-    Serveix com a suport per a la comparació dels resultats.
-  </p>
-
-  <img class="imatge-taula" src="./tabla%202.png" alt="Segona taula de l'article científic">
-
-  <p class="peu-imatge">
-    Figura 2. Segona taula de dades de l'article científic.
-  </p>
-</section>
-
-<!-- 5. DADES UTILITZADES -->
-<section>
-  <h2>5. Dades utilitzades en l'anàlisi</h2>
-
-  <p>
-    Per fer la comparació estadística utilitzem la mitjana, la desviació
-    estàndard i el nombre de mostres de cada grup.
+    Hem seleccionat la varietat Napoca perquè presenta els valors més
+    elevats de polifenols totals dels dos sistemes de cultiu.
   </p>
 
   <div class="taula-contenidor">
     <table>
       <tr>
-        <th>Variable</th>
-        <th>Patata ecològica</th>
-        <th>Patata convencional</th>
+        <th>Grup</th>
+        <th>n</th>
+        <th>Mitjana x̄</th>
+        <th>SD s</th>
+        <th>Variància s²</th>
       </tr>
       <tr>
-        <td>Nombre de mostres (n)</td>
-        <td>8</td>
-        <td>8</td>
+        <td>Ecològic (A)</td>
+        <td>3</td>
+        <td>1341,37</td>
+        <td>21,1</td>
+        <td>445,21</td>
       </tr>
       <tr>
-        <td>Mitjana (mg/kg)</td>
-        <td>229,6</td>
-        <td>242,3</td>
-      </tr>
-      <tr>
-        <td>Desviació estàndard</td>
-        <td>45,8</td>
-        <td>66,1</td>
-      </tr>
-      <tr>
-        <td>Variància</td>
-        <td>2097,64</td>
-        <td>4369,21</td>
+        <td>Convencional (B)</td>
+        <td>3</td>
+        <td>1231,38</td>
+        <td>21,0</td>
+        <td>441,00</td>
       </tr>
     </table>
   </div>
 
   <p>
-    Les dades indiquen que la mitjana de vitamina C és de 229,6 mg/kg
-    en les patates ecològiques i de 242,3 mg/kg en les convencionals.
-  </p>
-</section>
-
-<!-- 6. GRÀFICA -->
-<section>
-  <h2>6. Representació gràfica dels resultats</h2>
-
-  <p>
-    El gràfic permet comparar visualment les mitjanes de vitamina C
-    dels dos sistemes de cultiu.
+    Les dades originals són mitjanes ± desviació estàndard de tres anàlisis.
+    Les variàncies s'han calculat elevant la desviació estàndard al quadrat.
   </p>
 
-  <div class="grafica">
-    <h3>Mitjana de vitamina C (mg/kg)</h3>
-    <canvas id="graficaVitamina"></canvas>
+  <p><strong>Diferència entre les mitjanes:</strong></p>
+  <div class="formula">
+    <div class="formula-centre">
+      1341,37 − 1231,38 = <strong>109,99 mg GAE/kg</strong>
+    </div>
   </div>
 </section>
 
-<!-- 7. HIPÒTESIS -->
+<!-- 2 -->
 <section>
-  <h2>7. Plantejament de les hipòtesis</h2>
+  <h2>2. Càlcul del test de Welch</h2>
 
   <p>
-    Per comprovar si la diferència entre les dues mitjanes és significativa,
-    plantegem dues hipòtesis:
+    Utilitzem el test t de Welch per comparar les mitjanes dels dos grups.
+    Aquesta prova permet comparar dues mitjanes sense assumir que les
+    variàncies són iguals.
   </p>
 
-  <div class="exemple">
-    <p>
-      <strong>Hipòtesi nul·la (H₀):</strong>
-      no hi ha diferències significatives entre el contingut mitjà de
-      vitamina C de les patates ecològiques i convencionals.
-    </p>
-
-    <p>
-      <strong>Hipòtesi alternativa (H₁):</strong>
-      sí que hi ha diferències significatives entre els dos grups.
-    </p>
-  </div>
-
-  <p>
-    Treballem amb un nivell de significació de
-    <strong>α = 0,05</strong>, és a dir, un 5%.
-  </p>
-</section>
-
-<!-- 8. CÀLCULS -->
-<section>
-  <h2>8. Càlcul de la prova estadística</h2>
-
-  <p>
-    Utilitzem una prova t de Welch per comparar les mitjanes dels dos grups.
-    Aquesta prova permet comparar dues mostres independents sense suposar
-    que tenen la mateixa variància.
-  </p>
-
-  <div class="caixa-formula">
-    <span class="etiqueta">Diferència entre les mitjanes</span>
+  <div class="formula">
+    <span class="etiqueta">Error estàndard</span>
     <div class="formula-centre">
-      229,6 − 242,3 = −12,7 mg/kg
+      SE = √(21,1²/3 + 21,0²/3)
+    </div>
+    <div class="formula-centre">
+      <strong>SE ≈ 17,1873</strong>
     </div>
   </div>
 
-  <div class="caixa-formula">
-    <span class="etiqueta">Error estàndard de la diferència</span>
-    <div class="formula-centre">
-      SE = √(45,8²/8 + 66,1²/8)
-    </div>
-    <div class="formula-centre">
-      SE ≈ 28,43
-    </div>
-  </div>
-
-  <div class="caixa-formula">
+  <div class="formula">
     <span class="etiqueta">Estadístic t</span>
     <div class="formula-centre">
-      t = (229,6 − 242,3) / 28,43
+      t = (1341,37 − 1231,38) / 17,1873
     </div>
     <div class="formula-centre">
-      <strong>t ≈ −0,447</strong>
+      <strong>t ≈ 6,3995</strong>
+    </div>
+  </div>
+
+  <div class="formula">
+    <span class="etiqueta">Graus de llibertat</span>
+    <div class="formula-centre">
+      gl ≈ 4
     </div>
   </div>
 
   <p>
-    Els graus de llibertat aproximats de la prova de Welch són 12,46.
-    El valor p bilateral és aproximadament 0,663.
+    El nivell de significació escollit és <strong>α = 0,05</strong>.
+    Per tant, fem servir un contrast bilateral amb un valor crític
+    aproximat de ±2,776.
   </p>
 </section>
 
-<!-- 9. DECISIÓ -->
+<!-- 3 -->
 <section>
-  <h2>9. Interpretació dels resultats</h2>
-
-  <div class="taula-contenidor">
-    <table>
-      <tr>
-        <th>Resultat</th>
-        <th>Valor</th>
-      </tr>
-      <tr>
-        <td>Nivell de significació (α)</td>
-        <td>0,05</td>
-      </tr>
-      <tr>
-        <td>Estadístic t</td>
-        <td>−0,447</td>
-      </tr>
-      <tr>
-        <td>Valor p aproximat</td>
-        <td>0,663</td>
-      </tr>
-      <tr>
-        <td>Graus de llibertat aproximats</td>
-        <td>12,46</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="resum-linia">
-    Com que el valor p (0,663) és superior a 0,05, no rebutgem
-    la hipòtesi nul·la.
-  </div>
+  <h2>3. Valor crític de la distribució t</h2>
 
   <p>
-    Per tant, amb aquestes dades no podem afirmar que existeixi
-    una diferència estadísticament significativa en el contingut
-    de vitamina C entre els dos tipus de patata.
+    La taula de valors crítics permet trobar el valor que hem de comparar
+    amb l'estadístic t calculat. Per a 4 graus de llibertat i α = 0,05
+    en un contrast bilateral, el valor crític és aproximadament 2,776.
   </p>
+
+  <img
+    class="imatge-taula"
+    src="./tabla%202.png"
+    alt="Taula de valors crítics de la distribució t">
+
+  <p class="peu-imatge">
+    Figura 2. Taula de valors crítics de la distribució t de Student.
+  </p>
+
+  <div class="formula">
+    <div class="formula-centre">
+      |6,3995| &gt; 2,776
+    </div>
+    <p>
+      Com que el valor absolut de t és superior al valor crític,
+      el resultat és estadísticament significatiu en aquest contrast.
+    </p>
+  </div>
 </section>
 
-<!-- 10. CONCLUSIONS -->
+<!-- 4 -->
 <section>
-  <h2>10. Conclusions finals</h2>
+  <h2>4. Conclusions</h2>
 
   <div class="grid-conclusions">
-    <div class="targeta-conclusio">
-      <h3>Patata ecològica</h3>
+    <div class="targeta">
+      <h3>Conclusió bilateral</h3>
       <p>
-        La mitjana observada és de 229,6 mg/kg de vitamina C.
+        Amb un contrast bilateral (α = 0,05), el valor t = 6,3995
+        supera el valor crític de 2,776.
+      </p>
+      <p>
+        Per tant, rebutgem la hipòtesi nul·la. Les dades indiquen
+        una diferència estadísticament significativa entre els valors
+        mitjans observats dels dos grups.
       </p>
     </div>
 
-    <div class="targeta-conclusio">
-      <h3>Patata convencional</h3>
+    <div class="targeta unilateral">
+      <h3>Conclusió unilateral</h3>
       <p>
-        La mitjana observada és de 242,3 mg/kg de vitamina C.
+        Si abans de fer l'anàlisi s'hagués plantejat que el raïm ecològic
+        té més polifenols que el convencional, el contrast seria unilateral.
+      </p>
+      <p>
+        El valor t també supera el valor crític unilateral aproximat
+        de 2,132 per a α = 0,05 i 4 graus de llibertat.
       </p>
     </div>
   </div>
 
-  <p>
-    La patata convencional presenta una mitjana una mica superior
-    a la patata ecològica. Tot i això, la diferència observada no és
-    estadísticament significativa segons la prova realitzada.
-  </p>
-
-  <p>
-    En conclusió, amb les dades disponibles no podem assegurar que
-    el sistema de cultiu provoqui una diferència en el contingut
-    de vitamina C de les patates estudiades.
-  </p>
-
-  <div class="resum-linia">
-    <strong>Conclusió principal:</strong>
-    no s'ha trobat una diferència estadísticament significativa
-    entre les patates ecològiques i les convencionals.
+  <div class="resum">
+    <strong>Resultat estadístic:</strong> t ≈ 6,3995; gl ≈ 4;
+    p bilateral ≈ 0,0031. Amb aquestes dades, la diferència observada
+    és estadísticament significativa.
   </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2>5. Lliçó didàctica</h2>
+
+  <div class="avís">
+    <p>
+      <strong>Important:</strong> un resultat estadísticament significatiu
+      no demostra per si mateix que el sistema ecològic sigui sempre millor.
+    </p>
+
+    <p>
+      En aquest article, les dades de la taula són mitjanes i desviacions
+      estàndard de tres anàlisis. No queda demostrat que siguin tres
+      mostres biològiques independents. Per això, el test de Welch que
+      hem calculat s'ha d'interpretar com un exercici estadístic
+      exploratori i no com una prova definitiva sobre tots els raïms.
+    </p>
+  </div>
+
+  <ul>
+    <li><strong>Bilateral:</strong> comprova si hi ha diferències en qualsevol direcció.</li>
+    <li><strong>Unilateral:</strong> comprova una direcció concreta que s'ha de decidir abans de mirar els resultats.</li>
+    <li><strong>Valor p:</strong> ajuda a valorar si el resultat és compatible amb la hipòtesi nul·la.</li>
+    <li><strong>Mostra:</strong> és important saber si les dades són independents.</li>
+  </ul>
+
+  <div class="resum">
+    <strong>Resum en una línia:</strong>
+    el raïm de la varietat Napoca presenta una mitjana de polifenols
+    totals superior en el grup ecològic (1341,37 mg GAE/kg) que en
+    el convencional (1231,38 mg GAE/kg), amb una diferència significativa
+    en el càlcul exploratori realitzat.
+  </div>
+</section>
+
+<!-- ARTICLE ORIGINAL -->
+<section>
+  <h2>Article científic original</h2>
+
+  <p>
+    Bunea, C.-I., Pop, N., Babeș, A. C., Matea, C., Dulf, F. V.,
+    & Bunea, A. (2012). Carotenoids, total polyphenols and antioxidant
+    activity of grapes (Vitis vinifera) cultivated in organic and
+    conventional systems. <em>Chemistry Central Journal, 6</em>, 66.
+  </p>
+
+  <p>
+    <a href="https://doi.org/10.1186/1752-153X-6-66" target="_blank">
+      https://doi.org/10.1186/1752-153X-6-66
+    </a>
+  </p>
 </section>
 
 </main>
 
 <footer>
-  Victoria Mabel · Anàlisi estadística de la patata ecològica i convencional
+  Victoria Mabel · Anàlisi estadística del raïm ecològic i convencional
 </footer>
-
-<script>
-const ctx = document.getElementById('graficaVitamina');
-
-new Chart(ctx, {
-  type: 'bar',
-  data: {
-    labels: ['Patata ecològica', 'Patata convencional'],
-    datasets: [{
-      label: 'Vitamina C (mg/kg)',
-      data: [229.6, 242.3],
-      backgroundColor: ['#8062a3', '#b39acb'],
-      borderColor: ['#65458a', '#8062a3'],
-      borderWidth: 1,
-      borderRadius: 5
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: true,
-    scales: {
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: 'Vitamina C (mg/kg)'
-        }
-      }
-    },
-    plugins: {
-      legend: {
-        display: false
-      }
-    }
-  }
-});
-</script>
 
 </body>
 </html>
